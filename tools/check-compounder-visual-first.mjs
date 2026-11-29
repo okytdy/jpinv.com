@@ -3,6 +3,11 @@ import path from "node:path";
 import process from "node:process";
 
 const root = process.cwd();
+const data = JSON.parse(fs.readFileSync(path.join(root, "content/compounders/profile-data.json"), "utf8"));
+if (data.retirement?.archiveWithdrawnOn) {
+  await import("./check-compounder-retirement.mjs");
+  process.exit(0);
+}
 const roots = [path.join(root, "en", "compounders"), path.join(root, "compounders")];
 const pages = [];
 const profileCss = fs.readFileSync(path.join(root, "assets", "compounder-profile.css"), "utf8");

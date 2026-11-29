@@ -9,6 +9,10 @@ const REPO = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DATA_PATH = path.join(REPO, 'content', 'compounders', 'profile-data.json');
 const PROFILE_CSS = fs.readFileSync(path.join(REPO, 'assets', 'compounder-profile.css'), 'utf8');
 const data = JSON.parse(fs.readFileSync(DATA_PATH, 'utf8'));
+if (data.retirement?.archiveWithdrawnOn) {
+  await import('./check-compounder-retirement.mjs');
+  process.exit(0);
+}
 const failures = [];
 const bodySources = new Set();
 let pageCount = 0;

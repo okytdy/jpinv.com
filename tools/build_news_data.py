@@ -15,9 +15,7 @@ the EDINET filing CSV, not by the LLM enrichment tier that produced the 億
 conversion errors.
 
 CI runs this with --no-bake (it stages only compounders/feed/data/).
-Reports come from the same current-publication registry used by the Compounder
-build. That build refreshes the reports JSON and both baked homepage lists at
-publication time; the scheduled job retains the same report sequence.
+Japanese reports come from the same publication registry as /research/.
 
     python3 tools/build_news_data.py [--no-bake]
     python3 tools/build_news_data.py --holdings-only
@@ -29,6 +27,7 @@ import re
 import sys
 
 from company_names import normalize_company_name_en
+from build_research import published_reports
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 FEED = os.path.join(ROOT, "compounders", "feed", "data", "feed.json")
@@ -52,22 +51,8 @@ MOVE_LABELS = {
 
 
 def reports():
-    # Match the publication builder: current bilingual reports come from the registry,
-    # never from a gallery-HTML scrape that can silently miss newly published cards.
-    with open(os.path.join(ROOT, "content", "compounders", "profile-data.json"), encoding="utf-8") as fh:
-        data = json.load(fh)
-    articles = [a for a in data["articles"].values()
-                if a.get("slug") == "initiation" and a.get("publicationStatus") == "current"]
-    articles.sort(key=lambda a: a["ticker"])
-    articles.sort(key=lambda a: a["datePublished"], reverse=True)
-    out = []
-    for article in articles[:ROWS]:
-        ticker = article["ticker"]
-        company = data["companies"][ticker]
-        out.append({"ticker": ticker, "date": article["datePublished"],
-                    "name_jp": company["name"]["ja"], "href_jp": f"/compounders/{ticker}/initiation/",
-                    "name_en": company["name"]["en"], "href_en": f"/en/compounders/{ticker}/initiation/"})
-    return out
+    keys = ("ticker", "date", "name_jp", "href_jp", "label_jp", "title")
+    return [{key: report[key] for key in keys} for report in published_reports()[:ROWS]]
 
 
 def capital():
@@ -134,14 +119,16 @@ def rows_html(payload, which, lang):
     en = lang == "en"
     L = []
     if which == "reports":
+        if en:
+            return ""
         for r in payload["reports"]:
-            href = r.get("href_en" if en else "href_jp") or "#"
-            name = r.get("name_en" if en else "name_jp") or r.get("name_jp", "")
-            L.append('<li><a href="%s"><span class="nw-date">%s</span>'
-                     '<span class="nw-tag">%s</span>'
-                     '<span class="nw-tx"><b>%s</b> %s</span></a></li>'
-                     % (esc(href), short(r["date"]),
-                        "Report" if en else "銘柄レポート", esc(r["ticker"]), esc(name)))
+            L.append('<li class="nw-report"><a href="%s" type="application/pdf">'
+                     '<span class="nw-report-meta"><b>%s</b><time datetime="%s">%s</time></span>'
+                     '<span class="nw-report-company">%s（%s）</span>'
+                     '<strong class="nw-report-title">%s</strong>'
+                     '<span class="nw-report-open">PDFを開く <span aria-hidden="true">↗</span></span>'
+                     '</a></li>' % (esc(r["href_jp"]), esc(r["label_jp"]), esc(r["date"]), short(r["date"]),
+                                    esc(r["name_jp"]), esc(r["ticker"]), esc(r["title"])))
     elif which == "capital":
         for r in payload["capital"]:
             L.append(source_row(r, '<span class="nw-date">%s</span>'

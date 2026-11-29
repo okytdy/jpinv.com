@@ -4,7 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 
 const root = path.resolve(import.meta.dirname, "..");
-const ignoredDirectories = new Set([".git", "node_modules", "research"]);
+const ignoredDirectories = new Set([".git", "node_modules"]);
 
 function walk(directory) {
   const files = [];

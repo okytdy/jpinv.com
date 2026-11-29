@@ -28,8 +28,7 @@
 
   /* ---------- 1. THE NAVIGATION. Edit here and nowhere else. ---------- */
 
-  /* The top bar follows the current offering in each language. Research
-     remains prominent in English; Japanese keeps it in the footer. */
+  /* Japanese company reports and English research have separate entry points. */
   /* `panel` controls whether a section opens a dropdown under the bar,
      Nikkato-style. About JII is the only single-page section. */
   /* Every section opens a panel. `img` is the tile photo; sections without
@@ -59,8 +58,8 @@
         { ja: "会社概要",       en: "Company Profile",          jaHref: "/%E4%BC%9A%E7%A4%BE%E6%A6%82%E8%A6%81/", enHref: "/en/company/" },
         { ja: "沿革",           en: "History",                  jaHref: "/%E6%B2%BF%E9%9D%A9/", enHref: "/en/history/" }
       ] },
-    { ja: "調査レポート", en: "Research", jaHref: "/compounders/archive/",                  enHref: "/en/compounders/archive/",
-      panel: true, img: "free05_shoshu_card", englishOnly: true, footerJa: "レポート・開示情報" }
+    { ja: "調査レポート", jaHref: "/research/", panel: false, japaneseOnly: true },
+    { en: "Research", enHref: "/en/research/", panel: true, img: "free05_shoshu_card", englishOnly: true }
   ];
 
   /* Look a section up by its Japanese name.
@@ -90,7 +89,7 @@
   /* The Compounders section keeps its own row of tabs, shown only inside
      /compounders/. These are the tabs the old compounders-nav.js drew. */
   var SUBTABS = [
-    { k: "archive", ja: "調査アーカイブ", en: "Research archive", path: "/compounders/archive/" },
+    { k: "research", en: "Research", enHref: "/en/research/", englishOnly: true },
     { k: "models", en: "Forecast models", path: "/models/", englishOnly: true },
     { k: "portfolio", en: "Research portfolio", enHref: "/en/portfolio/", englishOnly: true },
     { k: "signals",     ja: "資本政策開示",       en: "Capital Actions", path: "/compounders/feed/", japaneseOnly: true },
@@ -114,12 +113,15 @@
         { ja: "特急翻訳",   en: "Express translation", jaHref: "/%E7%89%B9%E6%80%A5%E7%BF%BB%E8%A8%B3/",                                     enHref: "/en/services/express-translation/" },
         { ja: "品質管理と機密保持", en: "Quality Control and Confidentiality", jaHref: "/%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9/AI%E3%81%A8%E6%A9%9F%E5%AF%86%E4%BF%9D%E6%8C%81/", enHref: "/en/services/ai-confidentiality/" }
       ] },
-    { head: S("調査レポート"), items: [
-        { ja: "過去の調査レポート", en: "Research archive", jaHref: "/compounders/archive/", enHref: "/en/compounders/archive/" },
-        { en: "Forecast models", enHref: "/en/models/", englishOnly: true },
-        { en: "Research portfolio", enHref: "/en/portfolio/", englishOnly: true },
-        { ja: "資本政策開示",       en: "Capital actions",  jaHref: "/compounders/feed/",              enHref: "/en/compounders/feed/", japaneseOnly: true },
-        { ja: "大量保有報告",       en: "5% filings",       jaHref: "/compounders/active-investors/",  enHref: "/en/compounders/active-investors/", japaneseOnly: true }
+    { head: SECTIONS.find(function (section) { return section.en === "Research"; }), englishOnly: true, items: [
+        { en: "Substack", enHref: "https://japaninterface.substack.com/" },
+        { en: "Forecast models", enHref: "/en/models/" },
+        { en: "Research portfolio", enHref: "/en/portfolio/" }
+      ] },
+    { head: { ja: "調査・開示情報" }, japaneseOnly: true, items: [
+        { ja: "企業調査レポート", jaHref: "/research/" },
+        { ja: "資本政策開示", jaHref: "/compounders/feed/" },
+        { ja: "大量保有報告", jaHref: "/compounders/active-investors/" }
       ] },
     { head: SECONDARY[0], items: [
         { ja: "改革の起源",     en: "Origins of reform",   jaHref: "/governance/foundations/",          enHref: "/en/governance/foundations/" },
@@ -152,6 +154,9 @@
   SECTIONS = SECTIONS.filter(function (item) { return (!item.englishOnly || isEn) && (!item.japaneseOnly || !isEn); });
   // The model library and personal portfolio are English-only resources.
   SUBTABS = SUBTABS.filter(function (item) { return (!item.englishOnly || isEn) && (!item.japaneseOnly || !isEn); });
+  FOOTER = FOOTER.filter(function (column) {
+    return (!column.englishOnly || isEn) && (!column.japaneseOnly || !isEn);
+  });
   FOOTER.forEach(function (column) {
     column.items = column.items.filter(function (item) { return (!item.englishOnly || isEn) && (!item.japaneseOnly || !isEn); });
   });
@@ -503,9 +508,14 @@
     linksHtml += '<li><a href="' + esc(h) + '"' + (on ? ' class="jn-on" aria-current="page"' : '') + '>' + esc(label(s)) + '</a>' +
                  (s.panel ? panelFor(s) : '') + '</li>';
     menuHtml += '<a href="' + esc(h) + '">' + esc(label(s)) + '</a>';
+    if (s.en === "Research") {
+      FOOTER.find(function (column) { return column.head === s; }).items.forEach(function (item) {
+        menuHtml += '<a class="jn-menu-sub" href="' + esc(href(item)) + '">' + esc(label(item)) + '</a>';
+      });
+    }
   }
 
-  if (inCompounders || inModels) {
+  if (!isEn && (inCompounders || inModels)) {
     for (var j = 0; j < SUBTABS.length; j++) {
       var t = SUBTABS[j];
       menuHtml += '<a class="jn-menu-sub" href="' + esc(t.path ? (isEn ? "/en" : "") + t.path : href(t)) + '">' + esc(isEn ? t.en : t.ja) + '</a>';
@@ -580,9 +590,11 @@
     for (var c2 = 0; c2 < col.items.length; c2++) {
       itemsHtml += '<li><a href="' + esc(href(col.items[c2])) + '">' + esc(label(col.items[c2])) + '</a></li>';
     }
-    var headLabel = !isEn && col.head.footerJa ? col.head.footerJa : label(col.head);
-    colsHtml += '<div><a class="jf-head" href="' + esc(href(col.head)) + '">' + esc(headLabel) +
-                '</a><ul>' + itemsHtml + '</ul></div>';
+    var headLabel = esc(label(col.head)), headHref = href(col.head);
+    var headHtml = headHref
+      ? '<a class="jf-head" href="' + esc(headHref) + '">' + headLabel + '</a>'
+      : '<h2 class="jf-head">' + headLabel + '</h2>';
+    colsHtml += '<div>' + headHtml + '<ul>' + itemsHtml + '</ul></div>';
   }
 
   var policyHtml = "";
@@ -612,7 +624,8 @@
   var hasPageContact = document.querySelector(
     "#inquiry-form, #urgent-form, .cta-band, .cta-box, .contact-band"
   );
-  if (!onContact && !hasPageContact && !inReferenceLibrary) {
+  if (!onContact && !hasPageContact && !inReferenceLibrary && !/^\/(en\/)?research\/$/.test(path) &&
+      !document.body.hasAttribute("data-withdrawn-report")) {
     var contactStrip = document.createElement("section");
     contactStrip.id = "jii-contact";
     contactStrip.setAttribute("aria-labelledby", "jii-contact-title");

@@ -1,12 +1,30 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import assert from 'node:assert/strict';
 import { reportRows, renderReportRows, homepageReportBlock } from './lib/compounder-home-news.mjs';
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const data = JSON.parse(fs.readFileSync(path.join(root, 'content/compounders/profile-data.json'), 'utf8'));
-const expected = reportRows(data);
 const news = JSON.parse(fs.readFileSync(path.join(root, 'compounders/feed/data/news.json'), 'utf8'));
+if (data.retirement?.archiveWithdrawnOn) {
+  const japanese = fs.readFileSync(path.join(root, 'research/index.html'), 'utf8');
+  const english = fs.readFileSync(path.join(root, 'en/research/index.html'), 'utf8');
+  const block = homepageReportBlock(fs.readFileSync(path.join(root, 'index.html'), 'utf8'));
+  const registry = JSON.parse(fs.readFileSync(path.join(root, 'content/research/reports.json'), 'utf8'));
+  registry.sort((a, b) => b.date.localeCompare(a.date) || b.ticker.localeCompare(a.ticker));
+  const keys = ['ticker', 'date', 'name_jp', 'href_jp', 'label_jp', 'title'];
+  assert.deepEqual(news.reports, registry.slice(0, 5).map(row =>
+    Object.fromEntries(keys.map(key => [key, row[key]]))));
+  assert.deepEqual([...block.matchAll(/href="([^"]+)"/g)].map(match => match[1]), news.reports.map(row => row.href_jp));
+  for (const row of registry) {
+    assert.ok(japanese.includes(`href="${row.href_jp}"`) && !english.includes(row.href_jp));
+    assert.ok(fs.existsSync(path.join(root, row.href_jp.slice(1))));
+  }
+  console.log(`Homepage reports: PASS (${news.reports.length} Japanese PDF links).`);
+  process.exit(0);
+}
+const expected = reportRows(data);
 const errors = [];
 const fields = ['ticker', 'date', 'name_jp', 'href_jp', 'name_en', 'href_en'];
 if (JSON.stringify((news.reports || []).map((row) => fields.map((key) => row[key]))) !==

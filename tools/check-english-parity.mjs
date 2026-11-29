@@ -67,4 +67,4 @@ for(const file of pages){
  assert(!/fthe company|JII\s*KEEP|\d+ TOKEN/.test(html),`${file}: translation artifact remains`);
 }
 assert(read('sitemap.xml').includes('<loc>https://jpinv.com/en/services/express-translation/</loc>'),'Express page missing from search sitemap');
-console.log(`English parity: PASS (${pages.size} rebuilt pages, 35 source-bound archive cards, 38 bilingual metadata records, preserved Founder’s message).`);
+console.log(`English parity: PASS (${pages.size} checked pages, source-bound historical research, and preserved Founder’s message).`);

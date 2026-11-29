@@ -21,6 +21,10 @@ function atomicWrite(filePath, content) {
 
 if (!fs.existsSync(DATA_PATH)) throw new Error(`Missing ${DATA_PATH}`);
 const data = JSON.parse(fs.readFileSync(DATA_PATH, 'utf8'));
+if (data.retirement?.archiveWithdrawnOn) {
+  console.log('Legacy report sources are retained for historical checks.');
+  process.exit(0);
+}
 const entries = Object.entries(data.articles || {}).sort(([a], [b]) => a.localeCompare(b));
 let pageCount = 0;
 

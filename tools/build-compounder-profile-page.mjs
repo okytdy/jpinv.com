@@ -34,6 +34,7 @@ if (!/^\d{4}$/.test(ticker) || !['en', 'ja'].includes(language) || !bodyPath) {
 }
 if (!fs.existsSync(DATA_PATH)) throw new Error(`Missing ${DATA_PATH}`);
 const data = JSON.parse(fs.readFileSync(DATA_PATH, 'utf8'));
+if (data.retirement?.archiveWithdrawnOn) throw new Error('The legacy Compounders archive has been withdrawn.');
 const company = data.companies[ticker];
 const article = data.articles[`${ticker}/${slug}`];
 if (!company) throw new Error(`Add company data for ${ticker} to content/compounders/profile-data.json first.`);

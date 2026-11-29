@@ -14,7 +14,6 @@ root:
 Created August 3, 2026.
 """
 import datetime
-import glob
 import json
 import os
 import re
@@ -143,14 +142,7 @@ def bake(payload):
         )
 
         c = payload["counts"]
-        labels = ([("last30", "material disclosures, 30 days"),
-                   ("profiles", "archived reports")] if lang == "en" else
-                  [("last30", "重要開示・直近30日"),
-                   ("profiles", "調査アーカイブ")])
-        stats_html = "".join(
-            "<span><b>{v:,}</b><span>{l}</span></span>".format(v=c.get(k, 0), l=esc(lab))
-            for k, lab in labels
-        )
+        stats_html = f'<span><b>{c["last30"]:,}</b><span>開示件数・直近30日</span></span>'
 
         for marker, content in (("hero-rows", rows_html), ("hero-stats", stats_html)):
             html = re.sub(
@@ -202,8 +194,6 @@ def main():
         if len(rows) >= ROWS:
             break
 
-    profiles = len(glob.glob(os.path.join(ROOT, "compounders", "[0-9]*", "initiation", "index.html")))
-
     home_rows, home_groups, home_tickers = [], set(), set()
     for r in feed:
         if r.get("signal_score", 0) < 2 or r.get("class") == "BUYBACK_BLOCK":
@@ -238,7 +228,6 @@ def main():
         "counts": {
             "last30": last30,
             "total": len(feed),
-            "profiles": profiles,
         },
         "rows": rows,
         "home_rows": home_rows,
@@ -260,7 +249,6 @@ def main():
     size = os.path.getsize(OUT)
     print(f"hero.json written: {len(rows)} rows, {size:,} bytes")
     print(f"  last 30 days: {last30}   total since {payload['since']}: {len(feed)}")
-    print(f"  archived reports: {profiles}")
     for r in rows:
         print(f"  {r['date']}  {r['label_jp']:<10} {r['ticker']} {r['name_jp']}")
 

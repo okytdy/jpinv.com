@@ -1,0 +1,111 @@
+"""Build the Japanese PDF listing and the separate English research landing page."""
+
+import datetime
+import json
+import re
+from html import escape
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parents[1]
+REGISTRY = ROOT / "content" / "research" / "reports.json"
+
+
+def published_reports():
+    reports = json.loads(REGISTRY.read_text(encoding="utf-8"))
+    seen = set()
+    for report in reports:
+        ticker, href = report["ticker"], report["href_jp"]
+        datetime.date.fromisoformat(report["date"])
+        if (not re.fullmatch(r"[0-9A-Z]{4}", ticker)
+                or not re.fullmatch(rf"/research/{ticker}/[a-z0-9-]+\.pdf", href)
+                or href in seen or not (ROOT / href.lstrip("/")).is_file()):
+            raise ValueError(f"Invalid or missing research PDF: {href}")
+        seen.add(href)
+    return sorted(reports, key=lambda report: (report["date"], report["ticker"]), reverse=True)
+
+
+def report_card(report, index):
+    title_id, pdf_id = f"report-{index}", f"pdf-{index}"
+    date = datetime.date.fromisoformat(report["date"])
+    display_date = f"{date.year}年{date.month}月{date.day}日"
+    path = ROOT / report["href_jp"].lstrip("/")
+    mb = path.stat().st_size / 1_000_000
+    return f"""    <article class="research-report" aria-labelledby="{title_id}">
+      <div>
+        <div class="research-meta"><strong>{escape(report["label_jp"])}</strong><span>{escape(report["market"])} · <time datetime="{date}">{display_date}</time></span></div>
+        <p class="research-company">{escape(report["name_jp"])} <span>（{escape(report["ticker"])}）</span></p>
+        <h2 id="{title_id}">{escape(report["title"])}</h2>
+        <p class="research-subtitle">{escape(report["subtitle"])}</p>
+      </div>
+      <div class="research-download">
+        <a class="research-button" href="{escape(report["href_jp"])}" type="application/pdf" aria-describedby="{pdf_id}">PDFを開く <span aria-hidden="true">↗</span></a>
+        <span id="{pdf_id}">{report["pages"]}ページ · {mb:.1f} MB</span>
+      </div>
+    </article>"""
+
+
+def shell(lang, route, title, description, body):
+    url = f"https://jpinv.com{route}"
+    nav = re.search(r'/assets/nav\.js\?v=[a-zA-Z0-9]+', (ROOT / "index.html").read_text(encoding="utf-8")).group()
+    fallback = "/en/" if lang == "ja" else "/"
+    return f"""<!DOCTYPE html>
+<html lang="{lang}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title} | JII</title>
+<meta name="description" content="{description}">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{title} | JII">
+<meta property="og:description" content="{description}">
+<meta property="og:url" content="{url}">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;500&amp;family=Noto+Sans+JP:wght@300;400;500;600&amp;family=DM+Mono&amp;display=swap">
+<link rel="stylesheet" href="/assets/site.css?v=20260831c">
+<link rel="stylesheet" href="/assets/research-library.css?v=20261129">
+<script src="{nav}" defer></script>
+</head>
+<body data-jii-language-fallback="{fallback}">
+<main id="main-content" tabindex="-1">
+{body}
+</main>
+</body>
+</html>
+"""
+
+
+def build():
+    articles = "\n".join(report_card(report, index) for index, report in enumerate(published_reports(), 1))
+    japanese = f"""<div class="research-library"><div class="wrap">
+  <header class="research-library-head">
+    <h1 class="mincho-xl">企業調査レポート</h1>
+    <div class="rule-accent" aria-hidden="true"></div>
+  </header>
+{articles}
+</div></div>"""
+    english = """<header class="research-mast"><div class="wrap">
+  <h1 class="mincho-xl">Research</h1>
+  <div class="rule-accent" aria-hidden="true"></div>
+</div></header>
+<section class="research-resources" aria-label="Research resources"><div class="wrap">
+  <ul class="research-resource-list">
+    <li><a href="https://japaninterface.substack.com/">Substack<span aria-hidden="true">↗</span></a></li>
+    <li><a href="/en/models/">Forecast models<span aria-hidden="true">↗</span></a></li>
+    <li><a href="/en/portfolio/">Research portfolio<span aria-hidden="true">↗</span></a></li>
+  </ul>
+</div></section>"""
+    for lang, route, title, description, body in [
+        ("ja", "/research/", "企業調査レポート", "JIIが発行する日本語の企業調査レポートをPDFでご覧いただけます。", japanese),
+        ("en", "/en/research/", "Research", "JII’s English newsletter, forecast models and research portfolio.", english),
+    ]:
+        target = ROOT / route.strip("/") / "index.html"
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text(shell(lang, route, title, description, body), encoding="utf-8", newline="\n")
+
+
+if __name__ == "__main__":
+    build()

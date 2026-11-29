@@ -105,8 +105,7 @@
 
       if (statsEl && d.counts) {
         statsEl.innerHTML =
-          stat(d.counts.last30, isEn ? "disclosures, 30 days" : "開示件数・直近30日") +
-          stat(d.counts.profiles, isEn ? "archived reports" : "調査アーカイブ");
+          stat(d.counts.last30, isEn ? "disclosures, 30 days" : "開示件数・直近30日");
       }
 
       if (labelEl) {
@@ -157,11 +156,31 @@
   var newsTabs = [].slice.call(document.querySelectorAll(".nw-tabs button"));
   var newsLists = [].slice.call(document.querySelectorAll(".nw-list"));
   var newsMore = document.querySelector(".nw-more");
-  newsTabs.forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      newsTabs.forEach(function (b) { b.setAttribute("aria-selected", String(b === btn)); });
-      newsLists.forEach(function (l) { l.hidden = l.getAttribute("data-list") !== btn.getAttribute("data-tab"); });
-      if (newsMore) newsMore.setAttribute("href", btn.getAttribute("data-more"));
+  function selectNewsTab(btn) {
+    newsTabs.forEach(function (tab) {
+      tab.setAttribute("aria-selected", String(tab === btn));
+      tab.tabIndex = tab === btn ? 0 : -1;
+    });
+    newsLists.forEach(function (list) { list.hidden = list.dataset.list !== btn.dataset.tab; });
+    if (newsMore) {
+      newsMore.href = btn.dataset.more;
+      newsMore.textContent = btn.dataset.moreLabel;
+    }
+  }
+  newsTabs.forEach(function (btn, index) {
+    btn.addEventListener("click", function () { selectNewsTab(btn); });
+    btn.addEventListener("keydown", function (event) {
+      var last = newsTabs.length - 1;
+      var nextIndex = {
+        ArrowLeft: (index + last) % newsTabs.length,
+        ArrowRight: (index + 1) % newsTabs.length,
+        Home: 0, End: last
+      }[event.key];
+      if (nextIndex === undefined) return;
+      event.preventDefault();
+      var next = newsTabs[nextIndex];
+      selectNewsTab(next);
+      next.focus();
     });
   });
 
@@ -180,13 +199,13 @@
     }
 
     function reportRow(r) {
-      var href = (isEn ? r.href_en : r.href_jp) || "#";
-      var name = (isEn ? r.name_en : r.name_jp) || r.name_jp || "";
-      return '<li><a href="' + esc(href) + '">' +
-             '<span class="nw-date">' + newsDate(r.date) + '</span>' +
-             '<span class="nw-tag">' + (isEn ? "Report" : "銘柄レポート") + '</span>' +
-             '<span class="nw-tx"><b>' + esc(r.ticker) + '</b> ' + esc(name) +
-             '</span></a></li>';
+      return '<li class="nw-report"><a href="' + esc(r.href_jp) + '" type="application/pdf">' +
+             '<span class="nw-report-meta"><b>' + esc(r.label_jp) + '</b><time datetime="' + esc(r.date) +
+             '">' + newsDate(r.date) + '</time></span>' +
+             '<span class="nw-report-company">' + esc(r.name_jp) + '（' + esc(r.ticker) + '）</span>' +
+             '<strong class="nw-report-title">' + esc(r.title) + '</strong>' +
+             '<span class="nw-report-open">PDFを開く <span aria-hidden="true">↗</span></span>' +
+             '</a></li>';
     }
 
     function capitalRow(r) {

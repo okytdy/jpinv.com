@@ -19,7 +19,7 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-NAV_TAG = '<script src="/assets/nav.js?v=fb98f62278" defer></script>'
+NAV_TAG = '<script src="/assets/nav.js?v=60f01d2e49" defer></script>'
 
 TITLE_RE = re.compile(r"<title>(.*?)</title>", re.S)
 REFRESH_RE = re.compile(r'http-equiv="refresh"', re.I)
@@ -89,7 +89,6 @@ def build(lang):
 
     svc = "en/services" if en else "サービス"
     gov = f"{S}governance"
-    cmp_ = f"{S}compounders"
 
     groups = []
 
@@ -101,30 +100,21 @@ def build(lang):
             items.append(("/特急翻訳/", t))
     groups.append((L("サービス", "Services"), f"{P}/services/" if en else "/サービス/", [("", items)]))
 
-    # Research
-    sect = []
-    for rel, ja, eng in [
-
-        (f"{cmp_}/archive", "アーカイブ調査", "Archived research"),
-
-
-        (f"{cmp_}/feed", "資本政策開示", "Capital actions"),
-        (f"{cmp_}/active-investors", "大量保有報告", "5% filings"),
-
-    ]:
-        if en and rel.endswith(("/feed", "/active-investors")):
-            continue
-        if page_title(rel):
-            sect.append(("/" + rel + "/", L(ja, eng)))
     if en:
-        for rel, label in [("en/models", "Forecast models"), ("en/portfolio", "Paper portfolio")]:
-            if page_title(rel):
-                sect.append(("/" + rel + "/", label))
-    model_pages = children(f"{S}models") if en else []
-    groups.append((L("銘柄レポート", "Research"), f"{P}/compounders/archive/",
-                   [(L("セクション", "Sections"), sect),
-
-                    (L("企業別モデル", "Company models"), model_pages)]))
+        groups.append(("Research", "/en/research/", [
+            ("Sections", [
+                ("https://japaninterface.substack.com/", "Substack"),
+                ("/en/models/", "Forecast models"),
+                ("/en/portfolio/", "Research portfolio"),
+            ]),
+            ("Company models", children("en/models")),
+        ]))
+    else:
+        groups.append(("調査・開示情報", None, [("", [
+            ("/research/", "企業調査レポート"),
+            ("/compounders/feed/", "資本政策開示"),
+            ("/compounders/active-investors/", "大量保有報告"),
+        ])]))
 
     # IR reference
     themes = []
@@ -165,6 +155,8 @@ def build(lang):
 
     secs = []
     for head, head_href, blocks in groups:
+        heading = f'<a href="{head_href}">{head}</a>' if head_href else head
+        section_class = "sm-sec" if head_href else "sm-sec sm-compact"
         b = ""
         for sub, items in blocks:
             if not items:
@@ -173,13 +165,12 @@ def build(lang):
                 b += f'<h3 class="sm-sub">{sub}</h3>'
             b += '<ul class="sm-list">' + "".join(
                 f'<li><a href="{h}">{t}</a></li>' for h, t in items) + "</ul>"
-        secs.append(f'<section class="sm-sec"><h2><a href="{head_href}">{head}</a></h2>{b}</section>')
+        secs.append(f'<section class="{section_class}"><h2>{heading}</h2>{b}</section>')
 
     title = L("サイトマップ", "Sitemap")
     desc = L("jpinv.com の主要ページを分野別にご案内します。",
              "An index of the main pages on jpinv.com, grouped by section.")
-    lead = L(f"主要ページを分野別にまとめています（{total} ページ）。過去の銘柄レポートと個別の開示情報は、アーカイブ一覧とシグナルログからご覧いただけます。",
-             f"Main pages, grouped by section ({total} pages). Historical company reports and individual disclosures are available through the research archive and signal log.")
+    lead = L("主要ページを分野別にまとめています。", "Main pages, grouped by section.")
     alt_ja, alt_en = "https://jpinv.com/sitemap/", "https://jpinv.com/en/sitemap/"
 
     html = f"""<!DOCTYPE html>
@@ -215,6 +206,7 @@ def build(lang):
 .sm-sub{{font-family:var(--mono);font-size:11px;letter-spacing:.16em;text-transform:uppercase;
   color:var(--ink-soft);margin:20px 0 10px;font-weight:400}}
 .sm-list{{list-style:none;margin:0 0 6px;padding:0;columns:2;column-gap:40px}}
+.sm-compact .sm-list{{columns:1}}
 .sm-list li{{break-inside:avoid;margin-bottom:8px;font-size:14px;line-height:1.6}}
 .sm-list a{{color:var(--text);text-decoration:none;border-bottom:1px solid transparent}}
 .sm-list a:hover{{color:var(--ink);border-bottom-color:var(--accent)}}
