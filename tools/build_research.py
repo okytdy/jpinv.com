@@ -95,12 +95,11 @@ def build():
   <ul class="research-resource-list">
     <li><a href="https://japaninterface.substack.com/">Substack<span aria-hidden="true">↗</span></a></li>
     <li><a href="/en/models/">Forecast models<span aria-hidden="true">↗</span></a></li>
-    <li><a href="/en/portfolio/">Research portfolio<span aria-hidden="true">↗</span></a></li>
   </ul>
 </div></section>"""
     for lang, route, title, description, body in [
         ("ja", "/research/", "企業調査レポート", "JIIが発行する日本語の企業調査レポートをPDFでご覧いただけます。", japanese),
-        ("en", "/en/research/", "Research", "JII’s English newsletter, forecast models and research portfolio.", english),
+        ("en", "/en/research/", "Research", "JII’s English newsletter and forecast models.", english),
     ]:
         target = ROOT / route.strip("/") / "index.html"
         target.parent.mkdir(parents=True, exist_ok=True)

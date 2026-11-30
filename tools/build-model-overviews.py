@@ -13,7 +13,6 @@ import html
 import json
 from datetime import date
 from bs4 import BeautifulSoup
-from model_scope import portfolio_models
 
 ROOT = Path(__file__).resolve().parents[1]
 esc = lambda value: html.escape(str(value), quote=True)
@@ -26,7 +25,6 @@ def bullet_html(text):
 
 def build(check=False):
     catalog = json.loads((ROOT / 'en/models/model-index.json').read_text('utf-8'))['models']
-    portfolio_models(ROOT, catalog)
     summaries = json.loads((ROOT / 'en/models/public-summaries.json').read_text('utf-8'))['models']
     announcements = json.loads((ROOT / 'en/models/announcements.json').read_text('utf-8'))['models']
     assert set(summaries) == {m['ticker'] for m in catalog}, 'Every published model needs a summary'

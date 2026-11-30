@@ -91,7 +91,6 @@
   var SUBTABS = [
     { k: "research", en: "Research", enHref: "/en/research/", englishOnly: true },
     { k: "models", en: "Forecast models", path: "/models/", englishOnly: true },
-    { k: "portfolio", en: "Research portfolio", enHref: "/en/portfolio/", englishOnly: true },
     { k: "signals",     ja: "資本政策開示",       en: "Capital Actions", path: "/compounders/feed/", japaneseOnly: true },
     { k: "disclosures", ja: "大量保有報告",       en: "5% Filings",   path: "/compounders/active-investors/", japaneseOnly: true }
   ];
@@ -115,8 +114,7 @@
       ] },
     { head: SECTIONS.find(function (section) { return section.en === "Research"; }), englishOnly: true, items: [
         { en: "Substack", enHref: "https://japaninterface.substack.com/" },
-        { en: "Forecast models", enHref: "/en/models/" },
-        { en: "Research portfolio", enHref: "/en/portfolio/" }
+        { en: "Forecast models", enHref: "/en/models/" }
       ] },
     { head: { ja: "調査・開示情報" }, japaneseOnly: true, items: [
         { ja: "企業調査レポート", jaHref: "/research/" },

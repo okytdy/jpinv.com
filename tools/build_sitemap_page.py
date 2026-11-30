@@ -105,7 +105,6 @@ def build(lang):
             ("Sections", [
                 ("https://japaninterface.substack.com/", "Substack"),
                 ("/en/models/", "Forecast models"),
-                ("/en/portfolio/", "Research portfolio"),
             ]),
             ("Company models", children("en/models")),
         ]))
