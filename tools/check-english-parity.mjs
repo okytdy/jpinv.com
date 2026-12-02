@@ -21,24 +21,9 @@ for(const f of fs.readdirSync(path.join(root,'content/english-parity')).filter(f
  assert(en.includes(`hreflang="ja" href="https://jpinv.com/${encodeURI(r.source.replace(/index\.html$/,''))}"`),`${r.target}: Japanese language link missing`);
  assert(!/__PARITY_PROTECTED_|JII\s*KEEP/.test(en),`${r.target}: unfinished text`);pages.add(r.target);
 }
-const jp=read('content/governance/curriculum-ja.md'),english=read('content/governance/curriculum-en.md');
-const record=JSON.parse(read('content/governance/curriculum-en.parity.json'));
-for(const theme of ['foundations','cg-code','market-restructuring','capital-efficiency','frontier'])pages.add(`en/governance/${theme}/index.html`);
-assert(hash(jp)===record.sourceSha256,'Japanese governance source changed; review the English curriculum');
-assert(hash(english)===read('content/governance/curriculum-en.md.sha256').trim(),'English governance checksum differs');
-const urls=s=>[...s.matchAll(/^\*\*SOURCE URL:\*\*\s+(\S+)/gm)].map(m=>({url:m[1],start:m.index}));
-const jpSections=urls(jp),enSections=urls(english);
-assert(JSON.stringify(jpSections.map(x=>x.url))===JSON.stringify(enSections.map(x=>x.url)),'Governance articles changed order or were omitted');
-for(let i=0;i<jpSections.length;i++){
- const j=jp.slice(jpSections[i].start,jpSections[i+1]?.start),e=english.slice(enSections[i].start,enSections[i+1]?.start);
- const years=new Set(j.match(/\b(?:19|20)\d{2}\b/g)||[]);
- for(const year of years)assert(e.includes(year),`${enSections[i].url}: missing source year ${year}`);
- const percentages=new Set([...j.matchAll(/([\d.]+)\s*[%％]/g)].map(m=>Number(m[1])));
- const englishPercentages=new Set([...e.matchAll(/([\d.]+)\s*%/g)].map(m=>Number(m[1])));
- for(const value of percentages)assert(englishPercentages.has(value),`${enSections[i].url}: missing ${value}% from Japanese`);
- const rel=new URL(enSections[i].url).pathname.replace(/^\//,'');pages.add('en/'+rel+'index.html');
-}
-assert(count(english,/```mermaid/g)===count(jp,/```mermaid/g),'Governance diagrams omitted');
+pages.add('en/governance/index.html');
+assert(read('governance/index.html').includes('hreflang="en" href="https://jpinv.com/en/governance/"'),'IR tools: English alternate missing');
+assert(read('en/governance/index.html').includes('hreflang="ja" href="https://jpinv.com/governance/"'),'IR tools: Japanese alternate missing');
 for(const f of fs.readdirSync(path.join(root,'content/compounders/parity'))){
  const r=JSON.parse(read('content/compounders/parity/'+f)),source=read(r.source),target=read(r.target);
  assert(hash(source)===r.sourceSha256,`${r.key}: Japanese profile source changed`);

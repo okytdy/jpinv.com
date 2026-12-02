@@ -54,16 +54,6 @@ requireMatch(
 );
 requireMatch(
   navJs,
-  /\.curriculum \.post-content table\{display:block!important;[^}]*overflow-x:auto!important/,
-  "assets/nav.js: legacy governance tables are not confined to a mobile scroll region",
-);
-requireMatch(
-  navJs,
-  /\.curriculum \.post-list-row\{grid-template-columns:50px minmax\(0,1fr\)!important/,
-  "assets/nav.js: legacy governance index rows lack a shrinkable mobile content column",
-);
-requireMatch(
-  navJs,
   /@media\(max-width:420px\)\{html\[lang='ja'\] \.jp-keep\{display:inline;white-space:normal;/,
   "assets/nav.js: Japanese no-break phrases cannot relax on narrow phones",
 );

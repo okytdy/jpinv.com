@@ -4,12 +4,13 @@ Japanese copy is authoritative. The English Founder’s message is intentionally
 distinct and must be edited independently.
 
 Run `npm run build:english-parity` to regenerate the synchronized core pages,
-governance curriculum, eleven restored archive bodies, disclosures, profile
+eleven restored archive bodies, disclosures, profile
 pages and archive cards. Run `npm run check:english-parity` before publishing.
-The check also runs on GitHub pushes and pull requests.
+The check also runs on GitHub pushes and pull requests. Maintain the IR tools
+collection in both languages directly in its paired landing pages.
 
 The core-page maps in `content/english-parity/`, profile-body maps in
-`content/compounders/parity/`, archive-card map and English governance source
+`content/compounders/parity/`, and archive-card map
 record the Japanese source they translate. If Japanese content changes, review
 and update the corresponding English copy and source checksum together. Never
 refresh a checksum merely to bypass a failed check. Core-page checksums ignore

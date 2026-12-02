@@ -20,6 +20,6 @@ export function englishRoute(href, routes) {
   if (!href || !href.startsWith('/') || href.startsWith('//')) return href;
   const url = new URL(href, 'https://jpinv.com');
   const pathname = decodeURI(url.pathname);
-  const route = routes[pathname] || (pathname.startsWith('/governance/') || pathname.startsWith('/compounders/') ? `/en${pathname}` : null);
+  const route = routes[pathname] || (pathname === '/governance/' || pathname.startsWith('/compounders/') ? `/en${pathname}` : null);
   return route ? `${encodeURI(route)}${url.search}${url.hash}` : href;
 }

@@ -3,7 +3,7 @@
 Build the human sitemap pages: /sitemap/ and /en/sitemap/.
 
 This is a curated index of the main pages, current Compounder profiles and
-IR-reference articles. Archived reports and individual signal logs remain
+IR tools. Archived reports and individual signal logs remain
 reachable through their respective landing pages.
 
 It reads the built site rather than a hand-kept list, so it cannot drift. Run it
@@ -19,7 +19,7 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-NAV_TAG = '<script src="/assets/nav.js?v=60f01d2e49" defer></script>'
+NAV_TAG = '<script src="/assets/nav.js?v=ddbf74ea38" defer></script>'
 
 TITLE_RE = re.compile(r"<title>(.*?)</title>", re.S)
 REFRESH_RE = re.compile(r'http-equiv="refresh"', re.I)
@@ -82,13 +82,11 @@ def profiles(lang):
 def build(lang):
     en = lang == "en"
     P = "/en" if en else ""
-    S = "en/" if en else ""
 
     def L(ja, eng):
         return eng if en else ja
 
     svc = "en/services" if en else "サービス"
-    gov = f"{S}governance"
 
     groups = []
 
@@ -115,21 +113,10 @@ def build(lang):
             ("/compounders/active-investors/", "大量保有報告"),
         ])]))
 
-    # IR reference
-    themes = []
-    for rel, ja, eng in [
-        (f"{gov}/foundations", "改革の起源", "Origins of reform"),
-        (f"{gov}/cg-code", "コードの時代", "The code era"),
-        (f"{gov}/market-restructuring", "市場区分の見直し", "Market restructuring"),
-        (f"{gov}/capital-efficiency", "資本効率革命", "Capital efficiency"),
-        (f"{gov}/frontier", "最前線", "The frontier"),
-    ]:
-        if page_title(rel):
-            themes.append((L(ja, eng), children(rel)))
-    tb = page_title(f"{gov}/toolbox")
-    if tb:
-        themes.append((L("ツール", "Tools"), [("/" + gov + "/toolbox/", tb)]))
-    groups.append((L("IR資料室", "IR Reference"), f"{P}/governance/", themes))
+    # IR tools landing page
+    ir_tools = page_title("en/governance" if en else "governance")
+    if ir_tools:
+        groups.append((ir_tools, f"{P}/governance/", []))
 
     # Company
     co = []

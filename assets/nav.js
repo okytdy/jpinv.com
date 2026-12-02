@@ -34,6 +34,7 @@
   /* Every section opens a panel. `img` is the tile photo; sections without
      their own FOOTER column carry an explicit `items` list of the pages
      that belong with them. */
+  var IR_TOOLS = { ja: "海外IRツール集", en: "IR Tools", jaHref: "/governance/", enHref: "/en/governance/", panel: false };
   var SECTIONS = [
     /* Leftmost on purpose. This is the page a cold-pitch recipient lands on,
        and it is the only one that answers "what is this company" before the
@@ -51,6 +52,7 @@
         { ja: "よくある質問", en: "FAQ",                jaHref: "/faq/",                                  enHref: "/en/faq/" },
         { ja: "お問い合わせ", en: "Contact",            jaHref: "/%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B/", enHref: "/en/contact/" }
       ] },
+    IR_TOOLS,
     { ja: "会社情報",     en: "Company",  jaHref: "/%E4%BC%9A%E7%A4%BE%E6%A6%82%E8%A6%81/", enHref: "/en/company/",
       panel: true, img: "slot07_company_card",
       items: [
@@ -75,11 +77,8 @@
     throw new Error("nav.js: no section named " + ja);
   }
 
-  /* Reachable, but not from the top bar. These appear in the mobile menu
-     and in the footer. IR資料室 and FAQ live here because a visitor who has
-     never heard of JII does not need either one to decide anything. */
+  /* Additional links in the mobile menu. */
   var SECONDARY = [
-    { ja: "IR資料室", en: "IR Reference", jaHref: "/governance/", enHref: "/en/governance/" },
     { ja: "FAQ",    en: "FAQ",         jaHref: "/faq/",        enHref: "/en/faq/" }
   ];
 
@@ -99,9 +98,7 @@
      One column per section. The column head is the section's own landing
      page; the items under it are the pages inside that section.
 
-     The footer is a navigational summary, not a complete index. IR資料室 has
-     34 pages and 調査レポート has 32 profiles; listing all of them here
-     would bury the sections that sell. The complete index is /sitemap/. */
+     The complete index is /sitemap/. */
 
   var FOOTER = [
     { head: S("サービス"), items: [
@@ -121,13 +118,9 @@
         { ja: "資本政策開示", jaHref: "/compounders/feed/" },
         { ja: "大量保有報告", jaHref: "/compounders/active-investors/" }
       ] },
-    { head: SECONDARY[0], items: [
-        { ja: "改革の起源",     en: "Origins of reform",   jaHref: "/governance/foundations/",          enHref: "/en/governance/foundations/" },
-        { ja: "コードの時代",   en: "The code era",        jaHref: "/governance/cg-code/",              enHref: "/en/governance/cg-code/" },
-        { ja: "市場区分の見直し", en: "Market restructuring", jaHref: "/governance/market-restructuring/", enHref: "/en/governance/market-restructuring/" },
-        { ja: "資本効率革命",   en: "Capital efficiency",  jaHref: "/governance/capital-efficiency/",   enHref: "/en/governance/capital-efficiency/" },
-        { ja: "最前線",         en: "The frontier",        jaHref: "/governance/frontier/",             enHref: "/en/governance/frontier/" },
-        { ja: "IRツールボックス", en: "IR toolbox",        jaHref: "/governance/toolbox/",              enHref: "/en/governance/toolbox/" }
+    { head: IR_TOOLS, items: [
+        { ja: "決算短信の無料英訳", en: "Free English Translation of Earnings Releases",
+          jaHref: "https://tools.jpinv.com/ir-english-check/?source=website-ja-home", enHref: "https://tools.jpinv.com/ir-english-check/" }
       ] },
     { head: S("会社情報"), items: [
         { ja: "代表メッセージ", en: "Our Story", jaHref: "/%E4%BB%A3%E8%A1%A8%E3%83%A1%E3%83%83%E3%82%BB%E3%83%BC%E3%82%B8/", enHref: "/en/founder-message/" },
@@ -268,16 +261,18 @@
        ".jn-cta" and was painting the contact button's text navy on navy —
        it rendered as an empty dark block. */
     "#jii-nav .jn-menu a.jn-cta{color:#fff;margin:16px 40px 0;justify-content:center;padding:15px 0;}",
-    "@media(max-width:1000px){#jii-nav .jn-links,#jii-nav .jn-right .jn-cta{display:none;}#jii-nav .jn-burger{display:block;}",
+    "@media(max-width:1100px){#jii-nav .jn-links,#jii-nav .jn-right .jn-cta{display:none;}#jii-nav .jn-burger{display:block;}",
     "#jii-nav .jn-right{margin-left:auto;order:2;}#jii-nav .jn-burger{order:3;margin-left:0;}",
     "#jii-nav .jn-lang{padding:0 4px 0 0;}}",
     /* The full Japanese legal name makes the wordmark about 347px wide.
        Collapse the Japanese menu sooner so the brand, links, and right-side
        controls keep at least 30px of breathing room instead of overlapping. */
-    "@media(max-width:1205px){html[lang='ja'] #jii-nav .jn-links,html[lang='ja'] #jii-nav .jn-right .jn-cta{display:none;}",
+    "@media(max-width:1320px){html[lang='ja'] #jii-nav .jn-links,html[lang='ja'] #jii-nav .jn-right .jn-cta{display:none;}",
     "html[lang='ja'] #jii-nav .jn-burger{display:block;}html[lang='ja'] #jii-nav .jn-right{margin-left:auto;order:2;}",
     "html[lang='ja'] #jii-nav .jn-burger{order:3;margin-left:0;}html[lang='ja'] #jii-nav .jn-lang{padding:0 4px 0 0;}}",
-    "@media(min-width:1001px){#jii-nav .jn-menu{display:none!important;}}",
+    "@media(min-width:1101px) and (max-width:1440px){#jii-nav .jn-links{gap:24px;}#jii-nav .jn-lang{padding-inline:22px;}}",
+    "@media(min-width:1101px){html[lang='en'] #jii-nav .jn-menu{display:none!important;}}",
+    "@media(min-width:1321px){html[lang='ja'] #jii-nav .jn-menu{display:none!important;}}",
     "@media(max-width:760px){#jii-nav .jn-bar{padding-left:22px;}#jii-nav .jn-sub-in{height:auto;min-height:" + SUB_H + "px;padding:6px 12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 4px;overflow:visible;}#jii-nav .jn-sub a{min-width:0;padding:5px 0;text-align:center;white-space:normal;font-size:12px;line-height:1.35;}#jii-nav .jn-burger{margin-right:12px;}}",
     "@media(max-width:560px){#jii-nav .jn-logo img{display:none;}#jii-nav .jn-logo .jn-logo-sm{display:block;}}",
     "@media(max-width:420px){html[lang='ja'] .jp-keep{display:inline;white-space:normal;}}",
@@ -424,19 +419,6 @@
     "#jii-contact .jfc-btn{min-width:0;width:100%;max-width:330px;}}",
     "@media(max-width:520px){#jii-foot .jf-cols{grid-template-columns:1fr;}#jii-foot .jf-in{padding:40px 22px 26px;}",
     "#jii-foot .jf-mark{flex-direction:column;align-items:flex-start;}}",
-    /* The original English governance pages predate the shared curriculum
-       stylesheet. Their inline desktop table rule wins the cascade and bare
-       source URLs have no break opportunity, so mobile content is clipped by
-       body overflow. Confine only those legacy article surfaces here until
-       the English curriculum is regenerated on the current template. */
-    "@media(max-width:760px){.curriculum .post-content{min-width:0;overflow-wrap:anywhere;}",
-    ".curriculum .post-content table{display:block!important;width:100%!important;max-width:100%!important;overflow-x:auto!important;overscroll-behavior-inline:contain;}",
-    ".curriculum .post-content pre:not(.mermaid),.curriculum .post-content .mermaid{display:block;max-width:100%;overflow-x:auto;}",
-    ".curriculum .post-list-row{grid-template-columns:50px minmax(0,1fr)!important;min-width:0;}",
-    ".curriculum .post-list-row>div{min-width:0;}",
-    ".curriculum .post-list-meta{white-space:normal!important;overflow-wrap:anywhere;}",
-    ".curriculum .post-list-row>.post-list-meta{grid-column:2!important;padding-left:0!important;}",
-    ".curriculum .post-list-row>div .post-list-meta{padding-left:0!important;}}",
     /* retire the old systems wherever they still exist on the page */
     "nav#main-nav,nav.mobile-menu,#cmpnav{display:none!important;}",
     "footer:has(.footer-row){display:none!important;}",
@@ -617,12 +599,12 @@
      contextual CTA or an inquiry form. One clear conversion endpoint is
      enough; the shared strip is only a fallback for pages without one. */
   var onContact = path.replace(/\/$/, "") === href(CONTACT).replace(/\/$/, "");
-  // The IR reference library is self-service reading, not a training offer.
-  var inReferenceLibrary = /^\/(en\/)?governance(\/|$)/.test(path);
+  // The IR tools collection already offers a self-service action.
+  var inIrTools = path.replace(/\/$/, "") === href(IR_TOOLS).replace(/\/$/, "");
   var hasPageContact = document.querySelector(
     "#inquiry-form, #urgent-form, .cta-band, .cta-box, .contact-band"
   );
-  if (!onContact && !hasPageContact && !inReferenceLibrary && !/^\/(en\/)?research\/$/.test(path) &&
+  if (!onContact && !hasPageContact && !inIrTools && !/^\/(en\/)?research\/$/.test(path) &&
       !document.body.hasAttribute("data-withdrawn-report")) {
     var contactStrip = document.createElement("section");
     contactStrip.id = "jii-contact";
