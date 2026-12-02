@@ -124,9 +124,10 @@
       ] }
   ];
 
-  var POLICY = [
+  var FOOTER_LINKS = [
     { ja: "プライバシーポリシー", en: "Privacy policy", jaHref: "/privacy/", enHref: "/en/privacy/" },
-    { ja: "サイトマップ",         en: "Sitemap",        jaHref: "/sitemap/", enHref: "/en/sitemap/" }
+    { ja: "サイトマップ",         en: "Sitemap",        jaHref: "/sitemap/", enHref: "/en/sitemap/" },
+    { ja: "海外IRツール集", en: "IR Tools", jaHref: "/governance/", enHref: "/en/governance/" }
   ];
 
   var LEGAL_JA = "© Japan Investor Interface Co., Ltd.｜代表取締役 屋山テディ｜大阪府大阪市北区梅田1丁目2番2号 大阪駅前第2ビル 12-12";
@@ -570,9 +571,9 @@
     colsHtml += '<div>' + headHtml + '<ul>' + itemsHtml + '</ul></div>';
   }
 
-  var policyHtml = "";
-  for (var c3 = 0; c3 < POLICY.length; c3++) {
-    policyHtml += '<a href="' + esc(href(POLICY[c3])) + '">' + esc(label(POLICY[c3])) + '</a>';
+  var footerLinksHtml = "";
+  for (var c3 = 0; c3 < FOOTER_LINKS.length; c3++) {
+    footerLinksHtml += '<a href="' + esc(href(FOOTER_LINKS[c3])) + '">' + esc(label(FOOTER_LINKS[c3])) + '</a>';
   }
 
   var foot = document.createElement("footer");
@@ -584,7 +585,7 @@
         '<a href="' + homeHref + '" aria-label="' + (isEn ? "JII home" : "JII トップページへ") + '">' +
           '<img src="/assets/logo-jii-wordmark-white.svg" alt="Japan Investor Interface Co., Ltd." width="328" height="40" loading="lazy" decoding="async">' +
         '</a>' +
-        '<div class="jf-policy">' + policyHtml + '</div>' +
+        '<div class="jf-policy">' + footerLinksHtml + '</div>' +
       '</div>' +
       '<div class="jf-legal">' + (isEn ? LEGAL_EN : LEGAL_JA) + '</div>' +
     '</div>';

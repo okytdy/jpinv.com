@@ -44,18 +44,11 @@ function fileForPathname(pathname) {
 const publicFiles = walk(root);
 const fileSet = new Set(publicFiles.map(relative));
 // The public collection carries the official translation tool. Its discovery
-// links belong in the matching human sitemaps. Change the scope with site owner approval.
+// links belong in the shared footer. Change the scope with site owner approval.
 const irToolCollections = new Map([
-  ["/governance/", {
-    sitemap: "/sitemap/",
-    tool: "https://tools.jpinv.com/ir-english-check/?source=website-ja-home",
-  }],
-  ["/en/governance/", {
-    sitemap: "/en/sitemap/",
-    tool: "https://tools.jpinv.com/ir-english-check/",
-  }],
+  ["/governance/", "https://tools.jpinv.com/ir-english-check/?source=website-ja-home"],
+  ["/en/governance/", "https://tools.jpinv.com/ir-english-check/"],
 ]);
-const irToolSitemapLinks = new Map();
 const htmlFiles = publicFiles.filter(
   (file) => file.endsWith(".html") && !path.basename(file).includes(".bak"),
 );
@@ -84,8 +77,8 @@ for (const file of htmlFiles) {
     ...Array.from(body.matchAll(/<a\b[^>]*\bhref\s*=\s*["']([^"']+)["'][^>]*>/gi), (match) => match[1]),
     ...Array.from(body.matchAll(/\bdata-share-url\s*=\s*["']([^"']+)["']/gi), (match) => match[1]),
   ];
-  const collectionPage = irToolCollections.get(sourceRoute);
-  if (collectionPage && (targets.length !== 1 || targets[0] !== collectionPage.tool)) {
+  const approvedTool = irToolCollections.get(sourceRoute);
+  if (approvedTool && (targets.length !== 1 || targets[0] !== approvedTool)) {
     report("IR tools page must link only to its approved translation tool", source, targets.join(", "));
   }
   for (const raw of targets) {
@@ -105,26 +98,24 @@ for (const file of htmlFiles) {
     }
     const targetRoute = routeForFile(path.join(root, ...targetFile.split("/")));
     if (redirects.has(targetRoute)) report("internal link uses redirect", source, raw);
-    const irTools = irToolCollections.get(targetRoute);
-    if (irTools) {
-      if (irTools.sitemap !== sourceRoute) {
-        report("IR tools discovery link outside its sitemap", source, raw);
-      } else {
-        irToolSitemapLinks.set(targetRoute, (irToolSitemapLinks.get(targetRoute) ?? 0) + 1);
-      }
+    if (irToolCollections.has(targetRoute)) {
+      report("IR tools discovery link outside the shared footer", source, raw);
     }
   }
 }
 
 const nav = fs.readFileSync(path.join(root, "assets", "nav.js"), "utf8");
-for (const [collection, { sitemap }] of irToolCollections) {
-  if (!fileSet.has(fileForPathname(collection))) report("missing IR tools page", sitemap, collection);
-  if (irToolSitemapLinks.get(collection) !== 1) {
-    report("expected one IR tools discovery link", sitemap, collection);
+const footerLinks = nav.match(/var FOOTER_LINKS = \[([\s\S]*?)\n  \];/)?.[1] ?? "";
+const irToolLinkPattern = /["'\x60](?:https:\/\/jpinv\.com)?(\/(?:en\/)?governance\/?)(?:[?#][^"'\x60]*)?["'\x60]/gi;
+const footerToolRoutes = Array.from(footerLinks.matchAll(irToolLinkPattern), (match) => match[1]);
+for (const collection of irToolCollections.keys()) {
+  if (!fileSet.has(fileForPathname(collection))) report("missing IR tools page", "assets/nav.js", collection);
+  if (footerToolRoutes.filter((route) => route === collection).length !== 1) {
+    report("expected one IR tools link in the shared footer", "assets/nav.js", collection);
   }
 }
-if (/["'`](?:https:\/\/jpinv\.com)?\/(?:en\/)?governance\/?(?:[?#][^"'\x60]*)?["'\x60]/i.test(nav)) {
-  report("IR tools discovery link in shared navigation", "assets/nav.js", "/governance/");
+if (irToolLinkPattern.test(nav.replace(footerLinks, ""))) {
+  report("IR tools discovery link outside the footer link list", "assets/nav.js", "/governance/");
 }
 
 const sitemapPath = path.join(root, "sitemap.xml");
