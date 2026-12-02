@@ -121,13 +121,13 @@
         { ja: "会社概要",       en: "Company Profile",          jaHref: "/%E4%BC%9A%E7%A4%BE%E6%A6%82%E8%A6%81/", enHref: "/en/company/" },
         { ja: "沿革",           en: "History",                  jaHref: "/%E6%B2%BF%E9%9D%A9/", enHref: "/en/history/" },
         { ja: "お問い合わせ",   en: "Contact",                  jaHref: CONTACT.jaHref, enHref: CONTACT.enHref }
-      ] }
+      ] },
+    { head: { ja: "海外IRツール集", en: "IR Tools", jaHref: "/ir-tools/", enHref: "/en/ir-tools/" }, items: [] }
   ];
 
   var FOOTER_LINKS = [
     { ja: "プライバシーポリシー", en: "Privacy policy", jaHref: "/privacy/", enHref: "/en/privacy/" },
-    { ja: "サイトマップ",         en: "Sitemap",        jaHref: "/sitemap/", enHref: "/en/sitemap/" },
-    { ja: "海外IRツール集", en: "IR Tools", jaHref: "/governance/", enHref: "/en/governance/" }
+    { ja: "サイトマップ",         en: "Sitemap",        jaHref: "/sitemap/", enHref: "/en/sitemap/" }
   ];
 
   var LEGAL_JA = "© Japan Investor Interface Co., Ltd.｜代表取締役 屋山テディ｜大阪府大阪市北区梅田1丁目2番2号 大阪駅前第2ビル 12-12";
@@ -356,9 +356,9 @@
     "#jii-foot a{color:#cfd6e2;text-decoration:none;}",
     "#jii-foot a:hover{color:#fff;text-decoration:underline;}",
     "#jii-foot .jf-in{max-width:1100px;margin:0 auto;padding:56px 48px 30px;}",
-    "#jii-foot .jf-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;}",
+    "#jii-foot .jf-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;}",
     "#jii-foot .jf-head{display:block;color:#fff;font-size:13.5px;font-weight:500;letter-spacing:.05em;",
-    "padding-bottom:11px;margin-bottom:12px;border-bottom:1px solid rgba(255,255,255,.18);}",
+    "padding-bottom:11px;margin:0 0 12px;border-bottom:1px solid rgba(255,255,255,.18);}",
     "#jii-foot ul{list-style:none;margin:0;padding:0;}",
     "#jii-foot li{margin-bottom:7px;font-size:12.5px;line-height:1.6;}",
     "#jii-foot li a{color:rgba(255,255,255,.72);}",
@@ -568,7 +568,7 @@
     var headHtml = headHref
       ? '<a class="jf-head" href="' + esc(headHref) + '">' + headLabel + '</a>'
       : '<h2 class="jf-head">' + headLabel + '</h2>';
-    colsHtml += '<div>' + headHtml + '<ul>' + itemsHtml + '</ul></div>';
+    colsHtml += '<div>' + headHtml + (itemsHtml ? '<ul>' + itemsHtml + '</ul>' : '') + '</div>';
   }
 
   var footerLinksHtml = "";
@@ -594,7 +594,7 @@
      enough; the shared strip is only a fallback for pages without one. */
   var onContact = path.replace(/\/$/, "") === href(CONTACT).replace(/\/$/, "");
   // The IR tools collection already offers a self-service action.
-  var inIrTools = /^\/(?:en\/)?governance\/?$/.test(path);
+  var inIrTools = /^\/(?:en\/)?ir-tools(?:\/|$)/.test(path);
   var hasPageContact = document.querySelector(
     "#inquiry-form, #urgent-form, .cta-band, .cta-box, .contact-band"
   );

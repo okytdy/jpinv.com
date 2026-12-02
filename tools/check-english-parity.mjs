@@ -21,9 +21,9 @@ for(const f of fs.readdirSync(path.join(root,'content/english-parity')).filter(f
  assert(en.includes(`hreflang="ja" href="https://jpinv.com/${encodeURI(r.source.replace(/index\.html$/,''))}"`),`${r.target}: Japanese language link missing`);
  assert(!/__PARITY_PROTECTED_|JII\s*KEEP/.test(en),`${r.target}: unfinished text`);pages.add(r.target);
 }
-pages.add('en/governance/index.html');
-assert(read('governance/index.html').includes('hreflang="en" href="https://jpinv.com/en/governance/"'),'IR tools: English alternate missing');
-assert(read('en/governance/index.html').includes('hreflang="ja" href="https://jpinv.com/governance/"'),'IR tools: Japanese alternate missing');
+pages.add('en/ir-tools/index.html');
+assert(read('ir-tools/index.html').includes('hreflang="en" href="https://jpinv.com/en/ir-tools/"'),'IR tools: English alternate missing');
+assert(read('en/ir-tools/index.html').includes('hreflang="ja" href="https://jpinv.com/ir-tools/"'),'IR tools: Japanese alternate missing');
 for(const f of fs.readdirSync(path.join(root,'content/compounders/parity'))){
  const r=JSON.parse(read('content/compounders/parity/'+f)),source=read(r.source),target=read(r.target);
  assert(hash(source)===r.sourceSha256,`${r.key}: Japanese profile source changed`);

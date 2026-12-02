@@ -18,7 +18,7 @@ from pathlib import Path
 from company_names import normalize_company_name_en
 
 # The one navigation for jpinv.com. See assets/nav.js.
-NAV_TAG = '<script src="/assets/nav.js?v=beda3a552d" defer></script>'
+NAV_TAG = '<script src="/assets/nav.js?v=5ab109fc77" defer></script>'
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, "compounders", "feed", "data", "watchlist_signals.json")
