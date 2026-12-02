@@ -1,83 +1,66 @@
 (() => {
   const form = document.querySelector('.rc-filter');
   const query = document.querySelector('#rc-query');
+  const category = document.querySelector('#rc-category');
   const documentType = document.querySelector('#rc-document');
   const count = document.querySelector('#rc-count');
   const empty = document.querySelector('.rc-empty');
-  const normalize = (text) => text.normalize('NFKC').toLowerCase().replaceAll('髙', '高').replace(/[−–]/g, '-');
-  const groups = [...document.querySelectorAll('.rc-group')];
-  const patterns = [...document.querySelectorAll('.rc-pattern')].map((pattern) => {
-    const heading = pattern.querySelector('summary');
-    const text = normalize(heading.textContent + ' ' + (pattern.dataset.keywords || ''));
-    const examples = [...pattern.querySelectorAll('.rc-example')].map((example) => {
-      const label = normalize(example.querySelector('summary').textContent);
-      const cases = [...example.querySelectorAll('.rc-case')].map((element) => ({
-        element,
-        text: text + ' ' + label + ' ' + normalize(element.textContent + ' ' + (element.dataset.keywords || '')),
-      }));
-      return {example, cases, rest: example.querySelector('.rc-case-more')};
-    });
-    return {pattern, examples};
-  });
-  let wasFiltering = false;
+  const more = document.querySelector('#rc-more');
+  const increment = 6;
+  const normalize = text => text.normalize('NFKC').toLowerCase().replaceAll('髙', '高').replace(/[−–]/g, '-');
+  const cases = [...document.querySelectorAll('.rc-case')].map(element => ({
+    element,
+    text: normalize(element.textContent + ' ' + element.dataset.keywords),
+  }));
+  let limit = increment;
+
+  function filteredCases() {
+    const words = normalize(query.value).trim().split(/\s+/u).filter(Boolean);
+    return cases.filter(({element, text}) => (
+      (!category.value || element.dataset.category === category.value) &&
+      (!documentType.value || element.dataset.document === documentType.value) &&
+      words.every(word => text.includes(word))
+    ));
+  }
+
+  function render() {
+    const matches = filteredCases();
+    const visible = new Set(matches.slice(0, limit));
+    for (const item of cases) item.element.hidden = !visible.has(item);
+    const notices = new Set(matches.map(({element}) => element.dataset.notice));
+    count.textContent = count.dataset.format.replace('{spots}', matches.length).replace('{notices}', notices.size);
+    if (visible.size < matches.length) count.textContent += `（${visible.size}箇所を表示）`;
+    empty.hidden = matches.length !== 0;
+    more.hidden = visible.size >= matches.length;
+  }
 
   function filter() {
-    const words = normalize(query.value).trim().split(/\s+/u).filter(Boolean);
-    const active = Boolean(words.length || documentType.value);
-    const notices = new Set();
-    let hits = 0;
-    for (const {pattern, examples} of patterns) {
-      let visibleExamples = 0;
-      let singleExample;
-      for (const {example, cases, rest} of examples) {
-        const typeMatches = !documentType.value || documentType.value === example.dataset.document;
-        let exampleFound = false;
-        for (const {element, text} of cases) {
-          const match = typeMatches && words.every(word => text.includes(word));
-          element.hidden = !match;
-          if (match) {
-            hits += 1;
-            exampleFound = true;
-            notices.add(example.dataset.notice);
-          }
-        }
-        if (rest) {
-          rest.hidden = !rest.querySelector('.rc-case:not([hidden])');
-          if (active && !rest.hidden && cases[0].element.hidden) rest.open = true;
-          if (!active && wasFiltering) rest.open = false;
-        }
-        example.hidden = !exampleFound;
-        if (exampleFound) {
-          visibleExamples += 1;
-          singleExample = example;
-        }
-      }
-      pattern.hidden = visibleExamples === 0;
-      if (active || wasFiltering) pattern.open = active && visibleExamples > 0;
-      if (active && visibleExamples === 1) singleExample.open = true;
-    }
-    for (const group of groups) group.hidden = !group.querySelector('.rc-pattern:not([hidden])');
-    count.textContent = count.dataset.format.replace('{spots}', hits).replace('{notices}', notices.size);
-    empty.hidden = Boolean(hits);
-    wasFiltering = active;
+    limit = increment;
+    render();
   }
 
   function revealAnchor() {
-    const id = location.hash.slice(1);
-    if (!id) return;
-    const target = document.getElementById(id);
-    if (!target?.classList.contains('rc-case')) return;
-    if (target.hidden) {
+    const target = document.getElementById(location.hash.slice(1));
+    const index = cases.findIndex(({element}) => element === target);
+    if (index !== -1 && target.hidden) {
       query.value = '';
+      category.value = '';
       documentType.value = '';
-      filter();
+      limit = Math.ceil((index + 1) / increment) * increment;
+      render();
+      requestAnimationFrame(() => target.scrollIntoView({block: 'start'}));
+    } else if (target?.id.startsWith('pattern-')) {
+      target.closest('details').open = true;
+      requestAnimationFrame(() => target.scrollIntoView({block: 'start'}));
     }
-    for (let node = target.parentElement; node; node = node.parentElement) {
-      if (node instanceof HTMLDetailsElement) node.open = true;
-    }
-    requestAnimationFrame(() => target.scrollIntoView({block:'start'}));
   }
 
+  more.addEventListener('click', () => {
+    const firstHidden = filteredCases()[limit];
+    limit += increment;
+    render();
+    firstHidden?.element.querySelector('h3 a').focus();
+  });
   form.addEventListener('input', filter);
   form.addEventListener('submit', event => event.preventDefault());
   form.addEventListener('reset', () => requestAnimationFrame(filter));

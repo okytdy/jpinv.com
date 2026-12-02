@@ -4,13 +4,13 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Free IR glossary builder | JII</title>
-  <meta name="description" content="Paste Japanese IR text to find English equivalents from JII’s reference glossary. Choose the terms you need, edit them to match your company’s wording and export a two-column CSV.">
+  <meta name="description" content="Choose the Japanese and English versions of a published IR deck, review the terms and download a glossary CSV.">
   <link rel="canonical" href="https://jpinv.com/en/ir-tools/glossary/">
   <link rel="alternate" hreflang="ja" href="https://jpinv.com/ir-tools/glossary/">
   <link rel="alternate" hreflang="en" href="https://jpinv.com/en/ir-tools/glossary/">
   <link rel="alternate" hreflang="x-default" href="https://jpinv.com/ir-tools/glossary/">
   <meta property="og:title" content="Free IR glossary builder | JII">
-  <meta property="og:description" content="Paste Japanese IR text to find English equivalents from JII’s reference glossary. Choose the terms you need, edit them to match your company’s wording and export a two-column CSV.">
+  <meta property="og:description" content="Choose the Japanese and English versions of a published IR deck, review the terms and download a glossary CSV.">
   <meta property="og:url" content="https://jpinv.com/en/ir-tools/glossary/">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://jpinv.com/og/jii-default.png">
@@ -20,26 +20,67 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600&amp;family=Noto+Serif+JP:wght@400&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/ir-tools.css?v=78fdd68b38">
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Free IR glossary builder","description":"Paste Japanese IR text to find English equivalents from JII’s reference glossary. Choose the terms you need, edit them to match your company’s wording and export a two-column CSV.","url":"https://jpinv.com/en/ir-tools/glossary/","inLanguage":"en","isAccessibleForFree":true}</script>
+  <link rel="stylesheet" href="/assets/ir-tools.css?v=d551c40774">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Free IR glossary builder","description":"Choose the Japanese and English versions of a published IR deck, review the terms and download a glossary CSV.","url":"https://jpinv.com/en/ir-tools/glossary/","inLanguage":"en","isAccessibleForFree":true}</script>
 </head>
 <body>
   <main id="main-content">
-    <section class="ir-hero" aria-labelledby="ir-title">
+    <section class="ir-hero ir-glossary-hero" aria-labelledby="ir-title">
       <div class="ir-wrap">
         <a class="ir-reference-link" href="/en/ir-tools/">Free IR Tools</a>
         <h1 id="ir-title">Free IR glossary builder</h1>
-        <p>Paste Japanese IR text to find English equivalents from JII’s reference glossary. Choose the terms you need, edit them to match your company’s wording and export a two-column CSV.</p>
-        <p class="ir-note">Your text and glossary are processed in your browser.</p>
+        <p>Choose the Japanese and English versions of a published IR deck, review the terms and download a glossary CSV.</p>
+        <p class="ir-note">Your files are processed in your browser.</p>
       </div>
     </section>
     <div class="ir-wrap ir-glossary">
-      <form id="glossary-search">
+      <form id="glossary-decks">
+        <h2>Choose your Japanese and English decks</h2>
+        <p class="ir-glossary-status" id="glossary-deck-help">Choose the published versions of the same deck. Use PowerPoint (PPTX) or a PDF with selectable text, up to 50 MB and 120 pages per file.</p>
+        <div class="ir-glossary-files">
+          <div>
+            <label for="glossary-ja-file">Japanese deck</label>
+            <input type="file" id="glossary-ja-file" accept=".pptx,.pdf" aria-describedby="glossary-deck-help" required>
+          </div>
+          <div>
+            <label for="glossary-en-file">English deck</label>
+            <input type="file" id="glossary-en-file" accept=".pptx,.pdf" aria-describedby="glossary-deck-help" required>
+          </div>
+        </div>
+        <div class="ir-glossary-actions">
+          <button class="ir-action" id="glossary-extract" type="submit">Extract terms</button>
+          <button id="glossary-deck-example" type="button">Try a sample</button>
+        </div>
+        <p class="ir-glossary-status" id="glossary-deck-status" role="status"></p>
+      </form>
+      <section aria-labelledby="glossary-heading">
+        <h2 id="glossary-heading" tabindex="-1">Your glossary</h2>
+        <p class="ir-glossary-status" id="glossary-origin" hidden></p>
+        <p class="ir-glossary-status" id="glossary-review" hidden>Check the sources and select the entries to include in the CSV.</p>
+        <label class="ir-glossary-result-filter" id="glossary-filter-label" hidden>Filter terms
+          <input type="search" id="glossary-filter" autocomplete="off">
+        </label>
+        <p class="ir-glossary-status" id="glossary-count" role="status"></p>
+        <table aria-labelledby="glossary-heading">
+          <thead><tr><th scope="col" class="ir-glossary-include">Include</th><th scope="col">Japanese</th><th scope="col">English</th><th scope="col"><span class="ir-sr-only">Action</span></th></tr></thead>
+          <tbody id="glossary-entries"></tbody>
+        </table>
+        <div class="ir-glossary-actions">
+          <button id="glossary-more" type="button" hidden>Show more</button>
+          <button id="glossary-add" type="button">Add a term</button>
+          <button class="ir-action" id="glossary-download" type="button" disabled>Download CSV</button>
+        </div>
+        <p class="ir-glossary-status" id="glossary-status" role="alert"></p>
+        <p class="ir-glossary-status">In either earnings-release tool, open Supplemental materials and select the CSV as your glossary.</p>
+      </section>
+      <details class="ir-glossary-paste">
+        <summary>Look up Japanese text in the JII glossary</summary>
+        <form id="glossary-search">
         <label for="glossary-source">Japanese IR text</label>
         <textarea id="glossary-source" maxlength="30000" required spellcheck="false"></textarea>
         <div class="ir-glossary-actions">
           <button class="ir-action" id="glossary-find" type="submit" data-reference="/assets/ir-glossary-terms.json?v=517317d72e">Find suggested terms</button>
-          <button id="glossary-example" type="button">Try a sample</button>
+          <button id="glossary-example" type="button">Show sample text</button>
         </div>
         <p class="ir-glossary-status" id="glossary-suggestion-status" role="status"></p>
         <table id="glossary-suggestion-table" aria-label="Suggested terms" hidden>
@@ -47,23 +88,10 @@
           <tbody id="glossary-suggestions"></tbody>
         </table>
       </form>
-      <section aria-labelledby="glossary-heading">
-        <h2 id="glossary-heading">Your glossary</h2>
-        <p class="ir-glossary-status" id="glossary-count" role="status"></p>
-        <table aria-labelledby="glossary-heading">
-          <thead><tr><th scope="col">Japanese</th><th scope="col">English</th><th scope="col"><span class="ir-sr-only">Action</span></th></tr></thead>
-          <tbody id="glossary-entries"></tbody>
-        </table>
-        <div class="ir-glossary-actions">
-          <button id="glossary-add" type="button">Add a term</button>
-          <button class="ir-action" id="glossary-download" type="button" disabled>Download CSV</button>
-        </div>
-        <p class="ir-glossary-status" id="glossary-status" role="alert"></p>
-        <p class="ir-glossary-status">In either earnings-release tool, open Supplemental materials and select the CSV as your glossary.</p>
-      </section>
+      </details>
     </div>
   </main>
   <script src="/assets/nav.js?v=2075c0e91a" defer></script>
-  <script type="module" src="/assets/ir-glossary.js?v=69b370cf9c"></script>
+  <script type="module" src="/assets/ir-glossary.js?v=7d909db0fa"></script>
 </body>
 </html>

@@ -21,33 +21,7 @@
 </head>
 <body data-jii-language-fallback="/en/ir-tools/">
   <main id="main-content" tabindex="-1">
-    <header class="rc-header ir-wrap rc-wrap">
-      <a class="rc-parent" href="/ir-tools/">{{BACK}}</a>
-      <h1>{{HEADING}}</h1>
-      <p>{{INTRO}}</p>
-    </header>
-    <div class="ir-wrap rc-wrap rc-body">
-      <form class="rc-filter" role="search" aria-label="{{SEARCH_REGION}}" hidden>
-        <div class="rc-query">
-          <label for="rc-query">{{SEARCH}}</label>
-          <input type="search" id="rc-query" placeholder="{{PLACEHOLDER}}" autocomplete="off">
-        </div>
-        <div class="rc-document">
-          <label for="rc-document">{{DOCUMENTS_LABEL}}</label>
-          <select id="rc-document">
-            <option value="">{{ALL_DOCUMENTS}}</option>
-{{DOCUMENTS}}
-          </select>
-        </div>
-        <button type="reset">{{RESET}}</button>
-      </form>
-      <p class="rc-count" role="status" id="rc-count" data-format="{{COUNT_FORMAT}}">{{COUNT}}</p>
-      <p class="rc-empty" hidden>{{EMPTY}}</p>
-      <div id="rc-results">
-{{GROUPS}}
-      </div>
-      <p class="rc-scope">{{SCOPE}}</p>
-    </div>
+    {{BOOK}}
   </main>
   <script src="/assets/ir-corrections.js?v={{JS}}" defer></script>
   <script src="/assets/nav.js?v={{NAV}}" defer></script>
