@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>英文IR訂正事例集｜海外IRツール集｜JII</title>
-  <meta name="description" content="日本の上場会社が公表した英文IR資料の訂正事例を検索できます。和文原本、訂正前の英文、訂正後の英文を比較し、公表前の確認に役立てられます。">
+  <title>{{PAGE_TITLE}}</title>
+  <meta name="description" content="{{DESCRIPTION}}">
   <link rel="canonical" href="https://jpinv.com/ir-tools/corrections/">
-  <meta property="og:title" content="英文IR訂正事例集｜海外IRツール集｜JII">
-  <meta property="og:description" content="英文IRの訂正事例を、確認したい項目から検索。和文原本と英文訂正の該当箇所を照合できます。">
+  <meta property="og:title" content="{{PAGE_TITLE}}">
+  <meta property="og:description" content="{{DESCRIPTION}}">
   <meta property="og:url" content="https://jpinv.com/ir-tools/corrections/">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://jpinv.com/og/jii-default.png">
@@ -21,41 +21,32 @@
 </head>
 <body data-jii-language-fallback="/en/ir-tools/">
   <main id="main-content" tabindex="-1">
-    <header class="rc-header">
-      <div class="ir-wrap rc-wrap">
-        <a class="rc-parent" href="/ir-tools/">← 海外IRツール集</a>
-        <h1>英文IR訂正事例集</h1>
-        <p>日本の上場会社が公表した英文IR資料の訂正実例を、和文原本と照らし合わせて紹介します。決議日、金額の単位、勘定科目など、確認したい項目から検索できます。</p>
-      </div>
+    <header class="rc-header ir-wrap rc-wrap">
+      <a class="rc-parent" href="/ir-tools/">{{BACK}}</a>
+      <h1>{{HEADING}}</h1>
+      <p>{{INTRO}}</p>
     </header>
     <div class="ir-wrap rc-wrap rc-body">
-      <form class="rc-filter" role="search" aria-label="訂正事例を検索" hidden>
+      <form class="rc-filter" role="search" aria-label="{{SEARCH_REGION}}" hidden>
         <div class="rc-query">
-          <label for="rc-query">キーワード</label>
-          <input type="search" id="rc-query" placeholder="決議日、billion、9347" autocomplete="off">
+          <label for="rc-query">{{SEARCH}}</label>
+          <input type="search" id="rc-query" placeholder="{{PLACEHOLDER}}" autocomplete="off">
         </div>
-        <div>
-          <label for="rc-category">誤りの種類</label>
-          <select id="rc-category">
-            <option value="">すべて</option>
-{{CATEGORIES}}
-          </select>
-        </div>
-        <div>
-          <label for="rc-document">資料種別</label>
+        <div class="rc-document">
+          <label for="rc-document">{{DOCUMENTS_LABEL}}</label>
           <select id="rc-document">
-            <option value="">すべて</option>
+            <option value="">{{ALL_DOCUMENTS}}</option>
 {{DOCUMENTS}}
           </select>
         </div>
-        <button type="reset">クリア</button>
+        <button type="reset">{{RESET}}</button>
       </form>
-      <p class="rc-count" role="status"><span id="rc-count">{{FIELDS}}箇所／{{NOTICES}}件</span><span class="rc-count-label">訂正箇所／訂正公表</span></p>
-      <p class="rc-empty" hidden>一致する事例がありません。キーワードや絞り込み条件を変えてお試しください。</p>
+      <p class="rc-count" role="status" id="rc-count" data-format="{{COUNT_FORMAT}}">{{COUNT}}</p>
+      <p class="rc-empty" hidden>{{EMPTY}}</p>
       <div id="rc-results">
-{{CARDS}}
+{{GROUPS}}
       </div>
-      <p class="rc-scope">掲載範囲は{{FROM}}から{{TO}}までの公表資料のうち、JIIが和文と英文を照合した事例です。比較欄では該当箇所の抜粋または要約を示しています。</p>
+      <p class="rc-scope">{{SCOPE}}</p>
     </div>
   </main>
   <script src="/assets/ir-corrections.js?v={{JS}}" defer></script>

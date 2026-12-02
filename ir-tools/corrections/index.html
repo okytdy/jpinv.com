@@ -3,11 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>英文IR訂正事例集｜海外IRツール集｜JII</title>
-  <meta name="description" content="日本の上場会社が公表した英文IR資料の訂正事例を検索できます。和文原本、訂正前の英文、訂正後の英文を比較し、公表前の確認に役立てられます。">
+  <title>英文IR資料の公表前チェック・訂正事例集 | JII</title>
+  <meta name="description" content="公開された英文IR資料の訂正事例をもとに、公表前の和英照合で確認する箇所と方法をまとめました。">
   <link rel="canonical" href="https://jpinv.com/ir-tools/corrections/">
-  <meta property="og:title" content="英文IR訂正事例集｜海外IRツール集｜JII">
-  <meta property="og:description" content="英文IRの訂正事例を、確認したい項目から検索。和文原本と英文訂正の該当箇所を照合できます。">
+  <meta property="og:title" content="英文IR資料の公表前チェック・訂正事例集 | JII">
+  <meta property="og:description" content="公開された英文IR資料の訂正事例をもとに、公表前の和英照合で確認する箇所と方法をまとめました。">
   <meta property="og:url" content="https://jpinv.com/ir-tools/corrections/">
   <meta property="og:type" content="website">
   <meta property="og:image" content="https://jpinv.com/og/jii-default.png">
@@ -17,39 +17,25 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400&amp;family=Noto+Sans+JP:wght@400;500;600&amp;family=Noto+Serif+JP:wght@400&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/ir-tools.css?v=e13b96f31e">
-  <link rel="stylesheet" href="/assets/ir-corrections.css?v=60f27f87bc">
+  <link rel="stylesheet" href="/assets/ir-corrections.css?v=0c07f6a00f">
 </head>
 <body data-jii-language-fallback="/en/ir-tools/">
   <main id="main-content" tabindex="-1">
-    <header class="rc-header">
-      <div class="ir-wrap rc-wrap">
-        <a class="rc-parent" href="/ir-tools/">← 海外IRツール集</a>
-        <h1>英文IR訂正事例集</h1>
-        <p>日本の上場会社が公表した英文IR資料の訂正実例を、和文原本と照らし合わせて紹介します。決議日、金額の単位、勘定科目など、確認したい項目から検索できます。</p>
-      </div>
+    <header class="rc-header ir-wrap rc-wrap">
+      <a class="rc-parent" href="/ir-tools/">海外IRツール集に戻る</a>
+      <h1>英文IR資料の公表前チェック</h1>
+      <p>英文資料を公表する前に、各項目の確認方法に沿って和文と照合し、必要に応じて訂正事例をご参照ください。</p>
     </header>
     <div class="ir-wrap rc-wrap rc-body">
-      <form class="rc-filter" role="search" aria-label="訂正事例を検索" hidden>
+      <form class="rc-filter" role="search" aria-label="英文IR訂正事例の検索" hidden>
         <div class="rc-query">
           <label for="rc-query">キーワード</label>
-          <input type="search" id="rc-query" placeholder="決議日、billion、9347" autocomplete="off">
+          <input type="search" id="rc-query" placeholder="金額、増減、会社名など" autocomplete="off">
         </div>
-        <div>
-          <label for="rc-category">誤りの種類</label>
-          <select id="rc-category">
-            <option value="">すべて</option>
-            <option value="数値・単位・増減">数値・単位・増減</option>
-            <option value="日付・期間">日付・期間</option>
-            <option value="項目・帰属">項目・帰属</option>
-            <option value="名称・役職">名称・役職</option>
-            <option value="記載漏れ・参照">記載漏れ・参照</option>
-            <option value="条件・意味">条件・意味</option>
-          </select>
-        </div>
-        <div>
+        <div class="rc-document">
           <label for="rc-document">資料種別</label>
           <select id="rc-document">
-            <option value="">すべて</option>
+            <option value="">すべての資料</option>
             <option value="決算短信">決算短信</option>
             <option value="決算説明資料">決算説明資料</option>
             <option value="決算発表資料">決算発表資料</option>
@@ -57,804 +43,953 @@
             <option value="適時開示">適時開示</option>
           </select>
         </div>
-        <button type="reset">クリア</button>
+        <button type="reset">絞り込みを解除</button>
       </form>
-      <p class="rc-count" role="status"><span id="rc-count">55箇所／35件</span><span class="rc-count-label">訂正箇所／訂正公表</span></p>
-      <p class="rc-empty" hidden>一致する事例がありません。キーワードや絞り込み条件を変えてお試しください。</p>
+      <p class="rc-count" role="status" id="rc-count" data-format="{notices}件の訂正資料・{spots}箇所">35件の訂正資料・55箇所</p>
+      <p class="rc-empty" hidden>該当する事例はありません。</p>
       <div id="rc-results">
-      <article class="rc-card" id="ir-8316-20261127-586228-1" data-notice="ir-8316-20261127-586228" data-category="数値・単位・増減" data-document="決算短信" data-keywords="">
-        <h2><a href="#ir-8316-20261127-586228-1">当第1四半期の包括利益</a></h2>
-        <p class="rc-card-meta"><span>三井住友フィナンシャルグループ（8316）</span><span>第1四半期決算短信の訂正資料</span><time datetime="2026-11-27">2026年11月27日</time><span class="rc-category">数値・単位・増減</span></p>
-        <dl class="rc-compare">
-          <div><dt>和文資料（訂正後）</dt><dd>799,218百万円</dd></div>
-          <div><dt>訂正前の英文</dt><dd>779,218 million yen</dd></div>
-          <div><dt>訂正後の英文</dt><dd>799,218 million yen</dd></div>
-        </dl>
-        <p class="rc-check"><strong>公表前の確認ポイント</strong>　訂正後の和文と英文を同じ版にそろえ、訂正箇所を含めた関連項目を照合する。</p>
-        <p class="rc-note">和文出典は11月13日公表の訂正資料です。比較には同資料の訂正後の数値を使っています。</p>
-        <ul class="rc-sources" aria-label="出典">
-          <li><a href="https://www2.jpx.co.jp/disc/83160/140120261112576102.pdf#page=1">和文出典 · PDF 1ページ目</a><span class="rc-source-title">(訂正・数値データ訂正)「2027年3月期 第1四半期決算短信〔日本基準〕(連結)」の訂正について（2026年11月13日）</span><span class="rc-source-spot">（訂正後）連結経営成績の注記「包括利益」</span></li>
-          <li><a href="https://www2.jpx.co.jp/disc/83160/140120261125586228.pdf#page=1">英文訂正・訂正前後 · PDF 1ページ目</a><span class="rc-source-title">Correction to &quot;Corrections to the Consolidated financial results for the three months ended June 30, 2026&lt;Under Japanese GAAP&gt;&quot;（2026年11月27日）</span><span class="rc-source-spot">II. Corrected Section › Summary › Notes 1(a)</span></li>
-        </ul>
-      </article>
-      <article class="rc-card" id="ir-8233-20261126-584960-1" data-notice="ir-8233-20261126-584960" data-category="数値・単位・増減" data-document="決算短信" data-keywords="">
-        <h2><a href="#ir-8233-20261126-584960-1">その他の事業の営業利益</a></h2>
-        <p class="rc-card-meta"><span>髙島屋（8233）</span><span>中間決算短信</span><time datetime="2026-11-26">2026年11月26日</time><span class="rc-category">数値・単位・増減</span></p>
-        <dl class="rc-compare">
-          <div><dt>和文原本</dt><dd>増収・減益</dd></div>
-          <div><dt>訂正前の英文</dt><dd>increased revenue and profit</dd></div>
-          <div><dt>訂正後の英文</dt><dd>an increase in revenue but a decrease in profit</dd></div>
-        </dl>
-        <p class="rc-check"><strong>公表前の確認ポイント</strong>　本文の増減方向を日本語の説明と直前の増減率の両方に照合する。</p>
-        <ul class="rc-sources" aria-label="出典">
-          <li><a href="https://www2.jpx.co.jp/disc/82330/140120261012549164.pdf#page=7">和文出典 · PDF 7ページ目</a><span class="rc-source-title">2027年2月期 第2四半期(中間期)決算短信〔日本基準〕(連結)（2026年10月15日）</span><span class="rc-source-spot">経営成績の概況「その他」</span></li>
-          <li><a href="https://www2.jpx.co.jp/disc/82330/140120261124584960.pdf#page=1">英文訂正・訂正前後 · PDF 1ページ目</a><span class="rc-source-title">(Correction) Partial Correction to “Interim Consolidated Financial Results for the Six Months Ended August 31, 2026” (English Version Only)（2026年11月26日）</span><span class="rc-source-spot">Page 4 of the attached document › Others</span></li>
-        </ul>
-      </article>
-      <article class="rc-card" id="ir-5021-20261125-584397-1" data-notice="ir-5021-20261125-584397" data-category="数値・単位・増減" data-document="決算短信" data-keywords="">
-        <h2><a href="#ir-5021-20261125-584397-1">前期「その他」の売上高・計</a></h2>
-        <p class="rc-card-meta"><span>コスモエネルギーホールディングス（5021）</span><span>通期決算短信</span><time datetime="2026-11-25">2026年11月25日</time><span class="rc-category">数値・単位・増減</span></p>
-        <dl class="rc-compare">
-          <div><dt>和文原本</dt><dd>77,312百万円</dd></div>
-          <div><dt>訂正前の英文</dt><dd>77,313 million yen</dd></div>
-          <div><dt>訂正後の英文</dt><dd>77,312 million yen</dd></div>
-        </dl>
-        <p class="rc-check"><strong>公表前の確認ポイント</strong>　表の『その他』『計』と対象年度を固定して、出力した英文を照合する。</p>
-        <ul class="rc-sources" aria-label="出典">
-          <li><a href="https://www2.jpx.co.jp/disc/50210/140120260511522958.pdf#page=16">和文出典 · PDF 16ページ目</a><span class="rc-source-title">2026年3月期 決算短信〔日本基準〕(連結)（2026年5月12日）</span><span class="rc-source-spot">セグメント情報・前連結会計年度の表「その他」列 ×「計」行</span></li>
-          <li><a href="https://www2.jpx.co.jp/disc/50210/140120261120584397.pdf#page=1">英文訂正・訂正前後 · PDF 1ページ目</a><span class="rc-source-title">Partial Corrections to Consolidated Financial Results for the Fiscal Year Ended March 31, 2026（2026年11月25日）</span><span class="rc-source-spot">Notes to Segment information › FY2024 table › Other × Total</span></li>
-        </ul>
-      </article>
-      <article class="rc-card" id="ir-3148-20261124-584762-1" data-notice="ir-3148-20261124-584762" data-category="記載漏れ・参照" data-document="決算短信" data-keywords="">
-        <h2><a href="#ir-3148-20261124-584762-1">会計基準改正に伴う会計方針の変更</a></h2>
-        <p class="rc-card-meta"><span>クリエイトSDホールディングス（3148）</span><span>通期決算短信</span><time datetime="2026-11-24">2026年11月24日</time><span class="rc-category">記載漏れ・参照</span></p>
-        <dl class="rc-compare">
-          <div><dt>和文原本</dt><dd>無</dd></div>
-          <div><dt>訂正前の英文</dt><dd>Yes</dd></div>
-          <div><dt>訂正後の英文</dt><dd>None</dd></div>
-        </dl>
-        <p class="rc-check"><strong>公表前の確認ポイント</strong>　英文サマリーの選択肢と本文のキャッシュフロー金額を和文の同じ項目に照合する。</p>
-        <ul class="rc-sources" aria-label="出典">
-          <li><a href="https://www2.jpx.co.jp/disc/31480/140120260709590801.pdf#page=2">和文出典 · PDF 2ページ目</a><span class="rc-source-title">2026年5月期 決算短信〔日本基準〕(連結)（2026年7月13日）</span><span class="rc-source-spot">※注記事項（2）① 会計基準等の改正に伴う会計方針の変更</span></li>
-          <li><a href="https://www2.jpx.co.jp/disc/31480/140120261124584762.pdf#page=1">英文訂正・訂正前後 · PDF 1ページ目</a><span class="rc-source-title">(Correction) Notice of Partial Corrections to “Consolidated Financial Results for the Fiscal Year Ended May 31, 2026 (Japanese GAAP)”（2026年11月24日）</span><span class="rc-source-spot">(1) Summary Information › (2)(i)</span></li>
-        </ul>
-      </article>
-      <article class="rc-card" id="ir-3148-20261124-584762-2" data-notice="ir-3148-20261124-584762" data-category="数値・単位・増減" data-document="決算短信" data-keywords="">
-        <h2><a href="#ir-3148-20261124-584762-2">法人税等の支払額（本文）</a></h2>
-        <p class="rc-card-meta"><span>クリエイトSDホールディングス（3148）</span><span>通期決算短信</span><time datetime="2026-11-24">2026年11月24日</time><span class="rc-category">数値・単位・増減</span></p>
-        <dl class="rc-compare">
-          <div><dt>和文原本</dt><dd>8,274百万円</dd></div>
-          <div><dt>訂正前の英文</dt><dd>8,271 million yen</dd></div>
-          <div><dt>訂正後の英文</dt><dd>8,274 million yen</dd></div>
-        </dl>
-        <p class="rc-check"><strong>公表前の確認ポイント</strong>　英文サマリーの選択肢と本文のキャッシュフロー金額を和文の同じ項目に照合する。</p>
-        <ul class="rc-sources" aria-label="出典">
-          <li><a href="https://www2.jpx.co.jp/disc/31480/140120260709590801.pdf#page=5">和文出典 · PDF 5ページ目</a><span class="rc-source-title">2026年5月期 決算短信〔日本基準〕(連結)（2026年7月13日）</span><span class="rc-source-spot">当期のキャッシュ・フローの概況「営業活動によるキャッシュ・フロー」</span></li>
-          <li><a href="https://www2.jpx.co.jp/disc/31480/140120261124584762.pdf#page=2">英文訂正・訂正前後 · PDF 2ページ目</a><span class="rc-source-title">(Correction) Notice of Partial Corrections to “Consolidated Financial Results for the Fiscal Year Ended May 31, 2026 (Japanese GAAP)”（2026年11月24日）</span><span class="rc-source-spot">(2) Cash Flows from Operating Activities › Income taxes paid</span></li>
-        </ul>
-      </article>
-      <article class="rc-card" id="ir-3148-20261124-584762-3" data-notice="ir-3148-20261124-584762" data-category="数値・単位・増減" data-document="決算短信" data-keywords="">
-        <h2><a href="#ir-3148-20261124-584762-3">長期借入れによる収入（本文）</a></h2>
-        <p class="rc-card-meta"><span>クリエイトSDホールディングス（3148）</span><span>通期決算短信</span><time datetime="2026-11-24">2026年11月24日</time><span class="rc-category">数値・単位・増減</span></p>
-        <dl class="rc-compare">
-          <div><dt>和文原本</dt><dd>1,785百万円</dd></div>
-          <div><dt>訂正前の英文</dt><dd>1,500 million yen</dd></div>
-          <div><dt>訂正後の英文</dt><dd>1,785 million yen</dd></div>
-        </dl>
-        <p class="rc-check"><strong>公表前の確認ポイント</strong>　英文サマリーの選択肢と本文のキャッシュフロー金額を和文の同じ項目に照合する。</p>
-        <ul class="rc-sources" aria-label="出典">
-          <li><a href="https://www2.jpx.co.jp/disc/31480/140120260709590801.pdf#page=5">和文出典 · PDF 5ページ目</a><span class="rc-source-title">2026年5月期 決算短信〔日本基準〕(連結)（2026年7月13日）</span><span class="rc-source-spot">当期のキャッシュ・フローの概況「財務活動によるキャッシュ・フロー」</span></li>
-          <li><a href="https://www2.jpx.co.jp/disc/31480/140120261124584762.pdf#page=2">英文訂正・訂正前後 · PDF 2ページ目</a><span class="rc-source-title">(Correction) Notice of Partial Corrections to “Consolidated Financial Results for the Fiscal Year Ended May 31, 2026 (Japanese GAAP)”（2026年11月24日）</span><span class="rc-source-spot">(3) Cash Flows from Financing Activities › Proceeds from long-term borrowings</span></li>
-        </ul>
-      </article>
-      <article class="rc-card" id="ir-9347-20261120-584211-board-resolution-date" data-notice="ir-9347-20261120-584211" data-category="日付・期間" data-document="適時開示" data-keywords="自己株式 買付日 ToSTNeT-3">
-        <h2><a href="#ir-9347-20261120-584211-board-resolution-date">取締役会決議日の訂正</a></h2>
-        <p class="rc-card-meta"><span>日本管財ホールディングス（9347）</span><span>自己株式の取得結果</span><time datetime="2026-11-20">2026年11月20日</time><span class="rc-category">日付・期間</span></p>
-        <dl class="rc-compare">
-          <div><dt>和文原本</dt><dd>2026年11月19日</dd></div>
-          <div><dt>訂正前の英文</dt><dd>November 20, 2026</dd></div>
-          <div><dt>訂正後の英文</dt><dd>November 19, 2026</dd></div>
-        </dl>
-        <p class="rc-check"><strong>公表前の確認ポイント</strong>　決議日と取得日を別々に照合する。</p>
-        <ul class="rc-sources" aria-label="出典">
-          <li><a href="https://www2.jpx.co.jp/disc/93470/140120261120583891.pdf#page=1">和文出典 · PDF 1ページ目</a><span class="rc-source-title">自己株式立会外買付取引(ToSTNeT-3)による自己株式の取得結果及び取得終了に関するお知らせ（2026年11月20日）</span><span class="rc-source-spot">本文冒頭・取締役会決議の日付と、表（4）「取得日」</span></li>
-          <li><a href="https://www2.jpx.co.jp/disc/93470/140120261120584211.pdf#page=1">英文訂正・訂正前後 · PDF 1ページ目</a><span class="rc-source-title">(Correction) Correction to the “Notice Regarding Results of Acquisition of Treasury Shares through Off-Auction Own Share Repurchase Trading System (ToSTNeT-3) and Completion of Acquisition of Treasury Shares”（2026年11月20日）</span><span class="rc-source-spot">Details of Correction › first paragraph</span></li>
-        </ul>
-      </article>
-      <article class="rc-card" id="ir-3003-20261120-584423-1" data-notice="ir-3003-20261120-584423" data-category="数値・単位・増減" data-document="決算短信" data-keywords="">
-        <h2><a href="#ir-3003-20261120-584423-1">保険代理店事業の営業収益・計</a></h2>
-        <p class="rc-card-meta"><span>ヒューリック（3003）</span><span>第3四半期決算短信</span><time datetime="2026-11-20">2026年11月20日</time><span class="rc-category">数値・単位・増減</span></p>
-        <dl class="rc-compare">
-          <div><dt>和文原本</dt><dd>3,107百万円</dd></div>
-          <div><dt>訂正前の英文</dt><dd>3,017 million yen</dd></div>
-          <div><dt>訂正後の英文</dt><dd>3,107 million yen</dd></div>
-        </dl>
-        <p class="rc-check"><strong>公表前の確認ポイント</strong>　セグメントと『計』の行を特定して、元の和文の値と照合する。</p>
-        <ul class="rc-sources" aria-label="出典">
-          <li><a href="https://www2.jpx.co.jp/disc/30030/140120261027557085.pdf#page=12">和文出典 · PDF 12ページ目</a><span class="rc-source-title">2026年12月期第3四半期決算短信〔日本基準〕(連結)（2026年10月28日）</span><span class="rc-source-spot">当第3四半期連結累計期間のセグメント表「保険代理店事業」列 ×「計」行</span></li>
-          <li><a href="https://www2.jpx.co.jp/disc/30030/140120261120584423.pdf#page=1">英文訂正・訂正前 · PDF 1ページ目</a><span class="rc-source-title">(Correction)Partial Correction of the“Consolidated Financial Results for the Nine Months Ended September 30,2026(January 1,2026-September 30,2026)”（2026年11月20日）</span><span class="rc-source-spot">Segment Information › Insurance agency business × Total operating revenue</span></li>
-          <li><a href="https://www2.jpx.co.jp/disc/30030/140120261120584423.pdf#page=2">英文訂正・訂正後 · PDF 2ページ目</a><span class="rc-source-title">(Correction)Partial Correction of the“Consolidated Financial Results for the Nine Months Ended September 30,2026(January 1,2026-September 30,2026)”（2026年11月20日）</span><span class="rc-source-spot">Segment Information › Insurance agency business × Total operating revenue</span></li>
-        </ul>
-      </article>
-      <article class="rc-card" id="ir-4577-20261118-582559-1" data-notice="ir-4577-20261118-582559" data-category="数値・単位・増減" data-document="決算短信" data-keywords="">
-        <h2><a href="#ir-4577-20261118-582559-1">経常利益</a></h2>
-        <p class="rc-card-meta"><span>ダイト（4577）</span><span>通期決算短信</span><time datetime="2026-11-18">2026年11月18日</time><span class="rc-category">数値・単位・増減</span></p>
-        <dl class="rc-compare">
-          <div><dt>和文原本</dt><dd>3,812百万円</dd></div>
-          <div><dt>訂正前の英文</dt><dd>3,810 million yen</dd></div>
-          <div><dt>訂正後の英文</dt><dd>3,812 million yen</dd></div>
-        </dl>
-        <p class="rc-check"><strong>公表前の確認ポイント</strong>　決算短信の同じ項目・決算期の数値や期末年月を照合する。</p>
-        <ul class="rc-sources" aria-label="出典">
-          <li><a href="https://www2.jpx.co.jp/disc/45770/140120260709590552.pdf#page=1">和文出典 · PDF 1ページ目</a><span class="rc-source-title">2026年5月期 決算短信〔日本基準〕(連結)（2026年7月10日）</span><span class="rc-source-spot">1.（1）連結経営成績・2026年5月期「経常利益」欄</span></li>
-          <li><a href="https://www2.jpx.co.jp/disc/45770/140120261118582559.pdf#page=1">英文訂正・訂正前後 · PDF 1ページ目</a><span class="rc-source-title">[Updated] Notice Regarding Corrections to English Translation of FY2026 Consolidated Financial Results（2026年11月18日）</span><span class="rc-source-spot">(1) Consolidated operating results › Ordinary profit for the year ended May 31, 2026</span></li>
-        </ul>
-      </article>
-      <article class="rc-card" id="ir-4577-20261118-582559-2" data-notice="ir-4577-20261118-582559" data-category="日付・期間" data-document="決算短信" data-keywords="">
-        <h2><a href="#ir-4577-20261118-582559-2">前期EBITDAの期末</a></h2>
-        <p class="rc-card-meta"><span>ダイト（4577）</span><span>通期決算短信</span><time datetime="2026-11-18">2026年11月18日</time><span class="rc-category">日付・期間</span></p>
-        <dl class="rc-compare">
-          <div><dt>和文原本</dt><dd>2025年5月期</dd></div>
-          <div><dt>訂正前の英文</dt><dd>May 31, 2026</dd></div>
-          <div><dt>訂正後の英文</dt><dd>May 31, 2025</dd></div>
-        </dl>
-        <p class="rc-check"><strong>公表前の確認ポイント</strong>　前期EBITDAの金額と、その金額に対応する年度末を組み合わせて確認する。</p>
-        <ul class="rc-sources" aria-label="出典">
-          <li><a href="https://www2.jpx.co.jp/disc/45770/140120260709590552.pdf#page=1">和文出典 · PDF 1ページ目</a><span class="rc-source-title">2026年5月期 決算短信〔日本基準〕(連結)（2026年7月10日）</span><span class="rc-source-spot">1.（1）連結経営成績の直下、（参考）EBITDA・前期</span></li>
-          <li><a href="https://www2.jpx.co.jp/disc/45770/140120261118582559.pdf#page=1">英文訂正・訂正前後 · PDF 1ページ目</a><span class="rc-source-title">[Updated] Notice Regarding Corrections to English Translation of FY2026 Consolidated Financial Results（2026年11月18日）</span><span class="rc-source-spot">(2) EBITDA › 6,952 million yen</span></li>
-        </ul>
-      </article>
-      <article class="rc-card" id="ir-9513-20261117-582085-1" data-notice="ir-9513-20261117-582085" data-category="数値・単位・増減" data-document="決算短信" data-keywords="billion 百万 億 桁 単位">
-        <h2><a href="#ir-9513-20261117-582085-1">現金及び現金同等物の減少額</a></h2>
-        <p class="rc-card-meta"><span>J-POWER（9513）</span><span>通期決算短信</span><time datetime="2026-11-17">2026年11月17日</time><span class="rc-category">数値・単位・増減</span></p>
-        <dl class="rc-compare">
-          <div><dt>和文原本</dt><dd>242億円</dd></div>
-          <div><dt>訂正前の英文</dt><dd>2.42 billion yen</dd></div>
-          <div><dt>訂正後の英文</dt><dd>24.2 billion yen</dd></div>
-        </dl>
-        <p class="rc-check"><strong>公表前の確認ポイント</strong>　和文と英文の金額を同じ単位に換算し、金額の桁と増減の方向を確認する。</p>
-        <ul class="rc-sources" aria-label="出典">
-          <li><a href="https://www2.jpx.co.jp/disc/95130/140120260511523365.pdf#page=5">和文出典 · PDF 5ページ目</a><span class="rc-source-title">2026年3月期 決算短信〔日本基準〕(連結)（2026年5月12日）</span><span class="rc-source-spot">（3）当期のキャッシュ・フローの概況・現金及び現金同等物についての末尾の段落</span></li>
-          <li><a href="https://www2.jpx.co.jp/disc/95130/140120261117582085.pdf#page=1">英文訂正・訂正前後 · PDF 1ページ目</a><span class="rc-source-title">Notice Regarding a Partial Correction to the English Version of the Financial Results for the Year Ended March 31, 2026（2026年11月17日）</span><span class="rc-source-spot">2. Details of the Correction › change in cash and cash equivalents</span></li>
-        </ul>
-      </article>
-      <article class="rc-card" id="ir-6920-20261102-563070-1" data-notice="ir-6920-20261102-563070" data-category="項目・帰属" data-document="決算短信" data-keywords="非支配株主持分 非支配持分 非支配株主 minority interests">
-        <h2><a href="#ir-6920-20261102-563070-1">包括利益10,319百万円の帰属先</a></h2>
-        <p class="rc-card-meta"><span>レーザーテック（6920）</span><span>第1四半期決算短信</span><time datetime="2026-11-02">2026年11月2日</time><span class="rc-category">項目・帰属</span></p>
-        <dl class="rc-compare">
-          <div><dt>和文原本</dt><dd>親会社株主</dd></div>
-          <div><dt>訂正前の英文</dt><dd>non-controlling interests</dd></div>
-          <div><dt>訂正後の英文</dt><dd>owners of parent</dd></div>
-        </dl>
-        <p class="rc-check"><strong>公表前の確認ポイント</strong>　数値を合計と照合し、親会社株主と非支配持分のそれぞれの行を確認する。</p>
-        <ul class="rc-sources" aria-label="出典">
-          <li><a href="https://www2.jpx.co.jp/disc/69200/140120261030560435.pdf#page=8">和文出典 · PDF 8ページ目</a><span class="rc-source-title">2027年6月期 第1四半期決算短信〔日本基準〕 (連結)（2026年10月30日）</span><span class="rc-source-spot">四半期連結包括利益計算書・当期「親会社株主に係る四半期包括利益」行</span></li>
-          <li><a href="https://www2.jpx.co.jp/disc/69200/140120261102563070.pdf#page=1">英文訂正・訂正前後 · PDF 1ページ目</a><span class="rc-source-title">Partial Corrections to the Consolidated Financial Results for the First Quarter Ended September 30, 2026 (Japanese GAAP) (English Version Only)（2026年11月2日）</span><span class="rc-source-spot">Consolidated statement of comprehensive income › amounts attributable to owners and non-controlling interests</span></li>
-        </ul>
-      </article>
-      <article class="rc-card" id="ir-6533-20261014-550061-1" data-notice="ir-6533-20261014-550061" data-category="数値・単位・増減" data-document="適時開示" data-keywords="">
-        <h2><a href="#ir-6533-20261014-550061-1">市場株価法・株式交換比率の上限</a></h2>
-        <p class="rc-card-meta"><span>Orchestra Holdings（6533）</span><span>株式交換契約のお知らせ・特別委員会報告書</span><time datetime="2026-10-14">2026年10月14日</time><span class="rc-category">数値・単位・増減</span></p>
-        <dl class="rc-compare">
-          <div><dt>和文原本</dt><dd>0.487</dd></div>
-          <div><dt>訂正前の英文</dt><dd>0.478</dd></div>
-          <div><dt>訂正後の英文</dt><dd>0.487</dd></div>
-        </dl>
-        <p class="rc-check"><strong>公表前の確認ポイント</strong>　算定方法をそろえ、レンジの下限・上限をそれぞれ照合する。</p>
-        <ul class="rc-sources" aria-label="出典">
-          <li><a href="https://www2.jpx.co.jp/disc/65330/140120260825525597.pdf#page=43">和文出典 · PDF 43ページ目</a><span class="rc-source-title">株式会社Orchestra Holdingsによる株式会社Sharing Innovationsの完全子会社化に関する株式交換契約締結(簡易株式交換)のお知らせ（2026年8月25日）</span><span class="rc-source-spot">別添・特別委員会答申書（資料内16ページ）「市場株価法」行</span></li>
-          <li><a href="https://www2.jpx.co.jp/disc/65330/140120261013550061.pdf#page=1">英文訂正・訂正前後 · PDF 1ページ目</a><span class="rc-source-title">(Correction) Correction of the English Translation of “Notice of Share Exchange Agreement to Make Sharing Innovations a Wholly Owned Subsidiary”（2026年10月14日）</span><span class="rc-source-spot">Correction 2 › Share Exchange Ratio › Akasaka International Accounting › Market share price method</span></li>
-        </ul>
-      </article>
-      <article class="rc-card" id="ir-3309-20260918-538964-1" data-notice="ir-3309-20260918-538964" data-category="項目・帰属" data-document="決算説明資料" data-keywords="">
-        <h2><a href="#ir-3309-20260918-538964-1">取得予定価格</a></h2>
-        <p class="rc-card-meta"><span>積水ハウス・リート投資法人（3309）</span><span>第23期決算説明資料</span><time datetime="2026-09-18">2026年9月18日</time><span class="rc-category">項目・帰属</span></p>
-        <dl class="rc-compare">
-          <div><dt>和文原本</dt><dd>4,270百万円</dd></div>
-          <div><dt>訂正前の英文</dt><dd>4,390 million JPY</dd></div>
-          <div><dt>訂正後の英文</dt><dd>4,270 million JPY</dd></div>
-        </dl>
-        <p class="rc-check"><strong>公表前の確認ポイント</strong>　表の値と見出しが1行ずれていないか、書き出した英文PDFの見た目で確認する。</p>
-        <p class="rc-note">英文の表では複数の行見出しと値がずれていました。ここでは、主な3項目を掲載しています。</p>
-        <ul class="rc-sources" aria-label="出典">
-          <li><a href="https://www2.jpx.co.jp/disc/33090/140120260615570772.pdf#page=31">和文出典 · PDF 31ページ目</a><span class="rc-source-title">2026年4月期(第23期)決算説明資料（2026年6月15日）</span><span class="rc-source-spot">住居（国内）：取得予定資産の概要・「取得予定価格」行</span></li>
-          <li><a href="https://www2.jpx.co.jp/disc/33090/140120260918538964.pdf#page=1">英文訂正・訂正前 · PDF 1ページ目</a><span class="rc-source-title">[Correction] “Financial Results Briefing for the 23rd Fiscal Period”（2026年9月18日）</span><span class="rc-source-spot">Page 31 Appendix › PM Kinshicho › Planned acquisition price</span></li>
-          <li><a href="https://www2.jpx.co.jp/disc/33090/140120260918538964.pdf#page=2">英文訂正・訂正後 · PDF 2ページ目</a><span class="rc-source-title">[Correction] “Financial Results Briefing for the 23rd Fiscal Period”（2026年9月18日）</span><span class="rc-source-spot">Page 31 Appendix › PM Kinshicho › Planned acquisition price</span></li>
-        </ul>
-      </article>
-      <article class="rc-card" id="ir-3309-20260918-538964-2" data-notice="ir-3309-20260918-538964" data-category="項目・帰属" data-document="決算説明資料" data-keywords="">
-        <h2><a href="#ir-3309-20260918-538964-2">償却後鑑定NOI利回り</a></h2>
-        <p class="rc-card-meta"><span>積水ハウス・リート投資法人（3309）</span><span>第23期決算説明資料</span><time datetime="2026-09-18">2026年9月18日</time><span class="rc-category">項目・帰属</span></p>
-        <dl class="rc-compare">
-          <div><dt>和文原本</dt><dd>3.0%</dd></div>
-          <div><dt>訂正前の英文</dt><dd>97.3%</dd></div>
-          <div><dt>訂正後の英文</dt><dd>3.0%</dd></div>
-        </dl>
-        <p class="rc-check"><strong>公表前の確認ポイント</strong>　利回り、稼働率など同じ単位の行でも、各項目と値の組で照合する。</p>
-        <ul class="rc-sources" aria-label="出典">
-          <li><a href="https://www2.jpx.co.jp/disc/33090/140120260615570772.pdf#page=31">和文出典 · PDF 31ページ目</a><span class="rc-source-title">2026年4月期(第23期)決算説明資料（2026年6月15日）</span><span class="rc-source-spot">住居（国内）：取得予定資産の概要・「償却後鑑定NOI利回り」行</span></li>
-          <li><a href="https://www2.jpx.co.jp/disc/33090/140120260918538964.pdf#page=1">英文訂正・訂正前 · PDF 1ページ目</a><span class="rc-source-title">[Correction] “Financial Results Briefing for the 23rd Fiscal Period”（2026年9月18日）</span><span class="rc-source-spot">Page 31 Appendix › PM Kinshicho › Appraisal NOI yield after depreciation</span></li>
-          <li><a href="https://www2.jpx.co.jp/disc/33090/140120260918538964.pdf#page=2">英文訂正・訂正後 · PDF 2ページ目</a><span class="rc-source-title">[Correction] “Financial Results Briefing for the 23rd Fiscal Period”（2026年9月18日）</span><span class="rc-source-spot">Page 31 Appendix › PM Kinshicho › Appraisal NOI yield after depreciation</span></li>
-        </ul>
-      </article>
-      <article class="rc-card" id="ir-3309-20260918-538964-3" data-notice="ir-3309-20260918-538964" data-category="項目・帰属" data-document="決算説明資料" data-keywords="">
-        <h2><a href="#ir-3309-20260918-538964-3">稼働率</a></h2>
-        <p class="rc-card-meta"><span>積水ハウス・リート投資法人（3309）</span><span>第23期決算説明資料</span><time datetime="2026-09-18">2026年9月18日</time><span class="rc-category">項目・帰属</span></p>
-        <dl class="rc-compare">
-          <div><dt>和文原本</dt><dd>97.3%</dd></div>
-          <div><dt>訂正前の英文</dt><dd>Sumida-ku, Tokyo（所在地が稼働率の行に表示）</dd></div>
-          <div><dt>訂正後の英文</dt><dd>97.3%</dd></div>
-        </dl>
-        <p class="rc-check"><strong>公表前の確認ポイント</strong>　CSVや表から移した後に行の位置とデータ種類を確認する。</p>
-        <ul class="rc-sources" aria-label="出典">
-          <li><a href="https://www2.jpx.co.jp/disc/33090/140120260615570772.pdf#page=31">和文出典 · PDF 31ページ目</a><span class="rc-source-title">2026年4月期(第23期)決算説明資料（2026年6月15日）</span><span class="rc-source-spot">住居（国内）：取得予定資産の概要・「稼働率」行</span></li>
-          <li><a href="https://www2.jpx.co.jp/disc/33090/140120260918538964.pdf#page=2">英文訂正・訂正前後 · PDF 2ページ目</a><span class="rc-source-title">[Correction] “Financial Results Briefing for the 23rd Fiscal Period”（2026年9月18日）</span><span class="rc-source-spot">Page 31 Appendix › PM Kinshicho › Occupancy rate</span></li>
-        </ul>
-      </article>
-      <article class="rc-card" id="ir-9434-20260619-574155-1" data-notice="ir-9434-20260619-574155" data-category="記載漏れ・参照" data-document="株主総会資料" data-keywords="">
-        <h2><a href="#ir-9434-20260619-574155-1">剰余金の配当等の決定に関する方針</a></h2>
-        <p class="rc-card-meta"><span>ソフトバンク（9434）</span><span>株主総会招集通知</span><time datetime="2026-06-19">2026年6月19日</time><span class="rc-category">記載漏れ・参照</span></p>
-        <dl class="rc-compare">
-          <div><dt>和文原本</dt><dd>事業報告に配当方針を掲載</dd></div>
-          <div><dt>訂正前の英文</dt><dd>配当方針の節が欠落</dd></div>
-          <div><dt>訂正後の英文</dt><dd>配当方針の節を追加</dd></div>
-        </dl>
-        <p class="rc-check"><strong>公表前の確認ポイント</strong>　翻訳対象として合意した見出しの一覧と、公開用英文の目次・本文を一対一で確認する。</p>
-        <ul class="rc-sources" aria-label="出典">
-          <li><a href="https://www2.jpx.co.jp/disc/94340/140120260526548823.pdf#page=59">和文出典 · PDF 59ページ目</a><span class="rc-source-title">第40回定時株主総会招集ご通知および株主総会資料（2026年5月27日）</span><span class="rc-source-spot">事業報告（資料内58ページ）「3 剰余金の配当等の決定に関する方針」</span></li>
-          <li><a href="https://www2.jpx.co.jp/disc/94340/140120260618574155.pdf#page=1">英文訂正・訂正前後 · PDF 1ページ目</a><span class="rc-source-title">Partial Correction of Notice of the 40th Annual General Meeting of Shareholders（2026年6月19日）</span><span class="rc-source-spot">Details of the correction › 3. Policy to determine dividends of surplus</span></li>
-        </ul>
-      </article>
-      <article class="rc-card" id="ir-7181-20260527-548132-1" data-notice="ir-7181-20260527-548132" data-category="項目・帰属" data-document="決算発表資料" data-keywords="">
-        <h2><a href="#ir-7181-20260527-548132-1">連結株主資本等変動計算書の行名</a></h2>
-        <p class="rc-card-meta"><span>かんぽ生命保険（7181）</span><span>決算発表資料</span><time datetime="2026-05-27">2026年5月27日</time><span class="rc-category">項目・帰属</span></p>
-        <dl class="rc-compare">
-          <div><dt>和文原本</dt><dd>利益剰余金から資本剰余金への振替</dd></div>
-          <div><dt>訂正前の英文</dt><dd>Reversal of reserve for reduction entry of real estate</dd></div>
-          <div><dt>訂正後の英文</dt><dd>Transfer from retained earnings to capital surplus</dd></div>
-        </dl>
-        <p class="rc-check"><strong>公表前の確認ポイント</strong>　同額でも、振替元・振替先と行見出しの意味を日本語の計算書と照合する。</p>
-        <ul class="rc-sources" aria-label="出典">
-          <li><a href="https://www2.jpx.co.jp/disc/71810/140120260514535768.pdf#page=42">和文出典 · PDF 42ページ目</a><span class="rc-source-title">2025年度決算のお知らせ（2026年5月15日）</span><span class="rc-source-spot">資料内41ページ・10.（6）連結株主資本等変動計算書「利益剰余金から資本剰余金への振替」行</span></li>
-          <li><a href="https://www2.jpx.co.jp/disc/71810/140120260526548132.pdf#page=2">英文訂正・訂正前後 · PDF 2ページ目</a><span class="rc-source-title">(Correction) Partial Correction to the “Announcement of Financial Results for the Fiscal Year Ended March 31, 2026” (English Version Only)（2026年5月27日）</span><span class="rc-source-spot">Attachment 1 › 10.(6) › the underlined row in the two tables</span></li>
-        </ul>
-      </article>
-      <article class="rc-card" id="ir-8750-20251204-514352-1" data-notice="ir-8750-20251204-514352" data-category="日付・期間" data-document="適時開示" data-keywords="">
-        <h2><a href="#ir-8750-20251204-514352-1">取締役会決議に基づく取得期間の末日</a></h2>
-        <p class="rc-card-meta"><span>第一生命ホールディングス（8750）</span><span>自己株式取得の月次報告（6本）の訂正</span><time datetime="2025-12-04">2025年12月4日</time><span class="rc-category">日付・期間</span></p>
-        <dl class="rc-compare">
-          <div><dt>和文原本</dt><dd>2026年3月31日（6月2日公表の日本語報告）</dd></div>
-          <div><dt>訂正前の英文</dt><dd>May 31, 2026</dd></div>
-          <div><dt>訂正後の英文</dt><dd>March 31, 2026</dd></div>
-        </dl>
-        <p class="rc-check"><strong>公表前の確認ポイント</strong>　初回の取締役会決議から取得期間を引き直し、その後の月次開示に同じ期日が伝播しているかを確認する。</p>
-        <p class="rc-note">訂正通知は6月から11月までの6本の英文月次報告を対象としています。</p>
-        <ul class="rc-sources" aria-label="出典">
-          <li><a href="https://www2.jpx.co.jp/disc/87500/140120250602577402.pdf#page=1">和文出典 · PDF 1ページ目</a><span class="rc-source-title">自己株式の取得状況に関するお知らせ（2025年6月2日）</span><span class="rc-source-spot">（ご参考）（4）「取得期間」</span></li>
-          <li><a href="https://www2.jpx.co.jp/disc/87500/140120251203514352.pdf#page=2">英文訂正・訂正前後 · PDF 2ページ目</a><span class="rc-source-title">[Correction] Notice on Partial Corrections of “Notice Regarding the Status of Repurchase of the Company’s Shares&quot;（2025年12月4日）</span><span class="rc-source-spot">(Reference) › (4) Period of repurchase of shares, June 2 notice</span></li>
-        </ul>
-      </article>
-      <article class="rc-card" id="ir-9984-20250808-536218-1" data-notice="ir-9984-20250808-536218" data-category="項目・帰属" data-document="決算短信" data-keywords="">
-        <h2><a href="#ir-9984-20250808-536218-1">7,965億円の借入の取引種類と対象株式</a></h2>
-        <p class="rc-card-meta"><span>ソフトバンクグループ（9984）</span><span>第1四半期決算短信</span><time datetime="2025-08-08">2025年8月8日</time><span class="rc-category">項目・帰属</span></p>
-        <dl class="rc-compare">
-          <div><dt>和文原本</dt><dd>ソフトバンク（株）株式を利用した借入（マージンローン）</dd></div>
-          <div><dt>訂正前の英文</dt><dd>Alibaba shares · prepaid forward contracts</dd></div>
-          <div><dt>訂正後の英文</dt><dd>SoftBank Corp. shares · margin loans</dd></div>
-        </dl>
-        <p class="rc-check"><strong>公表前の確認ポイント</strong>　金額だけでなく、その行の担保銘柄と取引種類も対にして照合する。</p>
-        <ul class="rc-sources" aria-label="出典">
-          <li><a href="https://www2.jpx.co.jp/disc/99840/140120250805531214.pdf#page=14">和文出典 · PDF 14ページ目</a><span class="rc-source-title">2026年3月期 第1四半期決算短信〔IFRS〕(連結)（2025年8月7日）</span><span class="rc-source-spot">主な有利子負債およびリース負債の表・残高7,965億円の行</span></li>
-          <li><a href="https://www2.jpx.co.jp/disc/99840/140120250808536218.pdf#page=1">英文訂正・訂正前後 · PDF 1ページ目</a><span class="rc-source-title">(Correction) Correction to “SoftBank Group Corp. Consolidated Financial Report for the Three-Month Period Ended June 30, 2025 (IFRS)”（2025年8月8日）</span><span class="rc-source-spot">2. Details of correction › Main interest-bearing debt and lease liabilities › ¥796.5 billion</span></li>
-        </ul>
-      </article>
-      <article class="rc-card" id="ir-3309-20250722-517951-1" data-notice="ir-3309-20250722-517951" data-category="項目・帰属" data-document="決算説明資料" data-keywords="">
-        <h2><a href="#ir-3309-20250722-517951-1">住居ポートフォリオの年数の指標</a></h2>
-        <p class="rc-card-meta"><span>積水ハウス・リート投資法人（3309）</span><span>第21期決算説明資料</span><time datetime="2025-07-22">2025年7月22日</time><span class="rc-category">項目・帰属</span></p>
-        <dl class="rc-compare">
-          <div><dt>和文原本</dt><dd>平均築年数</dd></div>
-          <div><dt>訂正前の英文</dt><dd>Avg. Length of Occupancy</dd></div>
-          <div><dt>訂正後の英文</dt><dd>Average Building Age</dd></div>
-        </dl>
-        <p class="rc-check"><strong>公表前の確認ポイント</strong>　年数が同じ表記でも、建物の経過年数か入居期間かを和文の項目名で確認する。</p>
-        <ul class="rc-sources" aria-label="出典">
-          <li><a href="https://www2.jpx.co.jp/disc/33090/140120250613589720.pdf#page=23">和文出典 · PDF 23ページ目</a><span class="rc-source-title">2025年4月期(第21期)決算説明資料（2025年6月13日）</span><span class="rc-source-spot">資本的支出の状況・「平均築年数」</span></li>
-          <li><a href="https://www2.jpx.co.jp/disc/33090/140120250722517951.pdf#page=1">英文訂正・訂正前後 · PDF 1ページ目</a><span class="rc-source-title">[Correction] &quot;Fiscal Period Ended April, 2025 21st Financial Results Briefing&quot;（2025年7月22日）</span><span class="rc-source-spot">Status of Capital Expenditures › Average Building Age</span></li>
-        </ul>
-      </article>
-      <article class="rc-card" id="ir-3309-20250616-590928-1" data-notice="ir-3309-20250616-590928" data-category="日付・期間" data-document="決算短信" data-keywords="">
-        <h2><a href="#ir-3309-20250616-590928-1">売却益3,086百万円を計上する期の開始日</a></h2>
-        <p class="rc-card-meta"><span>積水ハウス・リート投資法人（3309）</span><span>決算短信・重要な後発事象</span><time datetime="2025-06-16">2025年6月16日</time><span class="rc-category">日付・期間</span></p>
-        <dl class="rc-compare">
-          <div><dt>和文原本</dt><dd>2025年5月1日（2025年10月期）</dd></div>
-          <div><dt>訂正前の英文</dt><dd>May 1, 2024</dd></div>
-          <div><dt>訂正後の英文</dt><dd>May 1, 2025</dd></div>
-        </dl>
-        <p class="rc-check"><strong>公表前の確認ポイント</strong>　期末表記と本文の日付範囲を別々に確認し、期の長さも照合する。</p>
-        <ul class="rc-sources" aria-label="出典">
-          <li><a href="https://www2.jpx.co.jp/disc/33090/140120250613589393.pdf#page=9">和文出典 · PDF 9ページ目</a><span class="rc-source-title">2025年4月期 決算短信(REIT)（2025年6月13日）</span><span class="rc-source-spot">3 決算後に生じた重要な事実（イ）資産の譲渡・不動産等売却益3,086百万円の計上期</span></li>
-          <li><a href="https://www2.jpx.co.jp/disc/33090/140120250616590928.pdf#page=1">英文訂正・訂正前後 · PDF 1ページ目</a><span class="rc-source-title">[Correction] &quot;Financial Report for the Fiscal Period Ended April 30, 2025&quot;（2025年6月16日）</span><span class="rc-source-spot">2. Correction › P.9 and P.42 › (ii) Disposition of Asset</span></li>
-        </ul>
-      </article>
-      <article class="rc-card" id="ir-5802-20250604-579963-1" data-notice="ir-5802-20250604-579963" data-category="項目・帰属" data-document="株主総会資料" data-keywords="">
-        <h2><a href="#ir-5802-20250604-579963-1">環境エネルギー・売上高の当期額と前期比増加額</a></h2>
-        <p class="rc-card-meta"><span>住友電気工業（5802）</span><span>株主総会招集通知・事業報告</span><time datetime="2025-06-04">2025年6月4日</time><span class="rc-category">項目・帰属</span></p>
-        <dl class="rc-compare">
-          <div><dt>和文原本</dt><dd>当期 1,081,344百万円 ／ 増加 101,367百万円</dd></div>
-          <div><dt>訂正前の英文</dt><dd>当期 101,367 ／ 増加 1,081,344（百万円）</dd></div>
-          <div><dt>訂正後の英文</dt><dd>当期 1,081,344 ／ 増加 101,367（百万円）</dd></div>
-        </dl>
-        <p class="rc-check"><strong>公表前の確認ポイント</strong>　英文の to、by を目印に、当期の合計額と前期との差額を別々に照合する。</p>
-        <ul class="rc-sources" aria-label="出典">
-          <li><a href="https://www2.jpx.co.jp/disc/58020/140120250527568164.pdf#page=35">和文出典 · PDF 35ページ目</a><span class="rc-source-title">2025年定時株主総会招集ご通知（2025年5月28日）</span><span class="rc-source-spot">事業報告（1）事業の経過及び成果「環境エネルギー関連事業」</span></li>
-          <li><a href="https://www2.jpx.co.jp/disc/58020/140120250603579963.pdf#page=1">英文訂正・訂正前 · PDF 1ページ目</a><span class="rc-source-title">Partial Correction to the English Translation of the Convocation Notice of the 155th Ordinary General Meeting of Shareholders（2025年6月4日）</span><span class="rc-source-spot">Environment and Energy Segment › Net sales</span></li>
-          <li><a href="https://www2.jpx.co.jp/disc/58020/140120250603579963.pdf#page=2">英文訂正・訂正後 · PDF 2ページ目</a><span class="rc-source-title">Partial Correction to the English Translation of the Convocation Notice of the 155th Ordinary General Meeting of Shareholders（2025年6月4日）</span><span class="rc-source-spot">Environment and Energy Segment › Net sales</span></li>
-        </ul>
-      </article>
-      <article class="rc-card" id="ir-5802-20250604-579963-2" data-notice="ir-5802-20250604-579963" data-category="項目・帰属" data-document="株主総会資料" data-keywords="">
-        <h2><a href="#ir-5802-20250604-579963-2">環境エネルギー・営業利益の当期額と前期比増加額</a></h2>
-        <p class="rc-card-meta"><span>住友電気工業（5802）</span><span>株主総会招集通知・事業報告</span><time datetime="2025-06-04">2025年6月4日</time><span class="rc-category">項目・帰属</span></p>
-        <dl class="rc-compare">
-          <div><dt>和文原本</dt><dd>当期 78,718百万円 ／ 増加 35,828百万円</dd></div>
-          <div><dt>訂正前の英文</dt><dd>当期 35,828 ／ 増加 78,718（百万円）</dd></div>
-          <div><dt>訂正後の英文</dt><dd>当期 78,718 ／ 増加 35,828（百万円）</dd></div>
-        </dl>
-        <p class="rc-check"><strong>公表前の確認ポイント</strong>　英文の to、by を目印に、当期の合計額と前期との差額を別々に照合する。</p>
-        <ul class="rc-sources" aria-label="出典">
-          <li><a href="https://www2.jpx.co.jp/disc/58020/140120250527568164.pdf#page=35">和文出典 · PDF 35ページ目</a><span class="rc-source-title">2025年定時株主総会招集ご通知（2025年5月28日）</span><span class="rc-source-spot">事業報告（1）事業の経過及び成果「環境エネルギー関連事業」</span></li>
-          <li><a href="https://www2.jpx.co.jp/disc/58020/140120250603579963.pdf#page=1">英文訂正・訂正前 · PDF 1ページ目</a><span class="rc-source-title">Partial Correction to the English Translation of the Convocation Notice of the 155th Ordinary General Meeting of Shareholders（2025年6月4日）</span><span class="rc-source-spot">Environment and Energy Segment › Operating income</span></li>
-          <li><a href="https://www2.jpx.co.jp/disc/58020/140120250603579963.pdf#page=2">英文訂正・訂正後 · PDF 2ページ目</a><span class="rc-source-title">Partial Correction to the English Translation of the Convocation Notice of the 155th Ordinary General Meeting of Shareholders（2025年6月4日）</span><span class="rc-source-spot">Environment and Energy Segment › Operating income</span></li>
-        </ul>
-      </article>
-      <article class="rc-card" id="ir-5802-20250604-579963-3" data-notice="ir-5802-20250604-579963" data-category="項目・帰属" data-document="株主総会資料" data-keywords="">
-        <h2><a href="#ir-5802-20250604-579963-3">情報通信・売上高の当期額と前期比増加額</a></h2>
-        <p class="rc-card-meta"><span>住友電気工業（5802）</span><span>株主総会招集通知・事業報告</span><time datetime="2025-06-04">2025年6月4日</time><span class="rc-category">項目・帰属</span></p>
-        <dl class="rc-compare">
-          <div><dt>和文原本</dt><dd>当期 223,276百万円 ／ 増加 17,202百万円</dd></div>
-          <div><dt>訂正前の英文</dt><dd>当期 17,202 ／ 増加 223,276（百万円）</dd></div>
-          <div><dt>訂正後の英文</dt><dd>当期 223,276 ／ 増加 17,202（百万円）</dd></div>
-        </dl>
-        <p class="rc-check"><strong>公表前の確認ポイント</strong>　英文の to、by を目印に、当期の合計額と前期との差額を別々に照合する。</p>
-        <ul class="rc-sources" aria-label="出典">
-          <li><a href="https://www2.jpx.co.jp/disc/58020/140120250527568164.pdf#page=35">和文出典 · PDF 35ページ目</a><span class="rc-source-title">2025年定時株主総会招集ご通知（2025年5月28日）</span><span class="rc-source-spot">事業報告（1）事業の経過及び成果「情報通信関連事業」</span></li>
-          <li><a href="https://www2.jpx.co.jp/disc/58020/140120250603579963.pdf#page=1">英文訂正・訂正前 · PDF 1ページ目</a><span class="rc-source-title">Partial Correction to the English Translation of the Convocation Notice of the 155th Ordinary General Meeting of Shareholders（2025年6月4日）</span><span class="rc-source-spot">Infocommunications Segment › Net sales</span></li>
-          <li><a href="https://www2.jpx.co.jp/disc/58020/140120250603579963.pdf#page=2">英文訂正・訂正後 · PDF 2ページ目</a><span class="rc-source-title">Partial Correction to the English Translation of the Convocation Notice of the 155th Ordinary General Meeting of Shareholders（2025年6月4日）</span><span class="rc-source-spot">Infocommunications Segment › Net sales</span></li>
-        </ul>
-      </article>
-      <article class="rc-card" id="ir-5802-20250604-579963-4" data-notice="ir-5802-20250604-579963" data-category="項目・帰属" data-document="株主総会資料" data-keywords="">
-        <h2><a href="#ir-5802-20250604-579963-4">情報通信・営業利益の当期額と前期比増加額</a></h2>
-        <p class="rc-card-meta"><span>住友電気工業（5802）</span><span>株主総会招集通知・事業報告</span><time datetime="2025-06-04">2025年6月4日</time><span class="rc-category">項目・帰属</span></p>
-        <dl class="rc-compare">
-          <div><dt>和文原本</dt><dd>当期 19,926百万円 ／ 増加 31,478百万円</dd></div>
-          <div><dt>訂正前の英文</dt><dd>当期 31,478 ／ 増加 19,926（百万円）</dd></div>
-          <div><dt>訂正後の英文</dt><dd>当期 19,926 ／ 増加 31,478（百万円）</dd></div>
-        </dl>
-        <p class="rc-check"><strong>公表前の確認ポイント</strong>　英文の to、by を目印に、当期の合計額と前期との差額を別々に照合する。</p>
-        <ul class="rc-sources" aria-label="出典">
-          <li><a href="https://www2.jpx.co.jp/disc/58020/140120250527568164.pdf#page=35">和文出典 · PDF 35ページ目</a><span class="rc-source-title">2025年定時株主総会招集ご通知（2025年5月28日）</span><span class="rc-source-spot">事業報告（1）事業の経過及び成果「情報通信関連事業」</span></li>
-          <li><a href="https://www2.jpx.co.jp/disc/58020/140120250603579963.pdf#page=1">英文訂正・訂正前 · PDF 1ページ目</a><span class="rc-source-title">Partial Correction to the English Translation of the Convocation Notice of the 155th Ordinary General Meeting of Shareholders（2025年6月4日）</span><span class="rc-source-spot">Infocommunications Segment › Operating income</span></li>
-          <li><a href="https://www2.jpx.co.jp/disc/58020/140120250603579963.pdf#page=2">英文訂正・訂正後 · PDF 2ページ目</a><span class="rc-source-title">Partial Correction to the English Translation of the Convocation Notice of the 155th Ordinary General Meeting of Shareholders（2025年6月4日）</span><span class="rc-source-spot">Infocommunications Segment › Operating income</span></li>
-        </ul>
-      </article>
-      <article class="rc-card" id="ir-5802-20250604-579963-5" data-notice="ir-5802-20250604-579963" data-category="項目・帰属" data-document="株主総会資料" data-keywords="">
-        <h2><a href="#ir-5802-20250604-579963-5">自動車・売上高の当期額と前期比増加額</a></h2>
-        <p class="rc-card-meta"><span>住友電気工業（5802）</span><span>株主総会招集通知・事業報告</span><time datetime="2025-06-04">2025年6月4日</time><span class="rc-category">項目・帰属</span></p>
-        <dl class="rc-compare">
-          <div><dt>和文原本</dt><dd>当期 2,734,730百万円 ／ 増加 138,326百万円</dd></div>
-          <div><dt>訂正前の英文</dt><dd>当期 138,326 ／ 増加 2,734,730（百万円）</dd></div>
-          <div><dt>訂正後の英文</dt><dd>当期 2,734,730 ／ 増加 138,326（百万円）</dd></div>
-        </dl>
-        <p class="rc-check"><strong>公表前の確認ポイント</strong>　英文の to、by を目印に、当期の合計額と前期との差額を別々に照合する。</p>
-        <ul class="rc-sources" aria-label="出典">
-          <li><a href="https://www2.jpx.co.jp/disc/58020/140120250527568164.pdf#page=35">和文出典 · PDF 35ページ目</a><span class="rc-source-title">2025年定時株主総会招集ご通知（2025年5月28日）</span><span class="rc-source-spot">事業報告（1）事業の経過及び成果「自動車関連事業」</span></li>
-          <li><a href="https://www2.jpx.co.jp/disc/58020/140120250603579963.pdf#page=1">英文訂正・訂正前 · PDF 1ページ目</a><span class="rc-source-title">Partial Correction to the English Translation of the Convocation Notice of the 155th Ordinary General Meeting of Shareholders（2025年6月4日）</span><span class="rc-source-spot">Automotive Segment › Net sales</span></li>
-          <li><a href="https://www2.jpx.co.jp/disc/58020/140120250603579963.pdf#page=2">英文訂正・訂正後 · PDF 2ページ目</a><span class="rc-source-title">Partial Correction to the English Translation of the Convocation Notice of the 155th Ordinary General Meeting of Shareholders（2025年6月4日）</span><span class="rc-source-spot">Automotive Segment › Net sales</span></li>
-        </ul>
-      </article>
-      <article class="rc-card" id="ir-5802-20250604-579963-6" data-notice="ir-5802-20250604-579963" data-category="項目・帰属" data-document="株主総会資料" data-keywords="">
-        <h2><a href="#ir-5802-20250604-579963-6">自動車・営業利益の当期額と前期比増加額</a></h2>
-        <p class="rc-card-meta"><span>住友電気工業（5802）</span><span>株主総会招集通知・事業報告</span><time datetime="2025-06-04">2025年6月4日</time><span class="rc-category">項目・帰属</span></p>
-        <dl class="rc-compare">
-          <div><dt>和文原本</dt><dd>当期 172,391百万円 ／ 増加 27,717百万円</dd></div>
-          <div><dt>訂正前の英文</dt><dd>当期 27,717 ／ 増加 172,391（百万円）</dd></div>
-          <div><dt>訂正後の英文</dt><dd>当期 172,391 ／ 増加 27,717（百万円）</dd></div>
-        </dl>
-        <p class="rc-check"><strong>公表前の確認ポイント</strong>　英文の to、by を目印に、当期の合計額と前期との差額を別々に照合する。</p>
-        <ul class="rc-sources" aria-label="出典">
-          <li><a href="https://www2.jpx.co.jp/disc/58020/140120250527568164.pdf#page=35">和文出典 · PDF 35ページ目</a><span class="rc-source-title">2025年定時株主総会招集ご通知（2025年5月28日）</span><span class="rc-source-spot">事業報告（1）事業の経過及び成果「自動車関連事業」</span></li>
-          <li><a href="https://www2.jpx.co.jp/disc/58020/140120250603579963.pdf#page=1">英文訂正・訂正前 · PDF 1ページ目</a><span class="rc-source-title">Partial Correction to the English Translation of the Convocation Notice of the 155th Ordinary General Meeting of Shareholders（2025年6月4日）</span><span class="rc-source-spot">Automotive Segment › Operating income</span></li>
-          <li><a href="https://www2.jpx.co.jp/disc/58020/140120250603579963.pdf#page=2">英文訂正・訂正後 · PDF 2ページ目</a><span class="rc-source-title">Partial Correction to the English Translation of the Convocation Notice of the 155th Ordinary General Meeting of Shareholders（2025年6月4日）</span><span class="rc-source-spot">Automotive Segment › Operating income</span></li>
-        </ul>
-      </article>
-      <article class="rc-card" id="ir-5802-20250604-579963-7" data-notice="ir-5802-20250604-579963" data-category="項目・帰属" data-document="株主総会資料" data-keywords="">
-        <h2><a href="#ir-5802-20250604-579963-7">エレクトロニクス・売上高の当期額と前期比増加額</a></h2>
-        <p class="rc-card-meta"><span>住友電気工業（5802）</span><span>株主総会招集通知・事業報告</span><time datetime="2025-06-04">2025年6月4日</time><span class="rc-category">項目・帰属</span></p>
-        <dl class="rc-compare">
-          <div><dt>和文原本</dt><dd>当期 377,248百万円 ／ 増加 20,770百万円</dd></div>
-          <div><dt>訂正前の英文</dt><dd>当期 20,770 ／ 増加 377,248（百万円）</dd></div>
-          <div><dt>訂正後の英文</dt><dd>当期 377,248 ／ 増加 20,770（百万円）</dd></div>
-        </dl>
-        <p class="rc-check"><strong>公表前の確認ポイント</strong>　英文の to、by を目印に、当期の合計額と前期との差額を別々に照合する。</p>
-        <ul class="rc-sources" aria-label="出典">
-          <li><a href="https://www2.jpx.co.jp/disc/58020/140120250527568164.pdf#page=36">和文出典 · PDF 36ページ目</a><span class="rc-source-title">2025年定時株主総会招集ご通知（2025年5月28日）</span><span class="rc-source-spot">事業報告（1）事業の経過及び成果「エレクトロニクス関連事業」</span></li>
-          <li><a href="https://www2.jpx.co.jp/disc/58020/140120250603579963.pdf#page=1">英文訂正・訂正前 · PDF 1ページ目</a><span class="rc-source-title">Partial Correction to the English Translation of the Convocation Notice of the 155th Ordinary General Meeting of Shareholders（2025年6月4日）</span><span class="rc-source-spot">Electronics Segment › Net sales</span></li>
-          <li><a href="https://www2.jpx.co.jp/disc/58020/140120250603579963.pdf#page=2">英文訂正・訂正後 · PDF 2ページ目</a><span class="rc-source-title">Partial Correction to the English Translation of the Convocation Notice of the 155th Ordinary General Meeting of Shareholders（2025年6月4日）</span><span class="rc-source-spot">Electronics Segment › Net sales</span></li>
-        </ul>
-      </article>
-      <article class="rc-card" id="ir-5802-20250604-579963-8" data-notice="ir-5802-20250604-579963" data-category="項目・帰属" data-document="株主総会資料" data-keywords="">
-        <h2><a href="#ir-5802-20250604-579963-8">エレクトロニクス・営業利益の当期額と前期比増加額</a></h2>
-        <p class="rc-card-meta"><span>住友電気工業（5802）</span><span>株主総会招集通知・事業報告</span><time datetime="2025-06-04">2025年6月4日</time><span class="rc-category">項目・帰属</span></p>
-        <dl class="rc-compare">
-          <div><dt>和文原本</dt><dd>当期 29,311百万円 ／ 増加 14百万円</dd></div>
-          <div><dt>訂正前の英文</dt><dd>当期 14 ／ 増加 29,311（百万円）</dd></div>
-          <div><dt>訂正後の英文</dt><dd>当期 29,311 ／ 増加 14（百万円）</dd></div>
-        </dl>
-        <p class="rc-check"><strong>公表前の確認ポイント</strong>　英文の to、by を目印に、当期の合計額と前期との差額を別々に照合する。</p>
-        <ul class="rc-sources" aria-label="出典">
-          <li><a href="https://www2.jpx.co.jp/disc/58020/140120250527568164.pdf#page=36">和文出典 · PDF 36ページ目</a><span class="rc-source-title">2025年定時株主総会招集ご通知（2025年5月28日）</span><span class="rc-source-spot">事業報告（1）事業の経過及び成果「エレクトロニクス関連事業」</span></li>
-          <li><a href="https://www2.jpx.co.jp/disc/58020/140120250603579963.pdf#page=1">英文訂正・訂正前 · PDF 1ページ目</a><span class="rc-source-title">Partial Correction to the English Translation of the Convocation Notice of the 155th Ordinary General Meeting of Shareholders（2025年6月4日）</span><span class="rc-source-spot">Electronics Segment › Operating income</span></li>
-          <li><a href="https://www2.jpx.co.jp/disc/58020/140120250603579963.pdf#page=2">英文訂正・訂正後 · PDF 2ページ目</a><span class="rc-source-title">Partial Correction to the English Translation of the Convocation Notice of the 155th Ordinary General Meeting of Shareholders（2025年6月4日）</span><span class="rc-source-spot">Electronics Segment › Operating income</span></li>
-        </ul>
-      </article>
-      <article class="rc-card" id="ir-5802-20250604-579963-9" data-notice="ir-5802-20250604-579963" data-category="項目・帰属" data-document="株主総会資料" data-keywords="">
-        <h2><a href="#ir-5802-20250604-579963-9">産業素材他・売上高の当期額と前期比増加額</a></h2>
-        <p class="rc-card-meta"><span>住友電気工業（5802）</span><span>株主総会招集通知・事業報告</span><time datetime="2025-06-04">2025年6月4日</time><span class="rc-category">項目・帰属</span></p>
-        <dl class="rc-compare">
-          <div><dt>和文原本</dt><dd>当期 372,667百万円 ／ 増加 8,482百万円</dd></div>
-          <div><dt>訂正前の英文</dt><dd>当期 8,482 ／ 増加 372,667（百万円）</dd></div>
-          <div><dt>訂正後の英文</dt><dd>当期 372,667 ／ 増加 8,482（百万円）</dd></div>
-        </dl>
-        <p class="rc-check"><strong>公表前の確認ポイント</strong>　英文の to、by を目印に、当期の合計額と前期との差額を別々に照合する。</p>
-        <ul class="rc-sources" aria-label="出典">
-          <li><a href="https://www2.jpx.co.jp/disc/58020/140120250527568164.pdf#page=36">和文出典 · PDF 36ページ目</a><span class="rc-source-title">2025年定時株主総会招集ご通知（2025年5月28日）</span><span class="rc-source-spot">事業報告（1）事業の経過及び成果「産業素材他関連事業」</span></li>
-          <li><a href="https://www2.jpx.co.jp/disc/58020/140120250603579963.pdf#page=2">英文訂正・訂正前後 · PDF 2ページ目</a><span class="rc-source-title">Partial Correction to the English Translation of the Convocation Notice of the 155th Ordinary General Meeting of Shareholders（2025年6月4日）</span><span class="rc-source-spot">Industrial Materials Segment and Others › Net sales</span></li>
-        </ul>
-      </article>
-      <article class="rc-card" id="ir-5802-20250604-579963-10" data-notice="ir-5802-20250604-579963" data-category="項目・帰属" data-document="株主総会資料" data-keywords="">
-        <h2><a href="#ir-5802-20250604-579963-10">産業素材他・営業利益の当期額と前期比減少額</a></h2>
-        <p class="rc-card-meta"><span>住友電気工業（5802）</span><span>株主総会招集通知・事業報告</span><time datetime="2025-06-04">2025年6月4日</time><span class="rc-category">項目・帰属</span></p>
-        <dl class="rc-compare">
-          <div><dt>和文原本</dt><dd>当期 20,592百万円 ／ 減少 475百万円</dd></div>
-          <div><dt>訂正前の英文</dt><dd>当期 475 ／ 減少 20,592（百万円）</dd></div>
-          <div><dt>訂正後の英文</dt><dd>当期 20,592 ／ 減少 475（百万円）</dd></div>
-        </dl>
-        <p class="rc-check"><strong>公表前の確認ポイント</strong>　英文の to、by を目印に、当期の合計額と前期との差額を別々に照合する。</p>
-        <ul class="rc-sources" aria-label="出典">
-          <li><a href="https://www2.jpx.co.jp/disc/58020/140120250527568164.pdf#page=36">和文出典 · PDF 36ページ目</a><span class="rc-source-title">2025年定時株主総会招集ご通知（2025年5月28日）</span><span class="rc-source-spot">事業報告（1）事業の経過及び成果「産業素材他関連事業」</span></li>
-          <li><a href="https://www2.jpx.co.jp/disc/58020/140120250603579963.pdf#page=2">英文訂正・訂正前後 · PDF 2ページ目</a><span class="rc-source-title">Partial Correction to the English Translation of the Convocation Notice of the 155th Ordinary General Meeting of Shareholders（2025年6月4日）</span><span class="rc-source-spot">Industrial Materials Segment and Others › Operating income</span></li>
-        </ul>
-      </article>
-      <article class="rc-card" id="ir-8377-20250513-547330-1" data-notice="ir-8377-20250513-547330" data-category="記載漏れ・参照" data-document="適時開示" data-keywords="">
-        <h2><a href="#ir-8377-20250513-547330-1">北海道銀行の昇任者2名の新役職</a></h2>
-        <p class="rc-card-meta"><span>ほくほくフィナンシャルグループ（8377）</span><span>役員等の異動</span><time datetime="2025-05-13">2025年5月13日</time><span class="rc-category">記載漏れ・参照</span></p>
-        <dl class="rc-compare">
-          <div><dt>和文原本</dt><dd>両名とも常務執行役員</dd></div>
-          <div><dt>訂正前の英文</dt><dd>新役職の記載なし</dd></div>
-          <div><dt>訂正後の英文</dt><dd>両名に Managing Executive Officer を追記</dd></div>
-        </dl>
-        <p class="rc-check"><strong>公表前の確認ポイント</strong>　現職の説明と新役職を区別し、昇任者全員にそれぞれ必要な新役職が書かれているか確認する。</p>
-        <ul class="rc-sources" aria-label="出典">
-          <li><a href="https://www2.jpx.co.jp/disc/83770/140120250512541227.pdf#page=5">和文出典 · PDF 5ページ目</a><span class="rc-source-title">ほくほくフィナンシャルグループの役員等の異動に関するお知らせ（2025年5月12日）</span><span class="rc-source-spot">北海道銀行（2）昇任執行役員・山崎氏と西澤氏の新役職</span></li>
-          <li><a href="https://www2.jpx.co.jp/disc/83770/140120250513547330.pdf#page=1">英文訂正・訂正前後 · PDF 1ページ目</a><span class="rc-source-title">Notice Regarding Partial Correction to the “Notice Regarding Changes in Executives of Hokuhoku Financial Group”（2025年5月13日）</span><span class="rc-source-spot">Promoted Executive Officers of the Hokkaido Bank, Ltd. › both appointments</span></li>
-        </ul>
-      </article>
-      <article class="rc-card" id="ir-6349-20250210-567135-1" data-notice="ir-6349-20250210-567135" data-category="数値・単位・増減" data-document="決算説明資料" data-keywords="">
-        <h2><a href="#ir-6349-20250210-567135-1">業績サマリー表の金額単位</a></h2>
-        <p class="rc-card-meta"><span>小森コーポレーション（6349）</span><span>第3四半期決算説明資料</span><time datetime="2025-02-10">2025年2月10日</time><span class="rc-category">数値・単位・増減</span></p>
-        <dl class="rc-compare">
-          <div><dt>和文原本</dt><dd>億円</dd></div>
-          <div><dt>訂正前の英文</dt><dd>millions of Yen</dd></div>
-          <div><dt>訂正後の英文</dt><dd>100 million ¥</dd></div>
-        </dl>
-        <p class="rc-check"><strong>公表前の確認ポイント</strong>　表の数字と表全体の単位が一組になっているかを確認し、英文表も同じ円換算額か検算する。</p>
-        <ul class="rc-sources" aria-label="出典">
-          <li><a href="https://www2.jpx.co.jp/disc/63490/140120250204562766.pdf#page=2">和文出典 · PDF 2ページ目</a><span class="rc-source-title">2025年3月期 第3四半期決算説明資料（2025年2月4日）</span><span class="rc-source-spot">第3四半期決算概況の表・金額単位</span></li>
-          <li><a href="https://www2.jpx.co.jp/disc/63490/140120250207567135.pdf#page=1">英文訂正・訂正前後 · PDF 1ページ目</a><span class="rc-source-title">(Correction) Partial Correction to &quot;Third Quarter of Fiscal Year 2025 Summary Result Presentation&quot;（2025年2月10日）</span><span class="rc-source-spot">Correction › Page 2 of the presentation › table unit</span></li>
-        </ul>
-      </article>
-      <article class="rc-card" id="ir-3309-20250128-556600-1" data-notice="ir-3309-20250128-556600" data-category="数値・単位・増減" data-document="決算説明資料" data-keywords="">
-        <h2><a href="#ir-3309-20250128-556600-1">自己投資口の取得上限</a></h2>
-        <p class="rc-card-meta"><span>積水ハウス・リート投資法人（3309）</span><span>第20期決算説明資料</span><time datetime="2025-01-28">2025年1月28日</time><span class="rc-category">数値・単位・増減</span></p>
-        <dl class="rc-compare">
-          <div><dt>和文原本</dt><dd>20億円</dd></div>
-          <div><dt>訂正前の英文</dt><dd>20 billion JPY</dd></div>
-          <div><dt>訂正後の英文</dt><dd>2 billion JPY</dd></div>
-        </dl>
-        <p class="rc-check"><strong>公表前の確認ポイント</strong>　決議の上限を円に統一して検算し、説明資料の要約ページまで同額か確認する。</p>
-        <ul class="rc-sources" aria-label="出典">
-          <li><a href="https://www2.jpx.co.jp/disc/33090/140120241216539347.pdf#page=3">和文出典 · PDF 3ページ目</a><span class="rc-source-title">2024年10月期(第20期)決算説明資料（2024年12月16日）</span><span class="rc-source-spot">運用ハイライトと今後の取組み・自己投資口取得の上限</span></li>
-          <li><a href="https://www2.jpx.co.jp/disc/33090/140120250128556600.pdf#page=1">英文訂正・訂正前後 · PDF 1ページ目</a><span class="rc-source-title">[Correction] &quot;Fiscal Period Ended October, 2024 20th Financial Results Briefing”（2025年1月28日）</span><span class="rc-source-spot">Finance Results › upper limit of the buyback</span></li>
-        </ul>
-      </article>
-      <article class="rc-card" id="ir-4021-20240902-579414-1" data-notice="ir-4021-20240902-579414" data-category="日付・期間" data-document="決算短信" data-keywords="">
-        <h2><a href="#ir-4021-20240902-579414-1">配当実績の対象期</a></h2>
-        <p class="rc-card-meta"><span>日産化学（4021）</span><span>第1四半期決算短信</span><time datetime="2024-09-02">2024年9月2日</time><span class="rc-category">日付・期間</span></p>
-        <dl class="rc-compare">
-          <div><dt>和文原本</dt><dd>2024年3月期（実績）</dd></div>
-          <div><dt>訂正前の英文</dt><dd>Year ended March 31, 2023</dd></div>
-          <div><dt>訂正後の英文</dt><dd>Year ended March 31, 2024</dd></div>
-        </dl>
-        <p class="rc-check"><strong>公表前の確認ポイント</strong>　配当表の過年度実績は、金額を突合するときに左端の決算期も拾う。</p>
-        <ul class="rc-sources" aria-label="出典">
-          <li><a href="https://www2.jpx.co.jp/disc/40210/140120240809568773.pdf#page=1">和文出典 · PDF 1ページ目</a><span class="rc-source-title">2025年3月期 第1四半期決算短信〔日本基準〕(連結)（2024年8月9日）</span><span class="rc-source-spot">2. 配当の状況・前期実績の行</span></li>
-          <li><a href="https://www2.jpx.co.jp/disc/40210/140120240902579414.pdf#page=2">英文訂正・訂正前後 · PDF 2ページ目</a><span class="rc-source-title">(Corrections) &quot;Consolidated Financial Results for the Three Months Ended June 30, 2024 (JPGAAP)&quot;（2024年9月2日）</span><span class="rc-source-spot">Attachment › 2. Cash Dividends › prior-year actual</span></li>
-        </ul>
-      </article>
-      <article class="rc-card" id="ir-4021-20240902-579414-2" data-notice="ir-4021-20240902-579414" data-category="日付・期間" data-document="決算短信" data-keywords="">
-        <h2><a href="#ir-4021-20240902-579414-2">配当予想と通期業績予想の期末</a></h2>
-        <p class="rc-card-meta"><span>日産化学（4021）</span><span>第1四半期決算短信</span><time datetime="2024-09-02">2024年9月2日</time><span class="rc-category">日付・期間</span></p>
-        <dl class="rc-compare">
-          <div><dt>和文原本</dt><dd>2025年3月期（予想）</dd></div>
-          <div><dt>訂正前の英文</dt><dd>March 31, 2024</dd></div>
-          <div><dt>訂正後の英文</dt><dd>March 31, 2025</dd></div>
-        </dl>
-        <p class="rc-check"><strong>公表前の確認ポイント</strong>　配当表と業績予想表にある期末を、和文と対象期間の開始・終了日の両方に突き合わせる。</p>
-        <ul class="rc-sources" aria-label="出典">
-          <li><a href="https://www2.jpx.co.jp/disc/40210/140120240809568773.pdf#page=1">和文出典 · PDF 1ページ目</a><span class="rc-source-title">2025年3月期 第1四半期決算短信〔日本基準〕(連結)（2024年8月9日）</span><span class="rc-source-spot">2. 配当の状況・予想の行、3. 連結業績予想の見出し</span></li>
-          <li><a href="https://www2.jpx.co.jp/disc/40210/140120240902579414.pdf#page=2">英文訂正・訂正前後 · PDF 2ページ目</a><span class="rc-source-title">(Corrections) &quot;Consolidated Financial Results for the Three Months Ended June 30, 2024 (JPGAAP)&quot;（2024年9月2日）</span><span class="rc-source-spot">Attachment › 2. Cash Dividends and 3. Outlook of Consolidated Financial Results</span></li>
-        </ul>
-      </article>
-      <article class="rc-card" id="ir-6674-20240513-591547-1" data-notice="ir-6674-20240513-591547" data-category="名称・役職" data-document="適時開示" data-keywords="">
-        <h2><a href="#ir-6674-20240513-591547-1">退任予定の代表取締役の新役職</a></h2>
-        <p class="rc-card-meta"><span>ジーエス・ユアサ コーポレーション（6674）</span><span>代表取締役の異動</span><time datetime="2024-05-13">2024年5月13日</time><span class="rc-category">名称・役職</span></p>
-        <dl class="rc-compare">
-          <div><dt>和文原本</dt><dd>取締役会長</dd></div>
-          <div><dt>訂正前の英文</dt><dd>Representative Director, Chairman</dd></div>
-          <div><dt>訂正後の英文</dt><dd>Chairman</dd></div>
-        </dl>
-        <p class="rc-check"><strong>公表前の確認ポイント</strong>　旧役職と新役職を比較し、新役職に代表権を示す表記が残っていないか確認する。</p>
-        <ul class="rc-sources" aria-label="出典">
-          <li><a href="https://www2.jpx.co.jp/disc/66740/140120240510588879.pdf#page=1">和文出典 · PDF 1ページ目</a><span class="rc-source-title">代表取締役異動のお知らせ（2024年5月10日）</span><span class="rc-source-spot">2. 新旧代表取締役の氏名および役職名（退任予定者）・新役職</span></li>
-          <li><a href="https://www2.jpx.co.jp/disc/66740/140120240513591547.pdf#page=1">英文訂正・訂正前後 · PDF 1ページ目</a><span class="rc-source-title">(Correction) Partial Corrections to the “Notice Regarding Change of Representative Director”（2024年5月13日）</span><span class="rc-source-spot">Outgoing representative director › New title</span></li>
-        </ul>
-      </article>
-      <article class="rc-card" id="ir-8058-20240329-563785-1" data-notice="ir-8058-20240329-563785" data-category="数値・単位・増減" data-document="適時開示" data-keywords="">
-        <h2><a href="#ir-8058-20240329-563785-1">対象会社の2022年売上高</a></h2>
-        <p class="rc-card-meta"><span>三菱商事（8058）</span><span>子会社の異動</span><time datetime="2024-03-29">2024年3月29日</time><span class="rc-category">数値・単位・増減</span></p>
-        <dl class="rc-compare">
-          <div><dt>和文原本</dt><dd>56,903百万ベトナムドン</dd></div>
-          <div><dt>訂正前の英文</dt><dd>56,902 million VND</dd></div>
-          <div><dt>訂正後の英文</dt><dd>56,903 million VND</dd></div>
-        </dl>
-        <p class="rc-check"><strong>公表前の確認ポイント</strong>　同じ会社・同じ対象年度の列から、末尾の数字まで照合する。</p>
-        <ul class="rc-sources" aria-label="出典">
-          <li><a href="https://www2.jpx.co.jp/disc/80580/140120240329562749.pdf#page=4">和文出典 · PDF 4ページ目</a><span class="rc-source-title">子会社の異動に関するお知らせ（2024年3月29日）</span><span class="rc-source-spot">2. 異動する子会社の概要（4）SV・（9）直近業績「売上高」行</span></li>
-          <li><a href="https://www2.jpx.co.jp/disc/80580/140120240329563785.pdf#page=1">英文訂正・訂正前 · PDF 1ページ目</a><span class="rc-source-title">(Correction) Notice Concerning Partial Correction of &quot;Notification of Change in Statuses of MC Subsidiaries&quot;（2024年3月29日）</span><span class="rc-source-spot">Company Profiles › SV › Revenue (million VND)</span></li>
-          <li><a href="https://www2.jpx.co.jp/disc/80580/140120240329563785.pdf#page=2">英文訂正・訂正後 · PDF 2ページ目</a><span class="rc-source-title">(Correction) Notice Concerning Partial Correction of &quot;Notification of Change in Statuses of MC Subsidiaries&quot;（2024年3月29日）</span><span class="rc-source-spot">Company Profiles › SV › Revenue (million VND)</span></li>
-        </ul>
-      </article>
-      <article class="rc-card" id="ir-8058-20240329-563785-2" data-notice="ir-8058-20240329-563785" data-category="名称・役職" data-document="適時開示" data-keywords="">
-        <h2><a href="#ir-8058-20240329-563785-2">MV2の大株主の正式名称</a></h2>
-        <p class="rc-card-meta"><span>三菱商事（8058）</span><span>子会社の異動</span><time datetime="2024-03-29">2024年3月29日</time><span class="rc-category">名称・役職</span></p>
-        <dl class="rc-compare">
-          <div><dt>和文原本</dt><dd>MC URBAN DEVELOPMENT VIETNAM COMPANY LIMITED</dd></div>
-          <div><dt>訂正前の英文</dt><dd>MC Urban Development Vietnam Company</dd></div>
-          <div><dt>訂正後の英文</dt><dd>MC Urban Development Vietnam Company Limited</dd></div>
-        </dl>
-        <p class="rc-check"><strong>公表前の確認ポイント</strong>　子会社一覧と株主欄に出てくる正式名称の末尾まで照合する。</p>
-        <ul class="rc-sources" aria-label="出典">
-          <li><a href="https://www2.jpx.co.jp/disc/80580/140120240329562749.pdf#page=3">和文出典 · PDF 3ページ目</a><span class="rc-source-title">子会社の異動に関するお知らせ（2024年3月29日）</span><span class="rc-source-spot">2. 異動する子会社の概要（3）MV2・（7）大株主及び持株比率</span></li>
-          <li><a href="https://www2.jpx.co.jp/disc/80580/140120240329563785.pdf#page=1">英文訂正・訂正前 · PDF 1ページ目</a><span class="rc-source-title">(Correction) Notice Concerning Partial Correction of &quot;Notification of Change in Statuses of MC Subsidiaries&quot;（2024年3月29日）</span><span class="rc-source-spot">Company Profiles › MV2 › (7) Main Shareholders and Investment Ratio</span></li>
-          <li><a href="https://www2.jpx.co.jp/disc/80580/140120240329563785.pdf#page=2">英文訂正・訂正後 · PDF 2ページ目</a><span class="rc-source-title">(Correction) Notice Concerning Partial Correction of &quot;Notification of Change in Statuses of MC Subsidiaries&quot;（2024年3月29日）</span><span class="rc-source-spot">Company Profiles › MV2 › (7) Main Shareholders and Investment Ratio</span></li>
-        </ul>
-      </article>
-      <article class="rc-card" id="ir-8058-20240329-563785-3" data-notice="ir-8058-20240329-563785" data-category="名称・役職" data-document="適時開示" data-keywords="">
-        <h2><a href="#ir-8058-20240329-563785-3">対象会社の所在地の地名</a></h2>
-        <p class="rc-card-meta"><span>三菱商事（8058）</span><span>子会社の異動</span><time datetime="2024-03-29">2024年3月29日</time><span class="rc-category">名称・役職</span></p>
-        <dl class="rc-compare">
-          <div><dt>和文原本</dt><dd>Khu Do Thi Sinh Thai Vinhomes Riverside</dd></div>
-          <div><dt>訂正前の英文</dt><dd>Hhu Do Thi Sinh Thai Vinhomes Riverside</dd></div>
-          <div><dt>訂正後の英文</dt><dd>Khu Do Thi Sinh Thai Vinhomes Riverside</dd></div>
-        </dl>
-        <p class="rc-check"><strong>公表前の確認ポイント</strong>　原本にローマ字で載る所在地はコピー後に綴りを照合する。</p>
-        <ul class="rc-sources" aria-label="出典">
-          <li><a href="https://www2.jpx.co.jp/disc/80580/140120240329562749.pdf#page=4">和文出典 · PDF 4ページ目</a><span class="rc-source-title">子会社の異動に関するお知らせ（2024年3月29日）</span><span class="rc-source-spot">2. 異動する子会社の概要（4）SV・（2）所在地</span></li>
-          <li><a href="https://www2.jpx.co.jp/disc/80580/140120240329563785.pdf#page=1">英文訂正・訂正前 · PDF 1ページ目</a><span class="rc-source-title">(Correction) Notice Concerning Partial Correction of &quot;Notification of Change in Statuses of MC Subsidiaries&quot;（2024年3月29日）</span><span class="rc-source-spot">Company Profiles › SV › (2) Address</span></li>
-          <li><a href="https://www2.jpx.co.jp/disc/80580/140120240329563785.pdf#page=2">英文訂正・訂正後 · PDF 2ページ目</a><span class="rc-source-title">(Correction) Notice Concerning Partial Correction of &quot;Notification of Change in Statuses of MC Subsidiaries&quot;（2024年3月29日）</span><span class="rc-source-spot">Company Profiles › SV › (2) Address</span></li>
-        </ul>
-      </article>
-      <article class="rc-card" id="ir-6503-20240220-540216-1" data-notice="ir-6503-20240220-540216" data-category="日付・期間" data-document="適時開示" data-keywords="">
-        <h2><a href="#ir-6503-20240220-540216-1">配当表の前期実績</a></h2>
-        <p class="rc-card-meta"><span>三菱電機（6503）</span><span>配当予想の修正</span><time datetime="2024-02-20">2024年2月20日</time><span class="rc-category">日付・期間</span></p>
-        <dl class="rc-compare">
-          <div><dt>和文原本</dt><dd>2023年3月期（実績）</dd></div>
-          <div><dt>訂正前の英文</dt><dd>Fiscal 2024 (actual)</dd></div>
-          <div><dt>訂正後の英文</dt><dd>Fiscal 2023 (actual)</dd></div>
-        </dl>
-        <p class="rc-check"><strong>公表前の確認ポイント</strong>　配当額の確認と同時に、表の実績行と予想行が指す決算期を確認する。</p>
-        <ul class="rc-sources" aria-label="出典">
-          <li><a href="https://www2.jpx.co.jp/disc/65030/140120240214535776.pdf#page=1">和文出典 · PDF 1ページ目</a><span class="rc-source-title">2024年3月期 配当予想(期末配当金)の修正について（2024年2月20日）</span><span class="rc-source-spot">2. 内容・配当表の「2023年3月期（実績）」行</span></li>
-          <li><a href="https://www2.jpx.co.jp/disc/65030/140120240220540216.pdf#page=1">英文訂正・訂正前後 · PDF 1ページ目</a><span class="rc-source-title">&lt;Update&gt;Partial correction to “Mitsubishi Electric Announces Dividend Policy for Fiscal 2024 (April 1,2023-March 31,2024)”（2024年2月20日）</span><span class="rc-source-spot">Details of correction › previous fiscal year in the dividend table</span></li>
-        </ul>
-      </article>
-      <article class="rc-card" id="ir-6326-20230919-555878-1" data-notice="ir-6326-20230919-555878" data-category="日付・期間" data-document="適時開示" data-keywords="">
-        <h2><a href="#ir-6326-20230919-555878-1">立会外買付の実施日</a></h2>
-        <p class="rc-card-meta"><span>クボタ（6326）</span><span>自己株式の立会外買付</span><time datetime="2023-09-19">2023年9月19日</time><span class="rc-category">日付・期間</span></p>
-        <dl class="rc-compare">
-          <div><dt>和文原本</dt><dd>2023年9月20日（価格の基準日は9月19日）</dd></div>
-          <div><dt>訂正前の英文</dt><dd>September 19, 2023</dd></div>
-          <div><dt>訂正後の英文</dt><dd>September 20, 2023</dd></div>
-        </dl>
-        <p class="rc-check"><strong>公表前の確認ポイント</strong>　買付日と基準となる終値の日を、時刻・株価と一組ずつ照合する。</p>
-        <ul class="rc-sources" aria-label="出典">
-          <li><a href="https://www2.jpx.co.jp/disc/63260/140120230919555838.pdf#page=1">和文出典 · PDF 1ページ目</a><span class="rc-source-title">自己株式立会外買付取引(ToSTNeT-3)による自己株式の買付けに関するお知らせ（2023年9月19日）</span><span class="rc-source-spot">1. 買付けの方法・実施日</span></li>
-          <li><a href="https://www2.jpx.co.jp/disc/63260/140120230919555878.pdf#page=1">英文訂正・訂正前後 · PDF 1ページ目</a><span class="rc-source-title">(Correction)Notice of purchasing own shares through ToSTNeT-3（2023年9月19日）</span><span class="rc-source-spot">1. Method of purchase › trading date</span></li>
-        </ul>
-      </article>
-      <article class="rc-card" id="ir-3407-20230831-549027-1" data-notice="ir-3407-20230831-549027" data-category="数値・単位・増減" data-document="決算説明資料" data-keywords="">
-        <h2><a href="#ir-3407-20230831-549027-1">住宅セグメントの売上高増減率</a></h2>
-        <p class="rc-card-meta"><span>旭化成（3407）</span><span>第1四半期決算説明資料</span><time datetime="2023-08-31">2023年8月31日</time><span class="rc-category">数値・単位・増減</span></p>
-        <dl class="rc-compare">
-          <div><dt>和文原本</dt><dd>+7.0%</dd></div>
-          <div><dt>訂正前の英文</dt><dd>+6.4%</dd></div>
-          <div><dt>訂正後の英文</dt><dd>+7.0%</dd></div>
-        </dl>
-        <p class="rc-check"><strong>公表前の確認ポイント</strong>　セグメント別の増減率を元表と照合し、本文・グラフ・表に重複する値も比較する。</p>
-        <ul class="rc-sources" aria-label="出典">
-          <li><a href="https://www2.jpx.co.jp/disc/34070/140120230802533062.pdf#page=18">和文出典 · PDF 18ページ目</a><span class="rc-source-title">2023年度第1四半期決算説明資料（2023年8月3日）</span><span class="rc-source-spot">住宅「売上高・営業利益増減」・住宅セグメント計の売上高増減率</span></li>
-          <li><a href="https://www2.jpx.co.jp/disc/34070/140120230831549027.pdf#page=2">英文訂正・訂正前後 · PDF 2ページ目</a><span class="rc-source-title">(Updated) Partial correction of “Fiscal 2023 1st Quarter Financial Results”（2023年8月31日）</span><span class="rc-source-spot">Sales and operating income increase/decrease › Homes segment × Sales % change</span></li>
-        </ul>
-      </article>
-      <article class="rc-card" id="ir-3407-20230831-549027-2" data-notice="ir-3407-20230831-549027" data-category="数値・単位・増減" data-document="決算説明資料" data-keywords="">
-        <h2><a href="#ir-3407-20230831-549027-2">住宅セグメントの営業利益増減率</a></h2>
-        <p class="rc-card-meta"><span>旭化成（3407）</span><span>第1四半期決算説明資料</span><time datetime="2023-08-31">2023年8月31日</time><span class="rc-category">数値・単位・増減</span></p>
-        <dl class="rc-compare">
-          <div><dt>和文原本</dt><dd>−12.2%</dd></div>
-          <div><dt>訂正前の英文</dt><dd>−5.8%</dd></div>
-          <div><dt>訂正後の英文</dt><dd>−12.2%</dd></div>
-        </dl>
-        <p class="rc-check"><strong>公表前の確認ポイント</strong>　増減率を表とグラフの両方で確認し、増減の向きも見直す。</p>
-        <ul class="rc-sources" aria-label="出典">
-          <li><a href="https://www2.jpx.co.jp/disc/34070/140120230802533062.pdf#page=18">和文出典 · PDF 18ページ目</a><span class="rc-source-title">2023年度第1四半期決算説明資料（2023年8月3日）</span><span class="rc-source-spot">住宅「売上高・営業利益増減」・住宅セグメント計の営業利益増減率</span></li>
-          <li><a href="https://www2.jpx.co.jp/disc/34070/140120230831549027.pdf#page=2">英文訂正・訂正前後 · PDF 2ページ目</a><span class="rc-source-title">(Updated) Partial correction of “Fiscal 2023 1st Quarter Financial Results”（2023年8月31日）</span><span class="rc-source-spot">Sales and operating income increase/decrease › Homes segment × Operating income % change</span></li>
-        </ul>
-      </article>
-      <article class="rc-card" id="ir-7733-20230725-526518-1" data-notice="ir-7733-20230725-526518" data-category="数値・単位・増減" data-document="適時開示" data-keywords="">
-        <h2><a href="#ir-7733-20230725-526518-1">処分する普通株式の合計</a></h2>
-        <p class="rc-card-meta"><span>オリンパス（7733）</span><span>株式報酬に伴う自己株式の処分</span><time datetime="2023-07-25">2023年7月25日</time><span class="rc-category">数値・単位・増減</span></p>
-        <dl class="rc-compare">
-          <div><dt>和文原本</dt><dd>515,101株（RSU 138,462株＋PSU 376,639株）</dd></div>
-          <div><dt>訂正前の英文</dt><dd>505,101 shares</dd></div>
-          <div><dt>訂正後の英文</dt><dd>515,101 shares</dd></div>
-        </dl>
-        <p class="rc-check"><strong>公表前の確認ポイント</strong>　原本との照合に加え、英文に記載した報酬区分別の株数を合計する。</p>
-        <ul class="rc-sources" aria-label="出典">
-          <li><a href="https://www2.jpx.co.jp/disc/77330/140120230627511574.pdf#page=1">和文出典 · PDF 1ページ目</a><span class="rc-source-title">事後交付型譲渡制限付株式報酬制度および業績連動型株式報酬制度に基づく自己株式の処分に関するお知らせ（2023年6月27日）</span><span class="rc-source-spot">1. 処分の概要・処分する株式の種類及び数（RSUとPSUの合計）</span></li>
-          <li><a href="https://www2.jpx.co.jp/disc/77330/140120230725526518.pdf#page=1">英文訂正・訂正前後 · PDF 1ページ目</a><span class="rc-source-title">(Updated) Notice Regarding Partial Correction to the “Notice of Disposal of Treasury Shares based on Stock Compensation Systems&quot;（2023年7月25日）</span><span class="rc-source-spot">1. Summary of the Disposal › number of shares for disposal</span></li>
-        </ul>
-      </article>
-      <article class="rc-card" id="ir-5020-20230316-531586-1" data-notice="ir-5020-20230316-531586" data-category="名称・役職" data-document="適時開示" data-keywords="">
-        <h2><a href="#ir-5020-20230316-531586-1">過去3年の業績表が示す会社</a></h2>
-        <p class="rc-card-meta"><span>ENEOSホールディングス（5020）</span><span>子会社株式の取得</span><time datetime="2023-03-16">2023年3月16日</time><span class="rc-category">名称・役職</span></p>
-        <dl class="rc-compare">
-          <div><dt>和文原本</dt><dd>日本海洋掘削の経営成績・財政状態</dd></div>
-          <div><dt>訂正前の英文</dt><dd>Aspirant</dd></div>
-          <div><dt>訂正後の英文</dt><dd>Japan Drilling Co., Ltd.</dd></div>
-        </dl>
-        <p class="rc-check"><strong>公表前の確認ポイント</strong>　案件で登場する複数の法人を並べ、各表題が直上の会社名と一致するか確認する。</p>
-        <ul class="rc-sources" aria-label="出典">
-          <li><a href="https://www2.jpx.co.jp/disc/50200/140120230314530530.pdf#page=2">和文出典 · PDF 2ページ目</a><span class="rc-source-title">当社子会社による日本海洋掘削株式会社の株式譲受け(孫会社の異動)に関するお知らせ（2023年3月15日）</span><span class="rc-source-spot">3. 異動する子会社の概要（2）日本海洋掘削（9）最近3年間の連結経営成績及び連結財政状態</span></li>
-          <li><a href="https://www2.jpx.co.jp/disc/50200/140120230316531586.pdf#page=1">英文訂正・訂正前後 · PDF 1ページ目</a><span class="rc-source-title">[Updated](Correction) Notice Regarding Partial Correction of “Notice of Acquisition of Shares (Change of Subsidiary) in Japan Drilling Co., Ltd.”（2023年3月16日）</span><span class="rc-source-spot">Details of the correction › 3.(2) Japan Drilling Co., Ltd. › (9)</span></li>
-        </ul>
-      </article>
-      <article class="rc-card" id="ir-7751-20230210-507317-1" data-notice="ir-7751-20230210-507317" data-category="記載漏れ・参照" data-document="適時開示" data-keywords="">
-        <h2><a href="#ir-7751-20230210-507317-1">日程・今後の対応・問合せ先の項目番号</a></h2>
-        <p class="rc-card-meta"><span>キヤノン（7751）</span><span>米国預託証券の上場廃止申請</span><time datetime="2023-02-10">2023年2月10日</time><span class="rc-category">記載漏れ・参照</span></p>
-        <dl class="rc-compare">
-          <div><dt>和文原本</dt><dd>3／4／5</dd></div>
-          <div><dt>訂正前の英文</dt><dd>2／3／4</dd></div>
-          <div><dt>訂正後の英文</dt><dd>3／4／5</dd></div>
-        </dl>
-        <p class="rc-check"><strong>公表前の確認ポイント</strong>　本文の見出し番号を読み合わせ、前の節を飛ばしたり繰り返したりしていないか確認する。</p>
-        <ul class="rc-sources" aria-label="出典">
-          <li><a href="https://www2.jpx.co.jp/disc/77510/140120230210506050.pdf#page=2">和文出典 · PDF 2ページ目</a><span class="rc-source-title">米国預託証券(ADR)のニューヨーク証券取引所における上場廃止申請及び米国証券取引委員会(SEC)の登録廃止申請に関するお知らせ（2023年2月10日）</span><span class="rc-source-spot">3. 上場廃止等に関する予定、4. 今後の対応、5. 当社ADRに関するお問い合わせ</span></li>
-          <li><a href="https://www2.jpx.co.jp/disc/77510/140120230210507317.pdf#page=2">英文訂正・訂正前 · PDF 2ページ目</a><span class="rc-source-title">Corrections to Notice Regarding Intention to Apply for Delisting of ADRs from NYSE and for Terminating Registration of ADRs with the U.S. SEC（2023年2月10日）</span><span class="rc-source-spot">Schedule Regarding to Delisting and Other Matters / Future Plans / Contact Information</span></li>
-          <li><a href="https://www2.jpx.co.jp/disc/77510/140120230210507317.pdf#page=3">英文訂正・訂正後 · PDF 3ページ目</a><span class="rc-source-title">Corrections to Notice Regarding Intention to Apply for Delisting of ADRs from NYSE and for Terminating Registration of ADRs with the U.S. SEC（2023年2月10日）</span><span class="rc-source-spot">Schedule Regarding to Delisting and Other Matters / Future Plans / Contact Information</span></li>
-        </ul>
-      </article>
-      <article class="rc-card" id="ir-7181-20220830-525684-1" data-notice="ir-7181-20220830-525684" data-category="数値・単位・増減" data-document="決算説明資料" data-keywords="">
-        <h2><a href="#ir-7181-20220830-525684-1">円貨建債券のグラフラベル</a></h2>
-        <p class="rc-card-meta"><span>かんぽ生命保険（7181）</span><span>決算説明資料</span><time datetime="2022-08-30">2022年8月30日</time><span class="rc-category">数値・単位・増減</span></p>
-        <dl class="rc-compare">
-          <div><dt>和文原本</dt><dd>0.2兆円</dd></div>
-          <div><dt>訂正前の英文</dt><dd>¥0.2bn</dd></div>
-          <div><dt>訂正後の英文</dt><dd>¥0.2tn</dd></div>
-        </dl>
-        <p class="rc-check"><strong>公表前の確認ポイント</strong>　グラフの個別ラベルまで拾い、兆と billion／trillion を基準単位で検算する。</p>
-        <ul class="rc-sources" aria-label="出典">
-          <li><a href="https://www2.jpx.co.jp/disc/71810/140120220512544836.pdf#page=21">和文出典 · PDF 21ページ目</a><span class="rc-source-title">2022年3月期 決算の概要（2022年5月13日）</span><span class="rc-source-spot">外国債券の投資状況（資料内20ページ）「外国債券の内訳」円貨建債券ラベル</span></li>
-          <li><a href="https://www2.jpx.co.jp/disc/71810/140120220830525684.pdf#page=1">英文訂正・訂正前後 · PDF 1ページ目</a><span class="rc-source-title">(Correction) Partial Correction to Outline of Financial Results for the Fiscal Year Ended March 31, 2022（2022年8月30日）</span><span class="rc-source-spot">Page 20 › Exposure to Foreign Bonds › Yen-denominated bonds label</span></li>
-        </ul>
-      </article>
-      <article class="rc-card" id="ir-7181-20220830-525684-2" data-notice="ir-7181-20220830-525684" data-category="日付・期間" data-document="決算説明資料" data-keywords="">
-        <h2><a href="#ir-7181-20220830-525684-2">EVの感応度分析で使う前提年</a></h2>
-        <p class="rc-card-meta"><span>かんぽ生命保険（7181）</span><span>決算説明資料</span><time datetime="2022-08-30">2022年8月30日</time><span class="rc-category">日付・期間</span></p>
-        <dl class="rc-compare">
-          <div><dt>和文原本</dt><dd>2022年3月末のEV算出時の前提（和文資料23ページ）</dd></div>
-          <div><dt>訂正前の英文</dt><dd>March 31, 2021</dd></div>
-          <div><dt>訂正後の英文</dt><dd>March 31, 2022</dd></div>
-        </dl>
-        <p class="rc-check"><strong>公表前の確認ポイント</strong>　本文・脚注・グラフに加え、表内の前提条件に書かれた基準日も照合する。</p>
-        <ul class="rc-sources" aria-label="出典">
-          <li><a href="https://www2.jpx.co.jp/disc/71810/140120220512544836.pdf#page=24">和文出典 · PDF 24ページ目</a><span class="rc-source-title">2022年3月期 決算の概要（2022年5月13日）</span><span class="rc-source-spot">EVの感応度分析（資料内23ページ）「非経済前提に関する感応度」表の1行目</span></li>
-          <li><a href="https://www2.jpx.co.jp/disc/71810/140120220830525684.pdf#page=2">英文訂正・訂正前後 · PDF 2ページ目</a><span class="rc-source-title">(Correction) Partial Correction to Outline of Financial Results for the Fiscal Year Ended March 31, 2022（2022年8月30日）</span><span class="rc-source-spot">Page 23 › Sensitivity to Non-economic Assumptions › first row</span></li>
-        </ul>
-      </article>
-      <article class="rc-card" id="ir-6503-20220805-513551-1" data-notice="ir-6503-20220805-513551" data-category="項目・帰属" data-document="決算説明資料" data-keywords="">
-        <h2><a href="#ir-6503-20220805-513551-1">営業利益の事業名（1行目）</a></h2>
-        <p class="rc-card-meta"><span>三菱電機（6503）</span><span>第1四半期決算説明資料</span><time datetime="2022-08-05">2022年8月5日</time><span class="rc-category">項目・帰属</span></p>
-        <dl class="rc-compare">
-          <div><dt>和文原本</dt><dd>情報システム・サービス事業</dd></div>
-          <div><dt>訂正前の英文</dt><dd>Public Utility Systems</dd></div>
-          <div><dt>訂正後の英文</dt><dd>Information Systems &amp; Network Service</dd></div>
-        </dl>
-        <p class="rc-check"><strong>公表前の確認ポイント</strong>　同じスライドの売上高欄と営業利益欄で事業区分を照合し、表示順も確認する。</p>
-        <ul class="rc-sources" aria-label="出典">
-          <li><a href="https://www2.jpx.co.jp/disc/65030/140120220727505971.pdf#page=12">和文出典 · PDF 12ページ目</a><span class="rc-source-title">2022年度第1四半期連結決算の概要（2022年7月28日）</span><span class="rc-source-spot">事業の種類別セグメント情報「ビジネスプラットフォーム」・営業利益の内訳1行目</span></li>
-          <li><a href="https://www2.jpx.co.jp/disc/65030/140120220805513551.pdf#page=1">英文訂正・訂正前後 · PDF 1ページ目</a><span class="rc-source-title">&lt;Update&gt;Partial correction to“Consolidated Financial Results Briefing For the First Quarter of Fiscal 2023”（2022年8月5日）</span><span class="rc-source-spot">Details of correction › Operating profit › first business label</span></li>
-        </ul>
-      </article>
-      <article class="rc-card" id="ir-6503-20220805-513551-2" data-notice="ir-6503-20220805-513551" data-category="項目・帰属" data-document="決算説明資料" data-keywords="">
-        <h2><a href="#ir-6503-20220805-513551-2">営業利益の事業名（2行目）</a></h2>
-        <p class="rc-card-meta"><span>三菱電機（6503）</span><span>第1四半期決算説明資料</span><time datetime="2022-08-05">2022年8月5日</time><span class="rc-category">項目・帰属</span></p>
-        <dl class="rc-compare">
-          <div><dt>和文原本</dt><dd>電子デバイス事業</dd></div>
-          <div><dt>訂正前の英文</dt><dd>Energy Systems</dd></div>
-          <div><dt>訂正後の英文</dt><dd>Semiconductor &amp; Devices</dd></div>
-        </dl>
-        <p class="rc-check"><strong>公表前の確認ポイント</strong>　同じスライドの売上高欄と営業利益欄で事業区分を照合し、表示順も確認する。</p>
-        <ul class="rc-sources" aria-label="出典">
-          <li><a href="https://www2.jpx.co.jp/disc/65030/140120220727505971.pdf#page=12">和文出典 · PDF 12ページ目</a><span class="rc-source-title">2022年度第1四半期連結決算の概要（2022年7月28日）</span><span class="rc-source-spot">事業の種類別セグメント情報「ビジネスプラットフォーム」・営業利益の内訳2行目</span></li>
-          <li><a href="https://www2.jpx.co.jp/disc/65030/140120220805513551.pdf#page=1">英文訂正・訂正前後 · PDF 1ページ目</a><span class="rc-source-title">&lt;Update&gt;Partial correction to“Consolidated Financial Results Briefing For the First Quarter of Fiscal 2023”（2022年8月5日）</span><span class="rc-source-spot">Details of correction › Operating profit › second business label</span></li>
-        </ul>
-      </article>
-      <article class="rc-card" id="ir-6503-20220708-597354-1" data-notice="ir-6503-20220708-597354" data-category="日付・期間" data-document="適時開示" data-keywords="">
-        <h2><a href="#ir-6503-20220708-597354-1">認証機関からの通知日（小見出し）</a></h2>
-        <p class="rc-card-meta"><span>三菱電機（6503）</span><span>認証に関するお知らせ</span><time datetime="2022-07-08">2022年7月8日</time><span class="rc-category">日付・期間</span></p>
-        <dl class="rc-compare">
-          <div><dt>和文原本</dt><dd>2022年7月7日（原本の日付および本文「本日付」）</dd></div>
-          <div><dt>訂正前の英文</dt><dd>July X</dd></div>
-          <div><dt>訂正後の英文</dt><dd>July 7</dd></div>
-        </dl>
-        <p class="rc-check"><strong>公表前の確認ポイント</strong>　日付を原本の本文と照合し、提出用の英文見出しに仮の文字が残っていないか確認する。</p>
-        <ul class="rc-sources" aria-label="出典">
-          <li><a href="https://www2.jpx.co.jp/disc/65030/140120220707596589.pdf#page=1">和文出典 · PDF 1ページ目</a><span class="rc-source-title">当社系統変電システム製作所におけるISO9001認証の適用範囲の一部取り消しおよび一時停止解除に関する件（2022年7月7日）</span><span class="rc-source-spot">資料の日付と本文「本日付」の通知受領</span></li>
-          <li><a href="https://www2.jpx.co.jp/disc/65030/140120220708597354.pdf#page=1">英文訂正・訂正前後 · PDF 1ページ目</a><span class="rc-source-title">&lt;Partial Correction of Date&gt; “Partial Withdrawal of ISO 9001 Certifications and Suspension of ISO 9001 Certifications to be Rescinded at Mitsubishi Electric’s Transmission &amp; Distribution Systems Center”（2022年7月8日）</span><span class="rc-source-spot">Details of correction › Notice from LRQA on July X / July 7</span></li>
-        </ul>
-      </article>
-      <article class="rc-card" id="ir-6448-20220513-546467-1" data-notice="ir-6448-20220513-546467" data-category="条件・意味" data-document="適時開示" data-keywords="">
-        <h2><a href="#ir-6448-20220513-546467-1">ROE目標と資本コストの関係</a></h2>
-        <p class="rc-card-meta"><span>ブラザー工業（6448）</span><span>中期経営戦略の発表資料</span><time datetime="2022-05-13">2022年5月13日</time><span class="rc-category">条件・意味</span></p>
-        <dl class="rc-compare">
-          <div><dt>和文原本</dt><dd>資本コストを上回るROE 10%以上</dd></div>
-          <div><dt>訂正前の英文</dt><dd>10% or more above capital cost</dd></div>
-          <div><dt>訂正後の英文</dt><dd>10%以上のROEを目指し、資本コストを上回る</dd></div>
-        </dl>
-        <p class="rc-check"><strong>公表前の確認ポイント</strong>　目標水準と比較条件を別々に伝え、10%がROEの水準と上乗せ幅のどちらを指すかを確かめる。</p>
-        <ul class="rc-sources" aria-label="出典">
-          <li><a href="https://www2.jpx.co.jp/disc/64480/140120220511539615.pdf#page=5">和文出典 · PDF 5ページ目</a><span class="rc-source-title">ブラザーグループ 中期戦略「CS B2024」策定（2022年5月11日）</span><span class="rc-source-spot">業績目標・本文のROE目標</span></li>
-          <li><a href="https://www2.jpx.co.jp/disc/64480/140120220513546467.pdf#page=1">英文訂正・訂正前後 · PDF 1ページ目</a><span class="rc-source-title">(Correction) The News Release of Medium-Term Business Strategy, CS B2024（2022年5月13日）</span><span class="rc-source-spot">Page 5 › Financial targets › ROE target</span></li>
-        </ul>
-      </article>
-      <article class="rc-card" id="ir-2503-20220311-503730-1" data-notice="ir-2503-20220311-503730" data-category="名称・役職" data-document="株主総会資料" data-keywords="">
-        <h2><a href="#ir-2503-20220311-503730-1">監査役候補の略歴・2011年10月の役職</a></h2>
-        <p class="rc-card-meta"><span>キリンホールディングス（2503）</span><span>株主総会招集通知</span><time datetime="2022-03-11">2022年3月11日</time><span class="rc-category">名称・役職</span></p>
-        <dl class="rc-compare">
-          <div><dt>和文原本</dt><dd>サンミゲルビール社 取締役</dd></div>
-          <div><dt>訂正前の英文</dt><dd>San Miguel Corporation</dd></div>
-          <div><dt>訂正後の英文</dt><dd>San Miguel Brewery Inc.</dd></div>
-        </dl>
-        <p class="rc-check"><strong>公表前の確認ポイント</strong>　人名・在任年と会社を同じ行で照合し、グループ会社名の正式な英語表記を確認する。</p>
-        <ul class="rc-sources" aria-label="出典">
-          <li><a href="https://www2.jpx.co.jp/disc/25030/140120220222594138.pdf#page=29">和文出典 · PDF 29ページ目</a><span class="rc-source-title">第183回定時株主総会招集ご通知（2022年2月24日）</span><span class="rc-source-spot">第4号議案 監査役選任の件・候補者番号1 西谷氏の略歴「2011年10月」</span></li>
-          <li><a href="https://www2.jpx.co.jp/disc/25030/140120220310503730.pdf#page=1">英文訂正・訂正前後 · PDF 1ページ目</a><span class="rc-source-title">(Updated) Notice Regarding Partial Correction of the “Convocation Notice of the 183rd Ordinary General Meeting of Shareholders”（2022年3月11日）</span><span class="rc-source-spot">2. Details of correction › Proposal 4, No. 1 Shobu Nishitani</span></li>
-        </ul>
-      </article>
+  <section class="rc-group"><h2>数値・単位</h2>
+    <details class="rc-pattern" id="pattern-number-mismatch" data-keywords="金額 株数 比率 増減率 小数点 数字 転記 百万円 合計 数値訂正">
+      <summary>
+        <span><span class="rc-pattern-title">同じ単位で数値が一致しない</span><span class="rc-pattern-check">和文と英文で、同じ項目・対象期・単位の数値を一桁ずつ照合する。</span></span>
+        <span class="rc-pattern-more">事例</span>
+      </summary>
+      <div class="rc-examples">
+        <details class="rc-example" open data-notice="ir-8316-20261127-586228" data-document="決算短信">
+          <summary><span><strong>三井住友フィナンシャルグループ（8316）</strong> <span>第1四半期決算短信の訂正資料 · <time datetime="2026-11-27">2026年11月27日</time></span></span></summary>
+          <article class="rc-case" id="ir-8316-20261127-586228-1" data-keywords="">
+            <h4><a href="#ir-8316-20261127-586228-1">当第1四半期の包括利益</a></h4>
+            <dl class="rc-compare">
+              <div><dt>和文訂正資料（訂正後）</dt><dd>799,218百万円</dd></div>
+              <div><dt>訂正前の英文</dt><dd>779,218 million yen</dd></div>
+              <div><dt>訂正後の英文</dt><dd>799,218 million yen</dd></div>
+            </dl>
+            <details class="rc-citations">
+              <summary>出典</summary>
+              <ul><li><a href="https://www2.jpx.co.jp/disc/83160/140120261112576102.pdf#page=1">和文資料 PDF 1ページ目</a><span>(訂正・数値データ訂正)「2027年3月期 第1四半期決算短信〔日本基準〕(連結)」の訂正について（2026年11月13日）</span><span>（訂正後）連結経営成績の注記「包括利益」</span></li><li><a href="https://www2.jpx.co.jp/disc/83160/140120261125586228.pdf#page=1">英文訂正資料 PDF 1ページ目</a><span>Correction to &quot;Corrections to the Consolidated financial results for the three months ended June 30, 2026&lt;Under Japanese GAAP&gt;&quot;（2026年11月27日）</span><span>II. Corrected Section › Summary › Notes 1(a)</span></li></ul>
+            </details>
+          </article>
+        </details>
+        <details class="rc-example" data-notice="ir-3003-20261120-584423" data-document="決算短信">
+          <summary><span><strong>ヒューリック（3003）</strong> <span>第3四半期決算短信 · <time datetime="2026-11-20">2026年11月20日</time></span></span></summary>
+          <article class="rc-case" id="ir-3003-20261120-584423-1" data-keywords="">
+            <h4><a href="#ir-3003-20261120-584423-1">保険代理店事業の営業収益合計</a></h4>
+            <dl class="rc-compare">
+              <div><dt>和文原本</dt><dd>3,107百万円</dd></div>
+              <div><dt>訂正前の英文</dt><dd>3,017 million yen</dd></div>
+              <div><dt>訂正後の英文</dt><dd>3,107 million yen</dd></div>
+            </dl>
+            <details class="rc-citations">
+              <summary>出典</summary>
+              <ul><li><a href="https://www2.jpx.co.jp/disc/30030/140120261027557085.pdf#page=12">和文資料 PDF 12ページ目</a><span>2026年12月期第3四半期決算短信〔日本基準〕(連結)（2026年10月28日）</span><span>当第3四半期連結累計期間のセグメント表「保険代理店事業」列 ×「計」行</span></li><li><a href="https://www2.jpx.co.jp/disc/30030/140120261120584423.pdf#page=1">英文訂正資料（訂正前） PDF 1ページ目</a><span>(Correction)Partial Correction of the“Consolidated Financial Results for the Nine Months Ended September 30,2026(January 1,2026-September 30,2026)”（2026年11月20日）</span><span>Segment Information › Insurance agency business × Total operating revenue</span></li><li><a href="https://www2.jpx.co.jp/disc/30030/140120261120584423.pdf#page=2">英文訂正資料（訂正後） PDF 2ページ目</a><span>(Correction)Partial Correction of the“Consolidated Financial Results for the Nine Months Ended September 30,2026(January 1,2026-September 30,2026)”（2026年11月20日）</span><span>Segment Information › Insurance agency business × Total operating revenue</span></li></ul>
+            </details>
+          </article>
+        </details>
+        <details class="rc-example" data-notice="ir-5021-20261125-584397" data-document="決算短信">
+          <summary><span><strong>コスモエネルギーホールディングス（5021）</strong> <span>通期決算短信 · <time datetime="2026-11-25">2026年11月25日</time></span></span></summary>
+          <article class="rc-case" id="ir-5021-20261125-584397-1" data-keywords="">
+            <h4><a href="#ir-5021-20261125-584397-1">前期「その他」の売上高合計</a></h4>
+            <dl class="rc-compare">
+              <div><dt>和文原本</dt><dd>77,312百万円</dd></div>
+              <div><dt>訂正前の英文</dt><dd>77,313 million yen</dd></div>
+              <div><dt>訂正後の英文</dt><dd>77,312 million yen</dd></div>
+            </dl>
+            <details class="rc-citations">
+              <summary>出典</summary>
+              <ul><li><a href="https://www2.jpx.co.jp/disc/50210/140120260511522958.pdf#page=16">和文資料 PDF 16ページ目</a><span>2026年3月期 決算短信〔日本基準〕(連結)（2026年5月12日）</span><span>セグメント情報・前連結会計年度の表「その他」列 ×「計」行</span></li><li><a href="https://www2.jpx.co.jp/disc/50210/140120261120584397.pdf#page=1">英文訂正資料 PDF 1ページ目</a><span>Partial Corrections to Consolidated Financial Results for the Fiscal Year Ended March 31, 2026（2026年11月25日）</span><span>Notes to Segment information › FY2024 table › Other × Total</span></li></ul>
+            </details>
+          </article>
+        </details>
+        <details class="rc-example" data-notice="ir-4577-20261118-582559" data-document="決算短信">
+          <summary><span><strong>ダイト（4577）</strong> <span>通期決算短信 · <time datetime="2026-11-18">2026年11月18日</time></span></span></summary>
+          <article class="rc-case" id="ir-4577-20261118-582559-1" data-keywords="">
+            <h4><a href="#ir-4577-20261118-582559-1">当期の経常利益</a></h4>
+            <dl class="rc-compare">
+              <div><dt>和文原本</dt><dd>3,812百万円</dd></div>
+              <div><dt>訂正前の英文</dt><dd>3,810 million yen</dd></div>
+              <div><dt>訂正後の英文</dt><dd>3,812 million yen</dd></div>
+            </dl>
+            <details class="rc-citations">
+              <summary>出典</summary>
+              <ul><li><a href="https://www2.jpx.co.jp/disc/45770/140120260709590552.pdf#page=1">和文資料 PDF 1ページ目</a><span>2026年5月期 決算短信〔日本基準〕(連結)（2026年7月10日）</span><span>1.（1）連結経営成績・2026年5月期「経常利益」欄</span></li><li><a href="https://www2.jpx.co.jp/disc/45770/140120261118582559.pdf#page=1">英文訂正資料 PDF 1ページ目</a><span>[Updated] Notice Regarding Corrections to English Translation of FY2026 Consolidated Financial Results（2026年11月18日）</span><span>(1) Consolidated operating results › Ordinary profit for the year ended May 31, 2026</span></li></ul>
+            </details>
+          </article>
+        </details>
+        <details class="rc-example" data-notice="ir-3148-20261124-584762" data-document="決算短信">
+          <summary><span><strong>クリエイトSDホールディングス（3148）</strong> <span>通期決算短信 · <time datetime="2026-11-24">2026年11月24日</time></span></span></summary>
+          <article class="rc-case" id="ir-3148-20261124-584762-2" data-keywords="">
+            <h4><a href="#ir-3148-20261124-584762-2">法人税等の支払額（本文）</a></h4>
+            <dl class="rc-compare">
+              <div><dt>和文原本</dt><dd>8,274百万円</dd></div>
+              <div><dt>訂正前の英文</dt><dd>8,271 million yen</dd></div>
+              <div><dt>訂正後の英文</dt><dd>8,274 million yen</dd></div>
+            </dl>
+            <details class="rc-citations">
+              <summary>出典</summary>
+              <ul><li><a href="https://www2.jpx.co.jp/disc/31480/140120260709590801.pdf#page=5">和文資料 PDF 5ページ目</a><span>2026年5月期 決算短信〔日本基準〕(連結)（2026年7月13日）</span><span>当期のキャッシュ・フローの概況「営業活動によるキャッシュ・フロー」</span></li><li><a href="https://www2.jpx.co.jp/disc/31480/140120261124584762.pdf#page=2">英文訂正資料 PDF 2ページ目</a><span>(Correction) Notice of Partial Corrections to “Consolidated Financial Results for the Fiscal Year Ended May 31, 2026 (Japanese GAAP)”（2026年11月24日）</span><span>(2) Cash Flows from Operating Activities › Income taxes paid</span></li></ul>
+            </details>
+          </article>
+          <details class="rc-case-more"><summary>事例（+1）</summary>
+          <article class="rc-case" id="ir-3148-20261124-584762-3" data-keywords="">
+            <h4><a href="#ir-3148-20261124-584762-3">長期借入れによる収入（本文）</a></h4>
+            <dl class="rc-compare">
+              <div><dt>和文原本</dt><dd>1,785百万円</dd></div>
+              <div><dt>訂正前の英文</dt><dd>1,500 million yen</dd></div>
+              <div><dt>訂正後の英文</dt><dd>1,785 million yen</dd></div>
+            </dl>
+            <details class="rc-citations">
+              <summary>出典</summary>
+              <ul><li><a href="https://www2.jpx.co.jp/disc/31480/140120260709590801.pdf#page=5">和文資料 PDF 5ページ目</a><span>2026年5月期 決算短信〔日本基準〕(連結)（2026年7月13日）</span><span>当期のキャッシュ・フローの概況「財務活動によるキャッシュ・フロー」</span></li><li><a href="https://www2.jpx.co.jp/disc/31480/140120261124584762.pdf#page=2">英文訂正資料 PDF 2ページ目</a><span>(Correction) Notice of Partial Corrections to “Consolidated Financial Results for the Fiscal Year Ended May 31, 2026 (Japanese GAAP)”（2026年11月24日）</span><span>(3) Cash Flows from Financing Activities › Proceeds from long-term borrowings</span></li></ul>
+            </details>
+          </article>
+          </details>
+        </details>
+        <details class="rc-example" data-notice="ir-6533-20261014-550061" data-document="適時開示">
+          <summary><span><strong>Orchestra Holdings（6533）</strong> <span>株式交換契約のお知らせ・特別委員会報告書 · <time datetime="2026-10-14">2026年10月14日</time></span></span></summary>
+          <article class="rc-case" id="ir-6533-20261014-550061-1" data-keywords="">
+            <h4><a href="#ir-6533-20261014-550061-1">市場株価法の株式交換比率上限</a></h4>
+            <dl class="rc-compare">
+              <div><dt>和文原本</dt><dd>0.487</dd></div>
+              <div><dt>訂正前の英文</dt><dd>0.478</dd></div>
+              <div><dt>訂正後の英文</dt><dd>0.487</dd></div>
+            </dl>
+            <details class="rc-citations">
+              <summary>出典</summary>
+              <ul><li><a href="https://www2.jpx.co.jp/disc/65330/140120260825525597.pdf#page=43">和文資料 PDF 43ページ目</a><span>株式会社Orchestra Holdingsによる株式会社Sharing Innovationsの完全子会社化に関する株式交換契約締結(簡易株式交換)のお知らせ（2026年8月25日）</span><span>別添・特別委員会答申書（資料内16ページ）「市場株価法」行</span></li><li><a href="https://www2.jpx.co.jp/disc/65330/140120261013550061.pdf#page=1">英文訂正資料 PDF 1ページ目</a><span>(Correction) Correction of the English Translation of “Notice of Share Exchange Agreement to Make Sharing Innovations a Wholly Owned Subsidiary”（2026年10月14日）</span><span>Correction 2 › Share Exchange Ratio › Akasaka International Accounting › Market share price method</span></li></ul>
+            </details>
+          </article>
+        </details>
+        <details class="rc-example" data-notice="ir-8058-20240329-563785" data-document="適時開示">
+          <summary><span><strong>三菱商事（8058）</strong> <span>子会社の異動 · <time datetime="2024-03-29">2024年3月29日</time></span></span></summary>
+          <article class="rc-case" id="ir-8058-20240329-563785-1" data-keywords="">
+            <h4><a href="#ir-8058-20240329-563785-1">対象会社の2022年売上高</a></h4>
+            <dl class="rc-compare">
+              <div><dt>和文原本</dt><dd>56,903百万ベトナムドン</dd></div>
+              <div><dt>訂正前の英文</dt><dd>56,902 million VND</dd></div>
+              <div><dt>訂正後の英文</dt><dd>56,903 million VND</dd></div>
+            </dl>
+            <details class="rc-citations">
+              <summary>出典</summary>
+              <ul><li><a href="https://www2.jpx.co.jp/disc/80580/140120240329562749.pdf#page=4">和文資料 PDF 4ページ目</a><span>子会社の異動に関するお知らせ（2024年3月29日）</span><span>2. 異動する子会社の概要（4）SV・（9）直近業績「売上高」行</span></li><li><a href="https://www2.jpx.co.jp/disc/80580/140120240329563785.pdf#page=1">英文訂正資料（訂正前） PDF 1ページ目</a><span>(Correction) Notice Concerning Partial Correction of &quot;Notification of Change in Statuses of MC Subsidiaries&quot;（2024年3月29日）</span><span>Company Profiles › SV › Revenue (million VND)</span></li><li><a href="https://www2.jpx.co.jp/disc/80580/140120240329563785.pdf#page=2">英文訂正資料（訂正後） PDF 2ページ目</a><span>(Correction) Notice Concerning Partial Correction of &quot;Notification of Change in Statuses of MC Subsidiaries&quot;（2024年3月29日）</span><span>Company Profiles › SV › Revenue (million VND)</span></li></ul>
+            </details>
+          </article>
+        </details>
+        <details class="rc-example" data-notice="ir-3407-20230831-549027" data-document="決算説明資料">
+          <summary><span><strong>旭化成（3407）</strong> <span>第1四半期決算説明資料 · <time datetime="2023-08-31">2023年8月31日</time></span></span></summary>
+          <article class="rc-case" id="ir-3407-20230831-549027-1" data-keywords="">
+            <h4><a href="#ir-3407-20230831-549027-1">住宅セグメントの売上高増減率</a></h4>
+            <dl class="rc-compare">
+              <div><dt>和文原本</dt><dd>+7.0%</dd></div>
+              <div><dt>訂正前の英文</dt><dd>+6.4%</dd></div>
+              <div><dt>訂正後の英文</dt><dd>+7.0%</dd></div>
+            </dl>
+            <details class="rc-citations">
+              <summary>出典</summary>
+              <ul><li><a href="https://www2.jpx.co.jp/disc/34070/140120230802533062.pdf#page=18">和文資料 PDF 18ページ目</a><span>2023年度第1四半期決算説明資料（2023年8月3日）</span><span>住宅「売上高・営業利益増減」・住宅セグメント計の売上高増減率</span></li><li><a href="https://www2.jpx.co.jp/disc/34070/140120230831549027.pdf#page=2">英文訂正資料 PDF 2ページ目</a><span>(Updated) Partial correction of “Fiscal 2023 1st Quarter Financial Results”（2023年8月31日）</span><span>Sales and operating income increase/decrease › Homes segment × Sales % change</span></li></ul>
+            </details>
+          </article>
+          <details class="rc-case-more"><summary>事例（+1）</summary>
+          <article class="rc-case" id="ir-3407-20230831-549027-2" data-keywords="">
+            <h4><a href="#ir-3407-20230831-549027-2">住宅セグメントの営業利益増減率</a></h4>
+            <dl class="rc-compare">
+              <div><dt>和文原本</dt><dd>−12.2%</dd></div>
+              <div><dt>訂正前の英文</dt><dd>−5.8%</dd></div>
+              <div><dt>訂正後の英文</dt><dd>−12.2%</dd></div>
+            </dl>
+            <details class="rc-citations">
+              <summary>出典</summary>
+              <ul><li><a href="https://www2.jpx.co.jp/disc/34070/140120230802533062.pdf#page=18">和文資料 PDF 18ページ目</a><span>2023年度第1四半期決算説明資料（2023年8月3日）</span><span>住宅「売上高・営業利益増減」・住宅セグメント計の営業利益増減率</span></li><li><a href="https://www2.jpx.co.jp/disc/34070/140120230831549027.pdf#page=2">英文訂正資料 PDF 2ページ目</a><span>(Updated) Partial correction of “Fiscal 2023 1st Quarter Financial Results”（2023年8月31日）</span><span>Sales and operating income increase/decrease › Homes segment × Operating income % change</span></li></ul>
+            </details>
+          </article>
+          </details>
+        </details>
+        <details class="rc-example" data-notice="ir-7733-20230725-526518" data-document="適時開示">
+          <summary><span><strong>オリンパス（7733）</strong> <span>株式報酬に伴う自己株式の処分 · <time datetime="2023-07-25">2023年7月25日</time></span></span></summary>
+          <article class="rc-case" id="ir-7733-20230725-526518-1" data-keywords="">
+            <h4><a href="#ir-7733-20230725-526518-1">処分する普通株式の合計数</a></h4>
+            <dl class="rc-compare">
+              <div><dt>和文原本</dt><dd>515,101株（RSU 138,462株＋PSU 376,639株）</dd></div>
+              <div><dt>訂正前の英文</dt><dd>505,101 shares</dd></div>
+              <div><dt>訂正後の英文</dt><dd>515,101 shares</dd></div>
+            </dl>
+            <details class="rc-citations">
+              <summary>出典</summary>
+              <ul><li><a href="https://www2.jpx.co.jp/disc/77330/140120230627511574.pdf#page=1">和文資料 PDF 1ページ目</a><span>事後交付型譲渡制限付株式報酬制度および業績連動型株式報酬制度に基づく自己株式の処分に関するお知らせ（2023年6月27日）</span><span>1. 処分の概要・処分する株式の種類及び数（RSUとPSUの合計）</span></li><li><a href="https://www2.jpx.co.jp/disc/77330/140120230725526518.pdf#page=1">英文訂正資料 PDF 1ページ目</a><span>(Updated) Notice Regarding Partial Correction to the “Notice of Disposal of Treasury Shares based on Stock Compensation Systems&quot;（2023年7月25日）</span><span>1. Summary of the Disposal › number of shares for disposal</span></li></ul>
+            </details>
+          </article>
+        </details>
       </div>
-      <p class="rc-scope">掲載範囲は2021年12月2日から2026年12月1日までの公表資料のうち、JIIが和文と英文を照合した事例です。比較欄では該当箇所の抜粋または要約を示しています。</p>
+    </details>
+    <details class="rc-pattern" id="pattern-unit-conversion" data-keywords="億円 百万円 兆円 million billion 桁 換算 十倍">
+      <summary>
+        <span><span class="rc-pattern-title">億円などの単位換算で桁が違う</span><span class="rc-pattern-check">和文の金額を英文の単位に換算し、英文の数値と照合する。</span></span>
+        <span class="rc-pattern-more">事例</span>
+      </summary>
+      <div class="rc-examples">
+        <details class="rc-example" open data-notice="ir-9513-20261117-582085" data-document="決算短信">
+          <summary><span><strong>J-POWER（9513）</strong> <span>通期決算短信 · <time datetime="2026-11-17">2026年11月17日</time></span></span></summary>
+          <article class="rc-case" id="ir-9513-20261117-582085-1" data-keywords="billion 百万 億 桁 単位">
+            <h4><a href="#ir-9513-20261117-582085-1">現金及び現金同等物の減少額</a></h4>
+            <dl class="rc-compare">
+              <div><dt>和文原本</dt><dd>242億円</dd></div>
+              <div><dt>訂正前の英文</dt><dd>2.42 billion yen</dd></div>
+              <div><dt>訂正後の英文</dt><dd>24.2 billion yen</dd></div>
+            </dl>
+            <details class="rc-citations">
+              <summary>出典</summary>
+              <ul><li><a href="https://www2.jpx.co.jp/disc/95130/140120260511523365.pdf#page=5">和文資料 PDF 5ページ目</a><span>2026年3月期 決算短信〔日本基準〕(連結)（2026年5月12日）</span><span>（3）当期のキャッシュ・フローの概況・現金及び現金同等物についての末尾の段落</span></li><li><a href="https://www2.jpx.co.jp/disc/95130/140120261117582085.pdf#page=1">英文訂正資料 PDF 1ページ目</a><span>Notice Regarding a Partial Correction to the English Version of the Financial Results for the Year Ended March 31, 2026（2026年11月17日）</span><span>2. Details of the Correction › change in cash and cash equivalents</span></li></ul>
+            </details>
+          </article>
+        </details>
+        <details class="rc-example" data-notice="ir-3309-20250128-556600" data-document="決算説明資料">
+          <summary><span><strong>積水ハウス・リート投資法人（3309）</strong> <span>第20期決算説明資料 · <time datetime="2025-01-28">2025年1月28日</time></span></span></summary>
+          <article class="rc-case" id="ir-3309-20250128-556600-1" data-keywords="">
+            <h4><a href="#ir-3309-20250128-556600-1">自己投資口の取得上限額</a></h4>
+            <dl class="rc-compare">
+              <div><dt>和文原本</dt><dd>20億円</dd></div>
+              <div><dt>訂正前の英文</dt><dd>20 billion JPY</dd></div>
+              <div><dt>訂正後の英文</dt><dd>2 billion JPY</dd></div>
+            </dl>
+            <details class="rc-citations">
+              <summary>出典</summary>
+              <ul><li><a href="https://www2.jpx.co.jp/disc/33090/140120241216539347.pdf#page=3">和文資料 PDF 3ページ目</a><span>2024年10月期(第20期)決算説明資料（2024年12月16日）</span><span>運用ハイライトと今後の取組み・自己投資口取得の上限</span></li><li><a href="https://www2.jpx.co.jp/disc/33090/140120250128556600.pdf#page=1">英文訂正資料 PDF 1ページ目</a><span>[Correction] &quot;Fiscal Period Ended October, 2024 20th Financial Results Briefing”（2025年1月28日）</span><span>Finance Results › upper limit of the buyback</span></li></ul>
+            </details>
+          </article>
+        </details>
+      </div>
+    </details>
+    <details class="rc-pattern" id="pattern-unit-label" data-keywords="単位 表頭 グラフ 凡例 億円 兆円 million billion trillion mn bn tn">
+      <summary>
+        <span><span class="rc-pattern-title">表・グラフの金額単位が違う</span><span class="rc-pattern-check">和文と英文で、表の単位欄やグラフの金額表示に付された単位を照合する。</span></span>
+        <span class="rc-pattern-more">事例</span>
+      </summary>
+      <div class="rc-examples">
+        <details class="rc-example" open data-notice="ir-6349-20250210-567135" data-document="決算説明資料">
+          <summary><span><strong>小森コーポレーション（6349）</strong> <span>第3四半期決算説明資料 · <time datetime="2025-02-10">2025年2月10日</time></span></span></summary>
+          <article class="rc-case" id="ir-6349-20250210-567135-1" data-keywords="">
+            <h4><a href="#ir-6349-20250210-567135-1">業績サマリー表の金額単位</a></h4>
+            <dl class="rc-compare">
+              <div><dt>和文原本</dt><dd>億円</dd></div>
+              <div><dt>訂正前の英文</dt><dd>millions of Yen</dd></div>
+              <div><dt>訂正後の英文</dt><dd>100 million ¥</dd></div>
+            </dl>
+            <details class="rc-citations">
+              <summary>出典</summary>
+              <ul><li><a href="https://www2.jpx.co.jp/disc/63490/140120250204562766.pdf#page=2">和文資料 PDF 2ページ目</a><span>2025年3月期 第3四半期決算説明資料（2025年2月4日）</span><span>第3四半期決算概況の表・金額単位</span></li><li><a href="https://www2.jpx.co.jp/disc/63490/140120250207567135.pdf#page=1">英文訂正資料 PDF 1ページ目</a><span>(Correction) Partial Correction to &quot;Third Quarter of Fiscal Year 2025 Summary Result Presentation&quot;（2025年2月10日）</span><span>Correction › Page 2 of the presentation › table unit</span></li></ul>
+            </details>
+          </article>
+        </details>
+        <details class="rc-example" data-notice="ir-7181-20220830-525684" data-document="決算説明資料">
+          <summary><span><strong>かんぽ生命保険（7181）</strong> <span>決算説明資料 · <time datetime="2022-08-30">2022年8月30日</time></span></span></summary>
+          <article class="rc-case" id="ir-7181-20220830-525684-1" data-keywords="">
+            <h4><a href="#ir-7181-20220830-525684-1">円貨建債券のグラフの金額単位</a></h4>
+            <dl class="rc-compare">
+              <div><dt>和文原本</dt><dd>0.2兆円</dd></div>
+              <div><dt>訂正前の英文</dt><dd>¥0.2bn</dd></div>
+              <div><dt>訂正後の英文</dt><dd>¥0.2tn</dd></div>
+            </dl>
+            <details class="rc-citations">
+              <summary>出典</summary>
+              <ul><li><a href="https://www2.jpx.co.jp/disc/71810/140120220512544836.pdf#page=21">和文資料 PDF 21ページ目</a><span>2022年3月期 決算の概要（2022年5月13日）</span><span>外国債券の投資状況（資料内20ページ）「外国債券の内訳」円貨建債券ラベル</span></li><li><a href="https://www2.jpx.co.jp/disc/71810/140120220830525684.pdf#page=1">英文訂正資料 PDF 1ページ目</a><span>(Correction) Partial Correction to Outline of Financial Results for the Fiscal Year Ended March 31, 2022（2022年8月30日）</span><span>Page 20 › Exposure to Foreign Bonds › Yen-denominated bonds label</span></li></ul>
+            </details>
+          </article>
+        </details>
+      </div>
+    </details>
+  </section>
+  <section class="rc-group"><h2>増減・比較</h2>
+    <details class="rc-pattern" id="pattern-amount-change-swap" data-keywords="当期 実績額 前期比 増加額 減少額 by to 前年差">
+      <summary>
+        <span><span class="rc-pattern-title">当期額と前期比増減額が入れ替わる</span><span class="rc-pattern-check">和文と英文で、当期額と前期比の増減額がそれぞれ一致するか確認する。</span></span>
+        <span class="rc-pattern-more">事例</span>
+      </summary>
+      <div class="rc-examples">
+        <details class="rc-example" open data-notice="ir-5802-20250604-579963" data-document="株主総会資料">
+          <summary><span><strong>住友電気工業（5802）</strong> <span>株主総会招集通知・事業報告 · <time datetime="2025-06-04">2025年6月4日</time></span></span></summary>
+          <article class="rc-case" id="ir-5802-20250604-579963-8" data-keywords="">
+            <h4><a href="#ir-5802-20250604-579963-8">エレクトロニクス・営業利益と増加額</a></h4>
+            <dl class="rc-compare">
+              <div><dt>和文原本</dt><dd>当期 29,311百万円 ／ 増加 14百万円</dd></div>
+              <div><dt>訂正前の英文</dt><dd>当期 14 ／ 増加 29,311（百万円）</dd></div>
+              <div><dt>訂正後の英文</dt><dd>当期 29,311 ／ 増加 14（百万円）</dd></div>
+            </dl>
+            <details class="rc-citations">
+              <summary>出典</summary>
+              <ul><li><a href="https://www2.jpx.co.jp/disc/58020/140120250527568164.pdf#page=36">和文資料 PDF 36ページ目</a><span>2025年定時株主総会招集ご通知（2025年5月28日）</span><span>事業報告（1）事業の経過及び成果「エレクトロニクス関連事業」</span></li><li><a href="https://www2.jpx.co.jp/disc/58020/140120250603579963.pdf#page=1">英文訂正資料（訂正前） PDF 1ページ目</a><span>Partial Correction to the English Translation of the Convocation Notice of the 155th Ordinary General Meeting of Shareholders（2025年6月4日）</span><span>Electronics Segment › Operating income</span></li><li><a href="https://www2.jpx.co.jp/disc/58020/140120250603579963.pdf#page=2">英文訂正資料（訂正後） PDF 2ページ目</a><span>Partial Correction to the English Translation of the Convocation Notice of the 155th Ordinary General Meeting of Shareholders（2025年6月4日）</span><span>Electronics Segment › Operating income</span></li></ul>
+            </details>
+          </article>
+          <details class="rc-case-more"><summary>事例（+9）</summary>
+          <article class="rc-case" id="ir-5802-20250604-579963-1" data-keywords="">
+            <h4><a href="#ir-5802-20250604-579963-1">環境エネルギー・売上高と増加額</a></h4>
+            <dl class="rc-compare">
+              <div><dt>和文原本</dt><dd>当期 1,081,344百万円 ／ 増加 101,367百万円</dd></div>
+              <div><dt>訂正前の英文</dt><dd>当期 101,367 ／ 増加 1,081,344（百万円）</dd></div>
+              <div><dt>訂正後の英文</dt><dd>当期 1,081,344 ／ 増加 101,367（百万円）</dd></div>
+            </dl>
+            <details class="rc-citations">
+              <summary>出典</summary>
+              <ul><li><a href="https://www2.jpx.co.jp/disc/58020/140120250527568164.pdf#page=35">和文資料 PDF 35ページ目</a><span>2025年定時株主総会招集ご通知（2025年5月28日）</span><span>事業報告（1）事業の経過及び成果「環境エネルギー関連事業」</span></li><li><a href="https://www2.jpx.co.jp/disc/58020/140120250603579963.pdf#page=1">英文訂正資料（訂正前） PDF 1ページ目</a><span>Partial Correction to the English Translation of the Convocation Notice of the 155th Ordinary General Meeting of Shareholders（2025年6月4日）</span><span>Environment and Energy Segment › Net sales</span></li><li><a href="https://www2.jpx.co.jp/disc/58020/140120250603579963.pdf#page=2">英文訂正資料（訂正後） PDF 2ページ目</a><span>Partial Correction to the English Translation of the Convocation Notice of the 155th Ordinary General Meeting of Shareholders（2025年6月4日）</span><span>Environment and Energy Segment › Net sales</span></li></ul>
+            </details>
+          </article>
+          <article class="rc-case" id="ir-5802-20250604-579963-2" data-keywords="">
+            <h4><a href="#ir-5802-20250604-579963-2">環境エネルギー・営業利益と増加額</a></h4>
+            <dl class="rc-compare">
+              <div><dt>和文原本</dt><dd>当期 78,718百万円 ／ 増加 35,828百万円</dd></div>
+              <div><dt>訂正前の英文</dt><dd>当期 35,828 ／ 増加 78,718（百万円）</dd></div>
+              <div><dt>訂正後の英文</dt><dd>当期 78,718 ／ 増加 35,828（百万円）</dd></div>
+            </dl>
+            <details class="rc-citations">
+              <summary>出典</summary>
+              <ul><li><a href="https://www2.jpx.co.jp/disc/58020/140120250527568164.pdf#page=35">和文資料 PDF 35ページ目</a><span>2025年定時株主総会招集ご通知（2025年5月28日）</span><span>事業報告（1）事業の経過及び成果「環境エネルギー関連事業」</span></li><li><a href="https://www2.jpx.co.jp/disc/58020/140120250603579963.pdf#page=1">英文訂正資料（訂正前） PDF 1ページ目</a><span>Partial Correction to the English Translation of the Convocation Notice of the 155th Ordinary General Meeting of Shareholders（2025年6月4日）</span><span>Environment and Energy Segment › Operating income</span></li><li><a href="https://www2.jpx.co.jp/disc/58020/140120250603579963.pdf#page=2">英文訂正資料（訂正後） PDF 2ページ目</a><span>Partial Correction to the English Translation of the Convocation Notice of the 155th Ordinary General Meeting of Shareholders（2025年6月4日）</span><span>Environment and Energy Segment › Operating income</span></li></ul>
+            </details>
+          </article>
+          <article class="rc-case" id="ir-5802-20250604-579963-3" data-keywords="">
+            <h4><a href="#ir-5802-20250604-579963-3">情報通信・売上高と増加額</a></h4>
+            <dl class="rc-compare">
+              <div><dt>和文原本</dt><dd>当期 223,276百万円 ／ 増加 17,202百万円</dd></div>
+              <div><dt>訂正前の英文</dt><dd>当期 17,202 ／ 増加 223,276（百万円）</dd></div>
+              <div><dt>訂正後の英文</dt><dd>当期 223,276 ／ 増加 17,202（百万円）</dd></div>
+            </dl>
+            <details class="rc-citations">
+              <summary>出典</summary>
+              <ul><li><a href="https://www2.jpx.co.jp/disc/58020/140120250527568164.pdf#page=35">和文資料 PDF 35ページ目</a><span>2025年定時株主総会招集ご通知（2025年5月28日）</span><span>事業報告（1）事業の経過及び成果「情報通信関連事業」</span></li><li><a href="https://www2.jpx.co.jp/disc/58020/140120250603579963.pdf#page=1">英文訂正資料（訂正前） PDF 1ページ目</a><span>Partial Correction to the English Translation of the Convocation Notice of the 155th Ordinary General Meeting of Shareholders（2025年6月4日）</span><span>Infocommunications Segment › Net sales</span></li><li><a href="https://www2.jpx.co.jp/disc/58020/140120250603579963.pdf#page=2">英文訂正資料（訂正後） PDF 2ページ目</a><span>Partial Correction to the English Translation of the Convocation Notice of the 155th Ordinary General Meeting of Shareholders（2025年6月4日）</span><span>Infocommunications Segment › Net sales</span></li></ul>
+            </details>
+          </article>
+          <article class="rc-case" id="ir-5802-20250604-579963-4" data-keywords="">
+            <h4><a href="#ir-5802-20250604-579963-4">情報通信・営業利益と増加額</a></h4>
+            <dl class="rc-compare">
+              <div><dt>和文原本</dt><dd>当期 19,926百万円 ／ 増加 31,478百万円</dd></div>
+              <div><dt>訂正前の英文</dt><dd>当期 31,478 ／ 増加 19,926（百万円）</dd></div>
+              <div><dt>訂正後の英文</dt><dd>当期 19,926 ／ 増加 31,478（百万円）</dd></div>
+            </dl>
+            <details class="rc-citations">
+              <summary>出典</summary>
+              <ul><li><a href="https://www2.jpx.co.jp/disc/58020/140120250527568164.pdf#page=35">和文資料 PDF 35ページ目</a><span>2025年定時株主総会招集ご通知（2025年5月28日）</span><span>事業報告（1）事業の経過及び成果「情報通信関連事業」</span></li><li><a href="https://www2.jpx.co.jp/disc/58020/140120250603579963.pdf#page=1">英文訂正資料（訂正前） PDF 1ページ目</a><span>Partial Correction to the English Translation of the Convocation Notice of the 155th Ordinary General Meeting of Shareholders（2025年6月4日）</span><span>Infocommunications Segment › Operating income</span></li><li><a href="https://www2.jpx.co.jp/disc/58020/140120250603579963.pdf#page=2">英文訂正資料（訂正後） PDF 2ページ目</a><span>Partial Correction to the English Translation of the Convocation Notice of the 155th Ordinary General Meeting of Shareholders（2025年6月4日）</span><span>Infocommunications Segment › Operating income</span></li></ul>
+            </details>
+          </article>
+          <article class="rc-case" id="ir-5802-20250604-579963-5" data-keywords="">
+            <h4><a href="#ir-5802-20250604-579963-5">自動車・売上高と増加額</a></h4>
+            <dl class="rc-compare">
+              <div><dt>和文原本</dt><dd>当期 2,734,730百万円 ／ 増加 138,326百万円</dd></div>
+              <div><dt>訂正前の英文</dt><dd>当期 138,326 ／ 増加 2,734,730（百万円）</dd></div>
+              <div><dt>訂正後の英文</dt><dd>当期 2,734,730 ／ 増加 138,326（百万円）</dd></div>
+            </dl>
+            <details class="rc-citations">
+              <summary>出典</summary>
+              <ul><li><a href="https://www2.jpx.co.jp/disc/58020/140120250527568164.pdf#page=35">和文資料 PDF 35ページ目</a><span>2025年定時株主総会招集ご通知（2025年5月28日）</span><span>事業報告（1）事業の経過及び成果「自動車関連事業」</span></li><li><a href="https://www2.jpx.co.jp/disc/58020/140120250603579963.pdf#page=1">英文訂正資料（訂正前） PDF 1ページ目</a><span>Partial Correction to the English Translation of the Convocation Notice of the 155th Ordinary General Meeting of Shareholders（2025年6月4日）</span><span>Automotive Segment › Net sales</span></li><li><a href="https://www2.jpx.co.jp/disc/58020/140120250603579963.pdf#page=2">英文訂正資料（訂正後） PDF 2ページ目</a><span>Partial Correction to the English Translation of the Convocation Notice of the 155th Ordinary General Meeting of Shareholders（2025年6月4日）</span><span>Automotive Segment › Net sales</span></li></ul>
+            </details>
+          </article>
+          <article class="rc-case" id="ir-5802-20250604-579963-6" data-keywords="">
+            <h4><a href="#ir-5802-20250604-579963-6">自動車・営業利益と増加額</a></h4>
+            <dl class="rc-compare">
+              <div><dt>和文原本</dt><dd>当期 172,391百万円 ／ 増加 27,717百万円</dd></div>
+              <div><dt>訂正前の英文</dt><dd>当期 27,717 ／ 増加 172,391（百万円）</dd></div>
+              <div><dt>訂正後の英文</dt><dd>当期 172,391 ／ 増加 27,717（百万円）</dd></div>
+            </dl>
+            <details class="rc-citations">
+              <summary>出典</summary>
+              <ul><li><a href="https://www2.jpx.co.jp/disc/58020/140120250527568164.pdf#page=35">和文資料 PDF 35ページ目</a><span>2025年定時株主総会招集ご通知（2025年5月28日）</span><span>事業報告（1）事業の経過及び成果「自動車関連事業」</span></li><li><a href="https://www2.jpx.co.jp/disc/58020/140120250603579963.pdf#page=1">英文訂正資料（訂正前） PDF 1ページ目</a><span>Partial Correction to the English Translation of the Convocation Notice of the 155th Ordinary General Meeting of Shareholders（2025年6月4日）</span><span>Automotive Segment › Operating income</span></li><li><a href="https://www2.jpx.co.jp/disc/58020/140120250603579963.pdf#page=2">英文訂正資料（訂正後） PDF 2ページ目</a><span>Partial Correction to the English Translation of the Convocation Notice of the 155th Ordinary General Meeting of Shareholders（2025年6月4日）</span><span>Automotive Segment › Operating income</span></li></ul>
+            </details>
+          </article>
+          <article class="rc-case" id="ir-5802-20250604-579963-7" data-keywords="">
+            <h4><a href="#ir-5802-20250604-579963-7">エレクトロニクス・売上高と増加額</a></h4>
+            <dl class="rc-compare">
+              <div><dt>和文原本</dt><dd>当期 377,248百万円 ／ 増加 20,770百万円</dd></div>
+              <div><dt>訂正前の英文</dt><dd>当期 20,770 ／ 増加 377,248（百万円）</dd></div>
+              <div><dt>訂正後の英文</dt><dd>当期 377,248 ／ 増加 20,770（百万円）</dd></div>
+            </dl>
+            <details class="rc-citations">
+              <summary>出典</summary>
+              <ul><li><a href="https://www2.jpx.co.jp/disc/58020/140120250527568164.pdf#page=36">和文資料 PDF 36ページ目</a><span>2025年定時株主総会招集ご通知（2025年5月28日）</span><span>事業報告（1）事業の経過及び成果「エレクトロニクス関連事業」</span></li><li><a href="https://www2.jpx.co.jp/disc/58020/140120250603579963.pdf#page=1">英文訂正資料（訂正前） PDF 1ページ目</a><span>Partial Correction to the English Translation of the Convocation Notice of the 155th Ordinary General Meeting of Shareholders（2025年6月4日）</span><span>Electronics Segment › Net sales</span></li><li><a href="https://www2.jpx.co.jp/disc/58020/140120250603579963.pdf#page=2">英文訂正資料（訂正後） PDF 2ページ目</a><span>Partial Correction to the English Translation of the Convocation Notice of the 155th Ordinary General Meeting of Shareholders（2025年6月4日）</span><span>Electronics Segment › Net sales</span></li></ul>
+            </details>
+          </article>
+          <article class="rc-case" id="ir-5802-20250604-579963-9" data-keywords="">
+            <h4><a href="#ir-5802-20250604-579963-9">産業素材他・売上高と増加額</a></h4>
+            <dl class="rc-compare">
+              <div><dt>和文原本</dt><dd>当期 372,667百万円 ／ 増加 8,482百万円</dd></div>
+              <div><dt>訂正前の英文</dt><dd>当期 8,482 ／ 増加 372,667（百万円）</dd></div>
+              <div><dt>訂正後の英文</dt><dd>当期 372,667 ／ 増加 8,482（百万円）</dd></div>
+            </dl>
+            <details class="rc-citations">
+              <summary>出典</summary>
+              <ul><li><a href="https://www2.jpx.co.jp/disc/58020/140120250527568164.pdf#page=36">和文資料 PDF 36ページ目</a><span>2025年定時株主総会招集ご通知（2025年5月28日）</span><span>事業報告（1）事業の経過及び成果「産業素材他関連事業」</span></li><li><a href="https://www2.jpx.co.jp/disc/58020/140120250603579963.pdf#page=2">英文訂正資料 PDF 2ページ目</a><span>Partial Correction to the English Translation of the Convocation Notice of the 155th Ordinary General Meeting of Shareholders（2025年6月4日）</span><span>Industrial Materials Segment and Others › Net sales</span></li></ul>
+            </details>
+          </article>
+          <article class="rc-case" id="ir-5802-20250604-579963-10" data-keywords="">
+            <h4><a href="#ir-5802-20250604-579963-10">産業素材他・営業利益と減少額</a></h4>
+            <dl class="rc-compare">
+              <div><dt>和文原本</dt><dd>当期 20,592百万円 ／ 減少 475百万円</dd></div>
+              <div><dt>訂正前の英文</dt><dd>当期 475 ／ 減少 20,592（百万円）</dd></div>
+              <div><dt>訂正後の英文</dt><dd>当期 20,592 ／ 減少 475（百万円）</dd></div>
+            </dl>
+            <details class="rc-citations">
+              <summary>出典</summary>
+              <ul><li><a href="https://www2.jpx.co.jp/disc/58020/140120250527568164.pdf#page=36">和文資料 PDF 36ページ目</a><span>2025年定時株主総会招集ご通知（2025年5月28日）</span><span>事業報告（1）事業の経過及び成果「産業素材他関連事業」</span></li><li><a href="https://www2.jpx.co.jp/disc/58020/140120250603579963.pdf#page=2">英文訂正資料 PDF 2ページ目</a><span>Partial Correction to the English Translation of the Convocation Notice of the 155th Ordinary General Meeting of Shareholders（2025年6月4日）</span><span>Industrial Materials Segment and Others › Operating income</span></li></ul>
+            </details>
+          </article>
+          </details>
+        </details>
+      </div>
+    </details>
+    <details class="rc-pattern" id="pattern-change-direction" data-keywords="増収 減収 増益 減益 増加 減少 符号 increase decrease">
+      <summary>
+        <span><span class="rc-pattern-title">増加と減少が逆になる</span><span class="rc-pattern-check">和文と英文で、売上高・利益など各項目の増減の向きを照合する。</span></span>
+        <span class="rc-pattern-more">事例</span>
+      </summary>
+      <div class="rc-examples">
+        <details class="rc-example" open data-notice="ir-8233-20261126-584960" data-document="決算短信">
+          <summary><span><strong>髙島屋（8233）</strong> <span>中間決算短信 · <time datetime="2026-11-26">2026年11月26日</time></span></span></summary>
+          <article class="rc-case" id="ir-8233-20261126-584960-1" data-keywords="">
+            <h4><a href="#ir-8233-20261126-584960-1">その他の事業の営業利益の増減</a></h4>
+            <dl class="rc-compare">
+              <div><dt>和文原本</dt><dd>増収・減益</dd></div>
+              <div><dt>訂正前の英文</dt><dd>increased revenue and profit</dd></div>
+              <div><dt>訂正後の英文</dt><dd>an increase in revenue but a decrease in profit</dd></div>
+            </dl>
+            <details class="rc-citations">
+              <summary>出典</summary>
+              <ul><li><a href="https://www2.jpx.co.jp/disc/82330/140120261012549164.pdf#page=7">和文資料 PDF 7ページ目</a><span>2027年2月期 第2四半期(中間期)決算短信〔日本基準〕(連結)（2026年10月15日）</span><span>経営成績の概況「その他」</span></li><li><a href="https://www2.jpx.co.jp/disc/82330/140120261124584960.pdf#page=1">英文訂正資料 PDF 1ページ目</a><span>(Correction) Partial Correction to “Interim Consolidated Financial Results for the Six Months Ended August 31, 2026” (English Version Only)（2026年11月26日）</span><span>Page 4 of the attached document › Others</span></li></ul>
+            </details>
+          </article>
+        </details>
+      </div>
+    </details>
+    <details class="rc-pattern" id="pattern-target-comparison" data-keywords="目標 ROE 資本コスト 以上 上回る above 比較 差">
+      <summary>
+        <span><span class="rc-pattern-title">目標値が比較基準との差に置き換わる</span><span class="rc-pattern-check">和文と英文で、目標値が指標そのものに掛かるのか、比較基準との差に掛かるのかを照合する。</span></span>
+        <span class="rc-pattern-more">事例</span>
+      </summary>
+      <div class="rc-examples">
+        <details class="rc-example" open data-notice="ir-6448-20220513-546467" data-document="適時開示">
+          <summary><span><strong>ブラザー工業（6448）</strong> <span>中期経営戦略の発表資料 · <time datetime="2022-05-13">2022年5月13日</time></span></span></summary>
+          <article class="rc-case" id="ir-6448-20220513-546467-1" data-keywords="">
+            <h4><a href="#ir-6448-20220513-546467-1">ROE目標と資本コストの関係</a></h4>
+            <dl class="rc-compare">
+              <div><dt>和文原本</dt><dd>資本コストを上回るROE 10%以上</dd></div>
+              <div><dt>訂正前の英文</dt><dd>10% or more above capital cost</dd></div>
+              <div><dt>訂正後の英文</dt><dd>10%以上のROEを目指し、資本コストを上回る</dd></div>
+            </dl>
+            <details class="rc-citations">
+              <summary>出典</summary>
+              <ul><li><a href="https://www2.jpx.co.jp/disc/64480/140120220511539615.pdf#page=5">和文資料 PDF 5ページ目</a><span>ブラザーグループ 中期戦略「CS B2024」策定（2022年5月11日）</span><span>業績目標・本文のROE目標</span></li><li><a href="https://www2.jpx.co.jp/disc/64480/140120220513546467.pdf#page=1">英文訂正資料 PDF 1ページ目</a><span>(Correction) The News Release of Medium-Term Business Strategy, CS B2024（2022年5月13日）</span><span>Page 5 › Financial targets › ROE target</span></li></ul>
+            </details>
+          </article>
+        </details>
+      </div>
+    </details>
+  </section>
+  <section class="rc-group"><h2>日付・対象期間</h2>
+    <details class="rc-pattern" id="pattern-event-date" data-keywords="年月日 取締役会 決議日 取得日 買付日 取得期間 末日 通知日 基準日 仮表記">
+      <summary>
+        <span><span class="rc-pattern-title">決議日・実施日などの日付が合わない</span><span class="rc-pattern-check">和文の決議日・実施日・通知日や取得期間の年月日と、英文の対応する日付を照合する。</span></span>
+        <span class="rc-pattern-more">事例</span>
+      </summary>
+      <div class="rc-examples">
+        <details class="rc-example" open data-notice="ir-9347-20261120-584211" data-document="適時開示">
+          <summary><span><strong>日本管財ホールディングス（9347）</strong> <span>自己株式の取得結果 · <time datetime="2026-11-20">2026年11月20日</time></span></span></summary>
+          <article class="rc-case" id="ir-9347-20261120-584211-board-resolution-date" data-keywords="自己株式 買付日 ToSTNeT-3">
+            <h4><a href="#ir-9347-20261120-584211-board-resolution-date">取締役会決議日</a></h4>
+            <dl class="rc-compare">
+              <div><dt>和文原本</dt><dd>2026年11月19日</dd></div>
+              <div><dt>訂正前の英文</dt><dd>November 20, 2026</dd></div>
+              <div><dt>訂正後の英文</dt><dd>November 19, 2026</dd></div>
+            </dl>
+            <details class="rc-citations">
+              <summary>出典</summary>
+              <ul><li><a href="https://www2.jpx.co.jp/disc/93470/140120261120583891.pdf#page=1">和文資料 PDF 1ページ目</a><span>自己株式立会外買付取引(ToSTNeT-3)による自己株式の取得結果及び取得終了に関するお知らせ（2026年11月20日）</span><span>本文冒頭・取締役会決議の日付と、表（4）「取得日」</span></li><li><a href="https://www2.jpx.co.jp/disc/93470/140120261120584211.pdf#page=1">英文訂正資料 PDF 1ページ目</a><span>(Correction) Correction to the “Notice Regarding Results of Acquisition of Treasury Shares through Off-Auction Own Share Repurchase Trading System (ToSTNeT-3) and Completion of Acquisition of Treasury Shares”（2026年11月20日）</span><span>Details of Correction › first paragraph</span></li></ul>
+            </details>
+          </article>
+        </details>
+        <details class="rc-example" data-notice="ir-6326-20230919-555878" data-document="適時開示">
+          <summary><span><strong>クボタ（6326）</strong> <span>自己株式の立会外買付 · <time datetime="2023-09-19">2023年9月19日</time></span></span></summary>
+          <article class="rc-case" id="ir-6326-20230919-555878-1" data-keywords="">
+            <h4><a href="#ir-6326-20230919-555878-1">立会外買付の実施日</a></h4>
+            <dl class="rc-compare">
+              <div><dt>和文原本</dt><dd>2023年9月20日（価格の基準日は9月19日）</dd></div>
+              <div><dt>訂正前の英文</dt><dd>September 19, 2023</dd></div>
+              <div><dt>訂正後の英文</dt><dd>September 20, 2023</dd></div>
+            </dl>
+            <details class="rc-citations">
+              <summary>出典</summary>
+              <ul><li><a href="https://www2.jpx.co.jp/disc/63260/140120230919555838.pdf#page=1">和文資料 PDF 1ページ目</a><span>自己株式立会外買付取引(ToSTNeT-3)による自己株式の買付けに関するお知らせ（2023年9月19日）</span><span>1. 買付けの方法・実施日</span></li><li><a href="https://www2.jpx.co.jp/disc/63260/140120230919555878.pdf#page=1">英文訂正資料 PDF 1ページ目</a><span>(Correction)Notice of purchasing own shares through ToSTNeT-3（2023年9月19日）</span><span>1. Method of purchase › trading date</span></li></ul>
+            </details>
+          </article>
+        </details>
+        <details class="rc-example" data-notice="ir-8750-20251204-514352" data-document="適時開示">
+          <summary><span><strong>第一生命ホールディングス（8750）</strong> <span>自己株式取得の月次報告（6本）の訂正 · <time datetime="2025-12-04">2025年12月4日</time></span></span></summary>
+          <article class="rc-case" id="ir-8750-20251204-514352-1" data-keywords="">
+            <h4><a href="#ir-8750-20251204-514352-1">自己株式の取得期間の末日</a></h4>
+            <dl class="rc-compare">
+              <div><dt>和文原本</dt><dd>2026年3月31日（6月2日公表の日本語報告）</dd></div>
+              <div><dt>訂正前の英文</dt><dd>May 31, 2026</dd></div>
+              <div><dt>訂正後の英文</dt><dd>March 31, 2026</dd></div>
+            </dl>
+            <details class="rc-citations">
+              <summary>出典</summary>
+              <ul><li><a href="https://www2.jpx.co.jp/disc/87500/140120250602577402.pdf#page=1">和文資料 PDF 1ページ目</a><span>自己株式の取得状況に関するお知らせ（2025年6月2日）</span><span>（ご参考）（4）「取得期間」</span></li><li><a href="https://www2.jpx.co.jp/disc/87500/140120251203514352.pdf#page=2">英文訂正資料 PDF 2ページ目</a><span>[Correction] Notice on Partial Corrections of “Notice Regarding the Status of Repurchase of the Company’s Shares&quot;（2025年12月4日）</span><span>(Reference) › (4) Period of repurchase of shares, June 2 notice</span></li></ul>
+            </details>
+          </article>
+        </details>
+        <details class="rc-example" data-notice="ir-6503-20220708-597354" data-document="適時開示">
+          <summary><span><strong>三菱電機（6503）</strong> <span>認証に関するお知らせ · <time datetime="2022-07-08">2022年7月8日</time></span></span></summary>
+          <article class="rc-case" id="ir-6503-20220708-597354-1" data-keywords="">
+            <h4><a href="#ir-6503-20220708-597354-1">認証機関からの通知日</a></h4>
+            <dl class="rc-compare">
+              <div><dt>和文原本</dt><dd>2022年7月7日（原本の日付および本文「本日付」）</dd></div>
+              <div><dt>訂正前の英文</dt><dd>July X</dd></div>
+              <div><dt>訂正後の英文</dt><dd>July 7</dd></div>
+            </dl>
+            <details class="rc-citations">
+              <summary>出典</summary>
+              <ul><li><a href="https://www2.jpx.co.jp/disc/65030/140120220707596589.pdf#page=1">和文資料 PDF 1ページ目</a><span>当社系統変電システム製作所におけるISO9001認証の適用範囲の一部取り消しおよび一時停止解除に関する件（2022年7月7日）</span><span>資料の日付と本文「本日付」の通知受領</span></li><li><a href="https://www2.jpx.co.jp/disc/65030/140120220708597354.pdf#page=1">英文訂正資料 PDF 1ページ目</a><span>&lt;Partial Correction of Date&gt; “Partial Withdrawal of ISO 9001 Certifications and Suspension of ISO 9001 Certifications to be Rescinded at Mitsubishi Electric’s Transmission &amp; Distribution Systems Center”（2022年7月8日）</span><span>Details of correction › Notice from LRQA on July X / July 7</span></li></ul>
+            </details>
+          </article>
+        </details>
+      </div>
+    </details>
+    <details class="rc-pattern" id="pattern-reporting-period" data-keywords="年度 前期 当期 決算期 期末 期首 実績 予想 計上期 算定時点 fiscal year FY">
+      <summary>
+        <span><span class="rc-pattern-title">実績・予想などの対象期や基準日が違う</span><span class="rc-pattern-check">和文の実績・予想・計上期や算定基準日と、英文でそれぞれに付された年月日を照合する。</span></span>
+        <span class="rc-pattern-more">事例</span>
+      </summary>
+      <div class="rc-examples">
+        <details class="rc-example" open data-notice="ir-4021-20240902-579414" data-document="決算短信">
+          <summary><span><strong>日産化学（4021）</strong> <span>第1四半期決算短信 · <time datetime="2024-09-02">2024年9月2日</time></span></span></summary>
+          <article class="rc-case" id="ir-4021-20240902-579414-1" data-keywords="">
+            <h4><a href="#ir-4021-20240902-579414-1">配当実績の対象期</a></h4>
+            <dl class="rc-compare">
+              <div><dt>和文原本</dt><dd>2024年3月期（実績）</dd></div>
+              <div><dt>訂正前の英文</dt><dd>Year ended March 31, 2023</dd></div>
+              <div><dt>訂正後の英文</dt><dd>Year ended March 31, 2024</dd></div>
+            </dl>
+            <details class="rc-citations">
+              <summary>出典</summary>
+              <ul><li><a href="https://www2.jpx.co.jp/disc/40210/140120240809568773.pdf#page=1">和文資料 PDF 1ページ目</a><span>2025年3月期 第1四半期決算短信〔日本基準〕(連結)（2024年8月9日）</span><span>2. 配当の状況・前期実績の行</span></li><li><a href="https://www2.jpx.co.jp/disc/40210/140120240902579414.pdf#page=2">英文訂正資料 PDF 2ページ目</a><span>(Corrections) &quot;Consolidated Financial Results for the Three Months Ended June 30, 2024 (JPGAAP)&quot;（2024年9月2日）</span><span>Attachment › 2. Cash Dividends › prior-year actual</span></li></ul>
+            </details>
+          </article>
+          <details class="rc-case-more"><summary>事例（+1）</summary>
+          <article class="rc-case" id="ir-4021-20240902-579414-2" data-keywords="">
+            <h4><a href="#ir-4021-20240902-579414-2">配当予想・通期業績予想の期末</a></h4>
+            <dl class="rc-compare">
+              <div><dt>和文原本</dt><dd>2025年3月期（予想）</dd></div>
+              <div><dt>訂正前の英文</dt><dd>March 31, 2024</dd></div>
+              <div><dt>訂正後の英文</dt><dd>March 31, 2025</dd></div>
+            </dl>
+            <details class="rc-citations">
+              <summary>出典</summary>
+              <ul><li><a href="https://www2.jpx.co.jp/disc/40210/140120240809568773.pdf#page=1">和文資料 PDF 1ページ目</a><span>2025年3月期 第1四半期決算短信〔日本基準〕(連結)（2024年8月9日）</span><span>2. 配当の状況・予想の行、3. 連結業績予想の見出し</span></li><li><a href="https://www2.jpx.co.jp/disc/40210/140120240902579414.pdf#page=2">英文訂正資料 PDF 2ページ目</a><span>(Corrections) &quot;Consolidated Financial Results for the Three Months Ended June 30, 2024 (JPGAAP)&quot;（2024年9月2日）</span><span>Attachment › 2. Cash Dividends and 3. Outlook of Consolidated Financial Results</span></li></ul>
+            </details>
+          </article>
+          </details>
+        </details>
+        <details class="rc-example" data-notice="ir-6503-20240220-540216" data-document="適時開示">
+          <summary><span><strong>三菱電機（6503）</strong> <span>配当予想の修正 · <time datetime="2024-02-20">2024年2月20日</time></span></span></summary>
+          <article class="rc-case" id="ir-6503-20240220-540216-1" data-keywords="">
+            <h4><a href="#ir-6503-20240220-540216-1">配当表の前期実績の対象期</a></h4>
+            <dl class="rc-compare">
+              <div><dt>和文原本</dt><dd>2023年3月期（実績）</dd></div>
+              <div><dt>訂正前の英文</dt><dd>Fiscal 2024 (actual)</dd></div>
+              <div><dt>訂正後の英文</dt><dd>Fiscal 2023 (actual)</dd></div>
+            </dl>
+            <details class="rc-citations">
+              <summary>出典</summary>
+              <ul><li><a href="https://www2.jpx.co.jp/disc/65030/140120240214535776.pdf#page=1">和文資料 PDF 1ページ目</a><span>2024年3月期 配当予想(期末配当金)の修正について（2024年2月20日）</span><span>2. 内容・配当表の「2023年3月期（実績）」行</span></li><li><a href="https://www2.jpx.co.jp/disc/65030/140120240220540216.pdf#page=1">英文訂正資料 PDF 1ページ目</a><span>&lt;Update&gt;Partial correction to “Mitsubishi Electric Announces Dividend Policy for Fiscal 2024 (April 1,2023-March 31,2024)”（2024年2月20日）</span><span>Details of correction › previous fiscal year in the dividend table</span></li></ul>
+            </details>
+          </article>
+        </details>
+        <details class="rc-example" data-notice="ir-4577-20261118-582559" data-document="決算短信">
+          <summary><span><strong>ダイト（4577）</strong> <span>通期決算短信 · <time datetime="2026-11-18">2026年11月18日</time></span></span></summary>
+          <article class="rc-case" id="ir-4577-20261118-582559-2" data-keywords="">
+            <h4><a href="#ir-4577-20261118-582559-2">前期EBITDAの期末</a></h4>
+            <dl class="rc-compare">
+              <div><dt>和文原本</dt><dd>2025年5月期</dd></div>
+              <div><dt>訂正前の英文</dt><dd>May 31, 2026</dd></div>
+              <div><dt>訂正後の英文</dt><dd>May 31, 2025</dd></div>
+            </dl>
+            <details class="rc-citations">
+              <summary>出典</summary>
+              <ul><li><a href="https://www2.jpx.co.jp/disc/45770/140120260709590552.pdf#page=1">和文資料 PDF 1ページ目</a><span>2026年5月期 決算短信〔日本基準〕(連結)（2026年7月10日）</span><span>1.（1）連結経営成績の直下、（参考）EBITDA・前期</span></li><li><a href="https://www2.jpx.co.jp/disc/45770/140120261118582559.pdf#page=1">英文訂正資料 PDF 1ページ目</a><span>[Updated] Notice Regarding Corrections to English Translation of FY2026 Consolidated Financial Results（2026年11月18日）</span><span>(2) EBITDA › 6,952 million yen</span></li></ul>
+            </details>
+          </article>
+        </details>
+        <details class="rc-example" data-notice="ir-3309-20250616-590928" data-document="決算短信">
+          <summary><span><strong>積水ハウス・リート投資法人（3309）</strong> <span>決算短信・重要な後発事象 · <time datetime="2025-06-16">2025年6月16日</time></span></span></summary>
+          <article class="rc-case" id="ir-3309-20250616-590928-1" data-keywords="">
+            <h4><a href="#ir-3309-20250616-590928-1">売却益を計上する期の開始日</a></h4>
+            <dl class="rc-compare">
+              <div><dt>和文原本</dt><dd>2025年5月1日（2025年10月期）</dd></div>
+              <div><dt>訂正前の英文</dt><dd>May 1, 2024</dd></div>
+              <div><dt>訂正後の英文</dt><dd>May 1, 2025</dd></div>
+            </dl>
+            <details class="rc-citations">
+              <summary>出典</summary>
+              <ul><li><a href="https://www2.jpx.co.jp/disc/33090/140120250613589393.pdf#page=9">和文資料 PDF 9ページ目</a><span>2025年4月期 決算短信(REIT)（2025年6月13日）</span><span>3 決算後に生じた重要な事実（イ）資産の譲渡・不動産等売却益3,086百万円の計上期</span></li><li><a href="https://www2.jpx.co.jp/disc/33090/140120250616590928.pdf#page=1">英文訂正資料 PDF 1ページ目</a><span>[Correction] &quot;Financial Report for the Fiscal Period Ended April 30, 2025&quot;（2025年6月16日）</span><span>2. Correction › P.9 and P.42 › (ii) Disposition of Asset</span></li></ul>
+            </details>
+          </article>
+        </details>
+        <details class="rc-example" data-notice="ir-7181-20220830-525684" data-document="決算説明資料">
+          <summary><span><strong>かんぽ生命保険（7181）</strong> <span>決算説明資料 · <time datetime="2022-08-30">2022年8月30日</time></span></span></summary>
+          <article class="rc-case" id="ir-7181-20220830-525684-2" data-keywords="">
+            <h4><a href="#ir-7181-20220830-525684-2">EV感応度分析で使う前提年</a></h4>
+            <dl class="rc-compare">
+              <div><dt>和文原本</dt><dd>2022年3月末のEV算出時の前提（和文資料23ページ）</dd></div>
+              <div><dt>訂正前の英文</dt><dd>March 31, 2021</dd></div>
+              <div><dt>訂正後の英文</dt><dd>March 31, 2022</dd></div>
+            </dl>
+            <details class="rc-citations">
+              <summary>出典</summary>
+              <ul><li><a href="https://www2.jpx.co.jp/disc/71810/140120220512544836.pdf#page=24">和文資料 PDF 24ページ目</a><span>2022年3月期 決算の概要（2022年5月13日）</span><span>EVの感応度分析（資料内23ページ）「非経済前提に関する感応度」表の1行目</span></li><li><a href="https://www2.jpx.co.jp/disc/71810/140120220830525684.pdf#page=2">英文訂正資料 PDF 2ページ目</a><span>(Correction) Partial Correction to Outline of Financial Results for the Fiscal Year Ended March 31, 2022（2022年8月30日）</span><span>Page 23 › Sensitivity to Non-economic Assumptions › first row</span></li></ul>
+            </details>
+          </article>
+        </details>
+      </div>
+    </details>
+  </section>
+  <section class="rc-group"><h2>表・項目名・固有名詞</h2>
+    <details class="rc-pattern" id="pattern-table-row-alignment" data-keywords="表 行 列 見出し 項目 行ずれ 表組み 利回り 所在地">
+      <summary>
+        <span><span class="rc-pattern-title">表の項目名と値の組み合わせがずれる</span><span class="rc-pattern-check">和文と英文の表を、行・列の項目名と値を一組にして照合する。</span></span>
+        <span class="rc-pattern-more">事例</span>
+      </summary>
+      <div class="rc-examples">
+        <details class="rc-example" open data-notice="ir-3309-20260918-538964" data-document="決算説明資料">
+          <summary><span><strong>積水ハウス・リート投資法人（3309）</strong> <span>第23期決算説明資料 · <time datetime="2026-09-18">2026年9月18日</time></span></span></summary>
+          <article class="rc-case" id="ir-3309-20260918-538964-3" data-keywords="">
+            <h4><a href="#ir-3309-20260918-538964-3">稼働率</a></h4>
+            <dl class="rc-compare">
+              <div><dt>和文原本</dt><dd>97.3%</dd></div>
+              <div><dt>訂正前の英文</dt><dd>Sumida-ku, Tokyo（所在地が稼働率の行に表示）</dd></div>
+              <div><dt>訂正後の英文</dt><dd>97.3%</dd></div>
+            </dl>
+            <details class="rc-citations">
+              <summary>出典</summary>
+              <ul><li><a href="https://www2.jpx.co.jp/disc/33090/140120260615570772.pdf#page=31">和文資料 PDF 31ページ目</a><span>2026年4月期(第23期)決算説明資料（2026年6月15日）</span><span>住居（国内）：取得予定資産の概要・「稼働率」行</span></li><li><a href="https://www2.jpx.co.jp/disc/33090/140120260918538964.pdf#page=2">英文訂正資料 PDF 2ページ目</a><span>[Correction] “Financial Results Briefing for the 23rd Fiscal Period”（2026年9月18日）</span><span>Page 31 Appendix › PM Kinshicho › Occupancy rate</span></li></ul>
+            </details>
+          </article>
+          <details class="rc-case-more"><summary>事例（+2）</summary>
+          <article class="rc-case" id="ir-3309-20260918-538964-2" data-keywords="">
+            <h4><a href="#ir-3309-20260918-538964-2">償却後鑑定NOI利回り</a></h4>
+            <dl class="rc-compare">
+              <div><dt>和文原本</dt><dd>3.0%</dd></div>
+              <div><dt>訂正前の英文</dt><dd>97.3%</dd></div>
+              <div><dt>訂正後の英文</dt><dd>3.0%</dd></div>
+            </dl>
+            <details class="rc-citations">
+              <summary>出典</summary>
+              <ul><li><a href="https://www2.jpx.co.jp/disc/33090/140120260615570772.pdf#page=31">和文資料 PDF 31ページ目</a><span>2026年4月期(第23期)決算説明資料（2026年6月15日）</span><span>住居（国内）：取得予定資産の概要・「償却後鑑定NOI利回り」行</span></li><li><a href="https://www2.jpx.co.jp/disc/33090/140120260918538964.pdf#page=1">英文訂正資料（訂正前） PDF 1ページ目</a><span>[Correction] “Financial Results Briefing for the 23rd Fiscal Period”（2026年9月18日）</span><span>Page 31 Appendix › PM Kinshicho › Appraisal NOI yield after depreciation</span></li><li><a href="https://www2.jpx.co.jp/disc/33090/140120260918538964.pdf#page=2">英文訂正資料（訂正後） PDF 2ページ目</a><span>[Correction] “Financial Results Briefing for the 23rd Fiscal Period”（2026年9月18日）</span><span>Page 31 Appendix › PM Kinshicho › Appraisal NOI yield after depreciation</span></li></ul>
+            </details>
+          </article>
+          <article class="rc-case" id="ir-3309-20260918-538964-1" data-keywords="">
+            <h4><a href="#ir-3309-20260918-538964-1">取得予定価格</a></h4>
+            <dl class="rc-compare">
+              <div><dt>和文原本</dt><dd>4,270百万円</dd></div>
+              <div><dt>訂正前の英文</dt><dd>4,390 million JPY</dd></div>
+              <div><dt>訂正後の英文</dt><dd>4,270 million JPY</dd></div>
+            </dl>
+            <details class="rc-citations">
+              <summary>出典</summary>
+              <ul><li><a href="https://www2.jpx.co.jp/disc/33090/140120260615570772.pdf#page=31">和文資料 PDF 31ページ目</a><span>2026年4月期(第23期)決算説明資料（2026年6月15日）</span><span>住居（国内）：取得予定資産の概要・「取得予定価格」行</span></li><li><a href="https://www2.jpx.co.jp/disc/33090/140120260918538964.pdf#page=1">英文訂正資料（訂正前） PDF 1ページ目</a><span>[Correction] “Financial Results Briefing for the 23rd Fiscal Period”（2026年9月18日）</span><span>Page 31 Appendix › PM Kinshicho › Planned acquisition price</span></li><li><a href="https://www2.jpx.co.jp/disc/33090/140120260918538964.pdf#page=2">英文訂正資料（訂正後） PDF 2ページ目</a><span>[Correction] “Financial Results Briefing for the 23rd Fiscal Period”（2026年9月18日）</span><span>Page 31 Appendix › PM Kinshicho › Planned acquisition price</span></li></ul>
+            </details>
+          </article>
+          </details>
+        </details>
+      </div>
+    </details>
+    <details class="rc-pattern" id="pattern-item-meaning" data-keywords="勘定科目 取引 振替 借入 指標 年数 定義 対象株式 株主資本等変動計算書">
+      <summary>
+        <span><span class="rc-pattern-title">項目名が別の取引・指標を指している</span><span class="rc-pattern-check">和文の項目名が示す取引の種類・対象や指標の意味と、英文の項目名が示す内容を照合する。</span></span>
+        <span class="rc-pattern-more">事例</span>
+      </summary>
+      <div class="rc-examples">
+        <details class="rc-example" open data-notice="ir-3309-20250722-517951" data-document="決算説明資料">
+          <summary><span><strong>積水ハウス・リート投資法人（3309）</strong> <span>第21期決算説明資料 · <time datetime="2025-07-22">2025年7月22日</time></span></span></summary>
+          <article class="rc-case" id="ir-3309-20250722-517951-1" data-keywords="">
+            <h4><a href="#ir-3309-20250722-517951-1">住居ポートフォリオの平均築年数</a></h4>
+            <dl class="rc-compare">
+              <div><dt>和文原本</dt><dd>平均築年数</dd></div>
+              <div><dt>訂正前の英文</dt><dd>Avg. Length of Occupancy</dd></div>
+              <div><dt>訂正後の英文</dt><dd>Average Building Age</dd></div>
+            </dl>
+            <details class="rc-citations">
+              <summary>出典</summary>
+              <ul><li><a href="https://www2.jpx.co.jp/disc/33090/140120250613589720.pdf#page=23">和文資料 PDF 23ページ目</a><span>2025年4月期(第21期)決算説明資料（2025年6月13日）</span><span>資本的支出の状況・「平均築年数」</span></li><li><a href="https://www2.jpx.co.jp/disc/33090/140120250722517951.pdf#page=1">英文訂正資料 PDF 1ページ目</a><span>[Correction] &quot;Fiscal Period Ended April, 2025 21st Financial Results Briefing&quot;（2025年7月22日）</span><span>Status of Capital Expenditures › Average Building Age</span></li></ul>
+            </details>
+          </article>
+        </details>
+        <details class="rc-example" data-notice="ir-7181-20260527-548132" data-document="決算発表資料">
+          <summary><span><strong>かんぽ生命保険（7181）</strong> <span>決算発表資料 · <time datetime="2026-05-27">2026年5月27日</time></span></span></summary>
+          <article class="rc-case" id="ir-7181-20260527-548132-1" data-keywords="">
+            <h4><a href="#ir-7181-20260527-548132-1">利益剰余金から資本剰余金への振替</a></h4>
+            <dl class="rc-compare">
+              <div><dt>和文原本</dt><dd>利益剰余金から資本剰余金への振替</dd></div>
+              <div><dt>訂正前の英文</dt><dd>Reversal of reserve for reduction entry of real estate</dd></div>
+              <div><dt>訂正後の英文</dt><dd>Transfer from retained earnings to capital surplus</dd></div>
+            </dl>
+            <details class="rc-citations">
+              <summary>出典</summary>
+              <ul><li><a href="https://www2.jpx.co.jp/disc/71810/140120260514535768.pdf#page=42">和文資料 PDF 42ページ目</a><span>2025年度決算のお知らせ（2026年5月15日）</span><span>資料内41ページ・10.（6）連結株主資本等変動計算書「利益剰余金から資本剰余金への振替」行</span></li><li><a href="https://www2.jpx.co.jp/disc/71810/140120260526548132.pdf#page=2">英文訂正資料 PDF 2ページ目</a><span>(Correction) Partial Correction to the “Announcement of Financial Results for the Fiscal Year Ended March 31, 2026” (English Version Only)（2026年5月27日）</span><span>Attachment 1 › 10.(6) › the underlined row in the two tables</span></li></ul>
+            </details>
+          </article>
+        </details>
+        <details class="rc-example" data-notice="ir-9984-20250808-536218" data-document="決算短信">
+          <summary><span><strong>ソフトバンクグループ（9984）</strong> <span>第1四半期決算短信 · <time datetime="2025-08-08">2025年8月8日</time></span></span></summary>
+          <article class="rc-case" id="ir-9984-20250808-536218-1" data-keywords="">
+            <h4><a href="#ir-9984-20250808-536218-1">借入の種類と対象株式</a></h4>
+            <dl class="rc-compare">
+              <div><dt>和文原本</dt><dd>ソフトバンク（株）株式を利用した借入（マージンローン）</dd></div>
+              <div><dt>訂正前の英文</dt><dd>Alibaba shares · prepaid forward contracts</dd></div>
+              <div><dt>訂正後の英文</dt><dd>SoftBank Corp. shares · margin loans</dd></div>
+            </dl>
+            <details class="rc-citations">
+              <summary>出典</summary>
+              <ul><li><a href="https://www2.jpx.co.jp/disc/99840/140120250805531214.pdf#page=14">和文資料 PDF 14ページ目</a><span>2026年3月期 第1四半期決算短信〔IFRS〕(連結)（2025年8月7日）</span><span>主な有利子負債およびリース負債の表・残高7,965億円の行</span></li><li><a href="https://www2.jpx.co.jp/disc/99840/140120250808536218.pdf#page=1">英文訂正資料 PDF 1ページ目</a><span>(Correction) Correction to “SoftBank Group Corp. Consolidated Financial Report for the Three-Month Period Ended June 30, 2025 (IFRS)”（2025年8月8日）</span><span>2. Details of correction › Main interest-bearing debt and lease liabilities › ¥796.5 billion</span></li></ul>
+            </details>
+          </article>
+        </details>
+      </div>
+    </details>
+    <details class="rc-pattern" id="pattern-attribution" data-keywords="帰属 親会社株主 非支配株主 包括利益 owners of parent non-controlling interests">
+      <summary>
+        <span><span class="rc-pattern-title">利益などの帰属先が違う</span><span class="rc-pattern-check">和文と英文で、利益等の金額とその帰属先の組み合わせを照合する。</span></span>
+        <span class="rc-pattern-more">事例</span>
+      </summary>
+      <div class="rc-examples">
+        <details class="rc-example" open data-notice="ir-6920-20261102-563070" data-document="決算短信">
+          <summary><span><strong>レーザーテック（6920）</strong> <span>第1四半期決算短信 · <time datetime="2026-11-02">2026年11月2日</time></span></span></summary>
+          <article class="rc-case" id="ir-6920-20261102-563070-1" data-keywords="非支配株主持分 非支配持分 非支配株主 minority interests">
+            <h4><a href="#ir-6920-20261102-563070-1">包括利益の帰属先</a></h4>
+            <dl class="rc-compare">
+              <div><dt>和文原本</dt><dd>親会社株主</dd></div>
+              <div><dt>訂正前の英文</dt><dd>non-controlling interests</dd></div>
+              <div><dt>訂正後の英文</dt><dd>owners of parent</dd></div>
+            </dl>
+            <details class="rc-citations">
+              <summary>出典</summary>
+              <ul><li><a href="https://www2.jpx.co.jp/disc/69200/140120261030560435.pdf#page=8">和文資料 PDF 8ページ目</a><span>2027年6月期 第1四半期決算短信〔日本基準〕 (連結)（2026年10月30日）</span><span>四半期連結包括利益計算書・当期「親会社株主に係る四半期包括利益」行</span></li><li><a href="https://www2.jpx.co.jp/disc/69200/140120261102563070.pdf#page=1">英文訂正資料 PDF 1ページ目</a><span>Partial Corrections to the Consolidated Financial Results for the First Quarter Ended September 30, 2026 (Japanese GAAP) (English Version Only)（2026年11月2日）</span><span>Consolidated statement of comprehensive income › amounts attributable to owners and non-controlling interests</span></li></ul>
+            </details>
+          </article>
+        </details>
+      </div>
+    </details>
+    <details class="rc-pattern" id="pattern-wrong-entity" data-keywords="会社名 事業名 セグメント名 子会社 略歴 対象会社 会社概要">
+      <summary>
+        <span><span class="rc-pattern-title">別の会社名・事業名が記載されている</span><span class="rc-pattern-check">同じ表や記述について、和文が指す会社・事業と英文が指す会社・事業を照合する。</span></span>
+        <span class="rc-pattern-more">事例</span>
+      </summary>
+      <div class="rc-examples">
+        <details class="rc-example" open data-notice="ir-5020-20230316-531586" data-document="適時開示">
+          <summary><span><strong>ENEOSホールディングス（5020）</strong> <span>子会社株式の取得 · <time datetime="2023-03-16">2023年3月16日</time></span></span></summary>
+          <article class="rc-case" id="ir-5020-20230316-531586-1" data-keywords="">
+            <h4><a href="#ir-5020-20230316-531586-1">過去3年間の業績表の対象会社</a></h4>
+            <dl class="rc-compare">
+              <div><dt>和文原本</dt><dd>日本海洋掘削の経営成績・財政状態</dd></div>
+              <div><dt>訂正前の英文</dt><dd>Aspirant</dd></div>
+              <div><dt>訂正後の英文</dt><dd>Japan Drilling Co., Ltd.</dd></div>
+            </dl>
+            <details class="rc-citations">
+              <summary>出典</summary>
+              <ul><li><a href="https://www2.jpx.co.jp/disc/50200/140120230314530530.pdf#page=2">和文資料 PDF 2ページ目</a><span>当社子会社による日本海洋掘削株式会社の株式譲受け(孫会社の異動)に関するお知らせ（2023年3月15日）</span><span>3. 異動する子会社の概要（2）日本海洋掘削（9）最近3年間の連結経営成績及び連結財政状態</span></li><li><a href="https://www2.jpx.co.jp/disc/50200/140120230316531586.pdf#page=1">英文訂正資料 PDF 1ページ目</a><span>[Updated](Correction) Notice Regarding Partial Correction of “Notice of Acquisition of Shares (Change of Subsidiary) in Japan Drilling Co., Ltd.”（2023年3月16日）</span><span>Details of the correction › 3.(2) Japan Drilling Co., Ltd. › (9)</span></li></ul>
+            </details>
+          </article>
+        </details>
+        <details class="rc-example" data-notice="ir-2503-20220311-503730" data-document="株主総会資料">
+          <summary><span><strong>キリンホールディングス（2503）</strong> <span>株主総会招集通知 · <time datetime="2022-03-11">2022年3月11日</time></span></span></summary>
+          <article class="rc-case" id="ir-2503-20220311-503730-1" data-keywords="">
+            <h4><a href="#ir-2503-20220311-503730-1">監査役候補の略歴・2011年10月の会社名</a></h4>
+            <dl class="rc-compare">
+              <div><dt>和文原本</dt><dd>サンミゲルビール社 取締役</dd></div>
+              <div><dt>訂正前の英文</dt><dd>San Miguel Corporation</dd></div>
+              <div><dt>訂正後の英文</dt><dd>San Miguel Brewery Inc.</dd></div>
+            </dl>
+            <details class="rc-citations">
+              <summary>出典</summary>
+              <ul><li><a href="https://www2.jpx.co.jp/disc/25030/140120220222594138.pdf#page=29">和文資料 PDF 29ページ目</a><span>第183回定時株主総会招集ご通知（2022年2月24日）</span><span>第4号議案 監査役選任の件・候補者番号1 西谷氏の略歴「2011年10月」</span></li><li><a href="https://www2.jpx.co.jp/disc/25030/140120220310503730.pdf#page=1">英文訂正資料 PDF 1ページ目</a><span>(Updated) Notice Regarding Partial Correction of the “Convocation Notice of the 183rd Ordinary General Meeting of Shareholders”（2022年3月11日）</span><span>2. Details of correction › Proposal 4, No. 1 Shobu Nishitani</span></li></ul>
+            </details>
+          </article>
+        </details>
+        <details class="rc-example" data-notice="ir-6503-20220805-513551" data-document="決算説明資料">
+          <summary><span><strong>三菱電機（6503）</strong> <span>第1四半期決算説明資料 · <time datetime="2022-08-05">2022年8月5日</time></span></span></summary>
+          <article class="rc-case" id="ir-6503-20220805-513551-1" data-keywords="">
+            <h4><a href="#ir-6503-20220805-513551-1">営業利益の事業名（1行目）</a></h4>
+            <dl class="rc-compare">
+              <div><dt>和文原本</dt><dd>情報システム・サービス事業</dd></div>
+              <div><dt>訂正前の英文</dt><dd>Public Utility Systems</dd></div>
+              <div><dt>訂正後の英文</dt><dd>Information Systems &amp; Network Service</dd></div>
+            </dl>
+            <details class="rc-citations">
+              <summary>出典</summary>
+              <ul><li><a href="https://www2.jpx.co.jp/disc/65030/140120220727505971.pdf#page=12">和文資料 PDF 12ページ目</a><span>2022年度第1四半期連結決算の概要（2022年7月28日）</span><span>事業の種類別セグメント情報「ビジネスプラットフォーム」・営業利益の内訳1行目</span></li><li><a href="https://www2.jpx.co.jp/disc/65030/140120220805513551.pdf#page=1">英文訂正資料 PDF 1ページ目</a><span>&lt;Update&gt;Partial correction to“Consolidated Financial Results Briefing For the First Quarter of Fiscal 2023”（2022年8月5日）</span><span>Details of correction › Operating profit › first business label</span></li></ul>
+            </details>
+          </article>
+          <details class="rc-case-more"><summary>事例（+1）</summary>
+          <article class="rc-case" id="ir-6503-20220805-513551-2" data-keywords="">
+            <h4><a href="#ir-6503-20220805-513551-2">営業利益の事業名（2行目）</a></h4>
+            <dl class="rc-compare">
+              <div><dt>和文原本</dt><dd>電子デバイス事業</dd></div>
+              <div><dt>訂正前の英文</dt><dd>Energy Systems</dd></div>
+              <div><dt>訂正後の英文</dt><dd>Semiconductor &amp; Devices</dd></div>
+            </dl>
+            <details class="rc-citations">
+              <summary>出典</summary>
+              <ul><li><a href="https://www2.jpx.co.jp/disc/65030/140120220727505971.pdf#page=12">和文資料 PDF 12ページ目</a><span>2022年度第1四半期連結決算の概要（2022年7月28日）</span><span>事業の種類別セグメント情報「ビジネスプラットフォーム」・営業利益の内訳2行目</span></li><li><a href="https://www2.jpx.co.jp/disc/65030/140120220805513551.pdf#page=1">英文訂正資料 PDF 1ページ目</a><span>&lt;Update&gt;Partial correction to“Consolidated Financial Results Briefing For the First Quarter of Fiscal 2023”（2022年8月5日）</span><span>Details of correction › Operating profit › second business label</span></li></ul>
+            </details>
+          </article>
+          </details>
+        </details>
+      </div>
+    </details>
+    <details class="rc-pattern" id="pattern-name-form" data-keywords="固有名詞 社名 正式名称 地名 所在地 スペル Limited Ltd. 法人格">
+      <summary>
+        <span><span class="rc-pattern-title">固有名詞の綴り違い・法人格の脱落</span><span class="rc-pattern-check">和文資料中の欧文の会社名・地名と、英文の表記を綴りや法人格まで照合する。</span></span>
+        <span class="rc-pattern-more">事例</span>
+      </summary>
+      <div class="rc-examples">
+        <details class="rc-example" open data-notice="ir-8058-20240329-563785" data-document="適時開示">
+          <summary><span><strong>三菱商事（8058）</strong> <span>子会社の異動 · <time datetime="2024-03-29">2024年3月29日</time></span></span></summary>
+          <article class="rc-case" id="ir-8058-20240329-563785-2" data-keywords="">
+            <h4><a href="#ir-8058-20240329-563785-2">MV2の大株主の正式名称</a></h4>
+            <dl class="rc-compare">
+              <div><dt>和文原本</dt><dd>MC URBAN DEVELOPMENT VIETNAM COMPANY LIMITED</dd></div>
+              <div><dt>訂正前の英文</dt><dd>MC Urban Development Vietnam Company</dd></div>
+              <div><dt>訂正後の英文</dt><dd>MC Urban Development Vietnam Company Limited</dd></div>
+            </dl>
+            <details class="rc-citations">
+              <summary>出典</summary>
+              <ul><li><a href="https://www2.jpx.co.jp/disc/80580/140120240329562749.pdf#page=3">和文資料 PDF 3ページ目</a><span>子会社の異動に関するお知らせ（2024年3月29日）</span><span>2. 異動する子会社の概要（3）MV2・（7）大株主及び持株比率</span></li><li><a href="https://www2.jpx.co.jp/disc/80580/140120240329563785.pdf#page=1">英文訂正資料（訂正前） PDF 1ページ目</a><span>(Correction) Notice Concerning Partial Correction of &quot;Notification of Change in Statuses of MC Subsidiaries&quot;（2024年3月29日）</span><span>Company Profiles › MV2 › (7) Main Shareholders and Investment Ratio</span></li><li><a href="https://www2.jpx.co.jp/disc/80580/140120240329563785.pdf#page=2">英文訂正資料（訂正後） PDF 2ページ目</a><span>(Correction) Notice Concerning Partial Correction of &quot;Notification of Change in Statuses of MC Subsidiaries&quot;（2024年3月29日）</span><span>Company Profiles › MV2 › (7) Main Shareholders and Investment Ratio</span></li></ul>
+            </details>
+          </article>
+          <details class="rc-case-more"><summary>事例（+1）</summary>
+          <article class="rc-case" id="ir-8058-20240329-563785-3" data-keywords="">
+            <h4><a href="#ir-8058-20240329-563785-3">対象会社の所在地の地名</a></h4>
+            <dl class="rc-compare">
+              <div><dt>和文原本</dt><dd>Khu Do Thi Sinh Thai Vinhomes Riverside</dd></div>
+              <div><dt>訂正前の英文</dt><dd>Hhu Do Thi Sinh Thai Vinhomes Riverside</dd></div>
+              <div><dt>訂正後の英文</dt><dd>Khu Do Thi Sinh Thai Vinhomes Riverside</dd></div>
+            </dl>
+            <details class="rc-citations">
+              <summary>出典</summary>
+              <ul><li><a href="https://www2.jpx.co.jp/disc/80580/140120240329562749.pdf#page=4">和文資料 PDF 4ページ目</a><span>子会社の異動に関するお知らせ（2024年3月29日）</span><span>2. 異動する子会社の概要（4）SV・（2）所在地</span></li><li><a href="https://www2.jpx.co.jp/disc/80580/140120240329563785.pdf#page=1">英文訂正資料（訂正前） PDF 1ページ目</a><span>(Correction) Notice Concerning Partial Correction of &quot;Notification of Change in Statuses of MC Subsidiaries&quot;（2024年3月29日）</span><span>Company Profiles › SV › (2) Address</span></li><li><a href="https://www2.jpx.co.jp/disc/80580/140120240329563785.pdf#page=2">英文訂正資料（訂正後） PDF 2ページ目</a><span>(Correction) Notice Concerning Partial Correction of &quot;Notification of Change in Statuses of MC Subsidiaries&quot;（2024年3月29日）</span><span>Company Profiles › SV › (2) Address</span></li></ul>
+            </details>
+          </article>
+          </details>
+        </details>
+      </div>
+    </details>
+    <details class="rc-pattern" id="pattern-officer-title" data-keywords="役員 役職 肩書 代表取締役 取締役会長 執行役員 昇任 退任 異動 新役職">
+      <summary>
+        <span><span class="rc-pattern-title">異動後の役職名に過不足がある</span><span class="rc-pattern-check">和文と英文の新役職欄を対象者ごとに照合し、肩書の過不足を確認する。</span></span>
+        <span class="rc-pattern-more">事例</span>
+      </summary>
+      <div class="rc-examples">
+        <details class="rc-example" open data-notice="ir-6674-20240513-591547" data-document="適時開示">
+          <summary><span><strong>ジーエス・ユアサ コーポレーション（6674）</strong> <span>代表取締役の異動 · <time datetime="2024-05-13">2024年5月13日</time></span></span></summary>
+          <article class="rc-case" id="ir-6674-20240513-591547-1" data-keywords="">
+            <h4><a href="#ir-6674-20240513-591547-1">退任予定の代表取締役の新役職</a></h4>
+            <dl class="rc-compare">
+              <div><dt>和文原本</dt><dd>取締役会長</dd></div>
+              <div><dt>訂正前の英文</dt><dd>Representative Director, Chairman</dd></div>
+              <div><dt>訂正後の英文</dt><dd>Chairman</dd></div>
+            </dl>
+            <details class="rc-citations">
+              <summary>出典</summary>
+              <ul><li><a href="https://www2.jpx.co.jp/disc/66740/140120240510588879.pdf#page=1">和文資料 PDF 1ページ目</a><span>代表取締役異動のお知らせ（2024年5月10日）</span><span>2. 新旧代表取締役の氏名および役職名（退任予定者）・新役職</span></li><li><a href="https://www2.jpx.co.jp/disc/66740/140120240513591547.pdf#page=1">英文訂正資料 PDF 1ページ目</a><span>(Correction) Partial Corrections to the “Notice Regarding Change of Representative Director”（2024年5月13日）</span><span>Outgoing representative director › New title</span></li></ul>
+            </details>
+          </article>
+        </details>
+        <details class="rc-example" data-notice="ir-8377-20250513-547330" data-document="適時開示">
+          <summary><span><strong>ほくほくフィナンシャルグループ（8377）</strong> <span>役員等の異動 · <time datetime="2025-05-13">2025年5月13日</time></span></span></summary>
+          <article class="rc-case" id="ir-8377-20250513-547330-1" data-keywords="">
+            <h4><a href="#ir-8377-20250513-547330-1">北海道銀行の昇任者2名の新役職</a></h4>
+            <dl class="rc-compare">
+              <div><dt>和文原本</dt><dd>両名とも常務執行役員</dd></div>
+              <div><dt>訂正前の英文</dt><dd>新役職の記載なし</dd></div>
+              <div><dt>訂正後の英文</dt><dd>両名に Managing Executive Officer を追記</dd></div>
+            </dl>
+            <details class="rc-citations">
+              <summary>出典</summary>
+              <ul><li><a href="https://www2.jpx.co.jp/disc/83770/140120250512541227.pdf#page=5">和文資料 PDF 5ページ目</a><span>ほくほくフィナンシャルグループの役員等の異動に関するお知らせ（2025年5月12日）</span><span>北海道銀行（2）昇任執行役員・山崎氏と西澤氏の新役職</span></li><li><a href="https://www2.jpx.co.jp/disc/83770/140120250513547330.pdf#page=1">英文訂正資料 PDF 1ページ目</a><span>Notice Regarding Partial Correction to the “Notice Regarding Changes in Executives of Hokuhoku Financial Group”（2025年5月13日）</span><span>Promoted Executive Officers of the Hokkaido Bank, Ltd. › both appointments</span></li></ul>
+            </details>
+          </article>
+        </details>
+      </div>
+    </details>
+  </section>
+  <section class="rc-group"><h2>記載の有無・文書構成</h2>
+    <details class="rc-pattern" id="pattern-yes-no" data-keywords="有無 該当 非該当 Yes No None 会計方針 注記事項">
+      <summary>
+        <span><span class="rc-pattern-title">有・無が逆になる</span><span class="rc-pattern-check">和文の有無の記載と、英文のYes・Noなどの回答を照合する。</span></span>
+        <span class="rc-pattern-more">事例</span>
+      </summary>
+      <div class="rc-examples">
+        <details class="rc-example" open data-notice="ir-3148-20261124-584762" data-document="決算短信">
+          <summary><span><strong>クリエイトSDホールディングス（3148）</strong> <span>通期決算短信 · <time datetime="2026-11-24">2026年11月24日</time></span></span></summary>
+          <article class="rc-case" id="ir-3148-20261124-584762-1" data-keywords="">
+            <h4><a href="#ir-3148-20261124-584762-1">会計基準改正に伴う会計方針の変更</a></h4>
+            <dl class="rc-compare">
+              <div><dt>和文原本</dt><dd>無</dd></div>
+              <div><dt>訂正前の英文</dt><dd>Yes</dd></div>
+              <div><dt>訂正後の英文</dt><dd>None</dd></div>
+            </dl>
+            <details class="rc-citations">
+              <summary>出典</summary>
+              <ul><li><a href="https://www2.jpx.co.jp/disc/31480/140120260709590801.pdf#page=2">和文資料 PDF 2ページ目</a><span>2026年5月期 決算短信〔日本基準〕(連結)（2026年7月13日）</span><span>※注記事項（2）① 会計基準等の改正に伴う会計方針の変更</span></li><li><a href="https://www2.jpx.co.jp/disc/31480/140120261124584762.pdf#page=1">英文訂正資料 PDF 1ページ目</a><span>(Correction) Notice of Partial Corrections to “Consolidated Financial Results for the Fiscal Year Ended May 31, 2026 (Japanese GAAP)”（2026年11月24日）</span><span>(1) Summary Information › (2)(i)</span></li></ul>
+            </details>
+          </article>
+        </details>
+      </div>
+    </details>
+    <details class="rc-pattern" id="pattern-missing-section" data-keywords="記載漏れ 欠落 節 段落 本文 事業報告 配当方針">
+      <summary>
+        <span><span class="rc-pattern-title">節が丸ごと抜ける</span><span class="rc-pattern-check">和文と英文の節見出しを順に照合し、対応する節の本文があるか確認する。</span></span>
+        <span class="rc-pattern-more">事例</span>
+      </summary>
+      <div class="rc-examples">
+        <details class="rc-example" open data-notice="ir-9434-20260619-574155" data-document="株主総会資料">
+          <summary><span><strong>ソフトバンク（9434）</strong> <span>株主総会招集通知 · <time datetime="2026-06-19">2026年6月19日</time></span></span></summary>
+          <article class="rc-case" id="ir-9434-20260619-574155-1" data-keywords="">
+            <h4><a href="#ir-9434-20260619-574155-1">剰余金の配当等の決定に関する方針</a></h4>
+            <dl class="rc-compare">
+              <div><dt>和文原本</dt><dd>事業報告に配当方針を掲載</dd></div>
+              <div><dt>訂正前の英文</dt><dd>配当方針の節が欠落</dd></div>
+              <div><dt>訂正後の英文</dt><dd>配当方針の節を追加</dd></div>
+            </dl>
+            <details class="rc-citations">
+              <summary>出典</summary>
+              <ul><li><a href="https://www2.jpx.co.jp/disc/94340/140120260526548823.pdf#page=59">和文資料 PDF 59ページ目</a><span>第40回定時株主総会招集ご通知および株主総会資料（2026年5月27日）</span><span>事業報告（資料内58ページ）「3 剰余金の配当等の決定に関する方針」</span></li><li><a href="https://www2.jpx.co.jp/disc/94340/140120260618574155.pdf#page=1">英文訂正資料 PDF 1ページ目</a><span>Partial Correction of Notice of the 40th Annual General Meeting of Shareholders（2026年6月19日）</span><span>Details of the correction › 3. Policy to determine dividends of surplus</span></li></ul>
+            </details>
+          </article>
+        </details>
+      </div>
+    </details>
+    <details class="rc-pattern" id="pattern-section-number" data-keywords="項目番号 連番 見出し 番号 章 節">
+      <summary>
+        <span><span class="rc-pattern-title">項目番号がずれる</span><span class="rc-pattern-check">和文と英文で、見出しと項目番号の組み合わせを照合する。</span></span>
+        <span class="rc-pattern-more">事例</span>
+      </summary>
+      <div class="rc-examples">
+        <details class="rc-example" open data-notice="ir-7751-20230210-507317" data-document="適時開示">
+          <summary><span><strong>キヤノン（7751）</strong> <span>米国預託証券の上場廃止申請 · <time datetime="2023-02-10">2023年2月10日</time></span></span></summary>
+          <article class="rc-case" id="ir-7751-20230210-507317-1" data-keywords="">
+            <h4><a href="#ir-7751-20230210-507317-1">日程・今後の対応・問合せ先の項目番号</a></h4>
+            <dl class="rc-compare">
+              <div><dt>和文原本</dt><dd>3／4／5</dd></div>
+              <div><dt>訂正前の英文</dt><dd>2／3／4</dd></div>
+              <div><dt>訂正後の英文</dt><dd>3／4／5</dd></div>
+            </dl>
+            <details class="rc-citations">
+              <summary>出典</summary>
+              <ul><li><a href="https://www2.jpx.co.jp/disc/77510/140120230210506050.pdf#page=2">和文資料 PDF 2ページ目</a><span>米国預託証券(ADR)のニューヨーク証券取引所における上場廃止申請及び米国証券取引委員会(SEC)の登録廃止申請に関するお知らせ（2023年2月10日）</span><span>3. 上場廃止等に関する予定、4. 今後の対応、5. 当社ADRに関するお問い合わせ</span></li><li><a href="https://www2.jpx.co.jp/disc/77510/140120230210507317.pdf#page=2">英文訂正資料（訂正前） PDF 2ページ目</a><span>Corrections to Notice Regarding Intention to Apply for Delisting of ADRs from NYSE and for Terminating Registration of ADRs with the U.S. SEC（2023年2月10日）</span><span>Schedule Regarding to Delisting and Other Matters / Future Plans / Contact Information</span></li><li><a href="https://www2.jpx.co.jp/disc/77510/140120230210507317.pdf#page=3">英文訂正資料（訂正後） PDF 3ページ目</a><span>Corrections to Notice Regarding Intention to Apply for Delisting of ADRs from NYSE and for Terminating Registration of ADRs with the U.S. SEC（2023年2月10日）</span><span>Schedule Regarding to Delisting and Other Matters / Future Plans / Contact Information</span></li></ul>
+            </details>
+          </article>
+        </details>
+      </div>
+    </details>
+  </section>
+      </div>
+      <p class="rc-scope">掲載対象は2021年12月2日～2026年12月1日に公表された英文訂正資料です。事例は資料の抜粋・要約です。</p>
     </div>
   </main>
-  <script src="/assets/ir-corrections.js?v=50d5806075" defer></script>
+  <script src="/assets/ir-corrections.js?v=dae9e6e74e" defer></script>
   <script src="/assets/nav.js?v=5ab109fc77" defer></script>
 </body>
 </html>
