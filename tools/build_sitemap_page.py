@@ -19,7 +19,7 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-NAV_TAG = '<script src="/assets/nav.js?v=ddbf74ea38" defer></script>'
+NAV_TAG = '<script src="/assets/nav.js?v=cd27e8b7cc" defer></script>'
 
 TITLE_RE = re.compile(r"<title>(.*?)</title>", re.S)
 REFRESH_RE = re.compile(r'http-equiv="refresh"', re.I)
@@ -113,11 +113,6 @@ def build(lang):
             ("/compounders/active-investors/", "大量保有報告"),
         ])]))
 
-    # IR tools landing page
-    ir_tools = page_title("en/governance" if en else "governance")
-    if ir_tools:
-        groups.append((ir_tools, f"{P}/governance/", []))
-
     # Company
     co = []
     for row in ([
@@ -136,6 +131,11 @@ def build(lang):
         if page_title(row[0]):
             co.append(("/" + row[0] + "/", L(row[1], row[2] or row[1])))
     groups.append((L("会社情報", "Company"), f"{P}/company/" if en else "/会社概要/", [("", co)]))
+
+    # IR tools landing page
+    ir_tools = page_title("en/governance" if en else "governance")
+    if ir_tools:
+        groups.append((ir_tools, f"{P}/governance/", []))
 
     total = sum(len(i) for _, _, gg in groups for _, i in gg)
 
