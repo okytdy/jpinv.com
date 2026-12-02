@@ -43,12 +43,13 @@ function fileForPathname(pathname) {
 
 const publicFiles = walk(root);
 const fileSet = new Set(publicFiles.map(relative));
-// The public hub and casebook routes reflect the approved launch scope.
 const casebook = "/ir-tools/corrections/";
-const irToolCollections = new Map([
-  ["/ir-tools/", "https://tools.jpinv.com/ir-english-check/?source=website-ja-home"],
-  ["/en/ir-tools/", "https://tools.jpinv.com/ir-english-check/"],
-]);
+const worker = "https://tools.jpinv.com/ir-english-check/";
+const irToolCollections = new Map(["/ir-tools/", "/en/ir-tools/"].map((route) => {
+  const tracking = route.startsWith("/en/") ? "" : "source=website-ja-home&";
+  return [route, [`${worker}?${tracking}mode=translate`, `${worker}?${tracking}mode=edit`, `${route}glossary/`]];
+}));
+const glossaryParents = new Map([...irToolCollections].map(([parent, links]) => [links[2], parent]));
 const legacyIrRoutes = new Map([
   ["/governance/", "/ir-tools/"],
   ["/en/governance/", "/en/ir-tools/"],
@@ -81,9 +82,13 @@ for (const file of htmlFiles) {
     ...Array.from(body.matchAll(/<a\b[^>]*\bhref\s*=\s*["']([^"']+)["'][^>]*>/gi), (match) => match[1]),
     ...Array.from(body.matchAll(/\bdata-share-url\s*=\s*["']([^"']+)["']/gi), (match) => match[1]),
   ];
-  const approvedTool = irToolCollections.get(sourceRoute);
-  if (approvedTool && (targets.length !== 2 || !targets.includes(approvedTool) || !targets.includes(casebook))) {
-    report("IR tools page must link to the approved translation tool and casebook", source, targets.join(", "));
+  const approvedTools = irToolCollections.get(sourceRoute);
+  if (approvedTools) {
+    const expected = [...approvedTools, casebook];
+    const links = targets.map((target) => target.replaceAll("&amp;", "&"));
+    if (links.length !== expected.length || expected.some((target) => !links.includes(target))) {
+      report("IR tools page must link to all three tools and the casebook", source, targets.join(", "));
+    }
   }
   if (sourceRoute === casebook) {
     for (const href of targets) {
@@ -112,8 +117,12 @@ for (const file of htmlFiles) {
     if (redirects.has(targetRoute)) report("internal link uses redirect", source, raw);
     const casebookParent = sourceRoute === casebook && targetRoute === "/ir-tools/";
     const legacyRedirect = legacyIrRoutes.get(sourceRoute) === targetRoute && redirects.has(sourceRoute);
-    if (irToolCollections.has(targetRoute) && !casebookParent && !legacyRedirect) {
+    const glossaryParent = glossaryParents.get(sourceRoute) === targetRoute;
+    if (irToolCollections.has(targetRoute) && !casebookParent && !legacyRedirect && !glossaryParent) {
       report("IR tools discovery link outside the approved routes", source, raw);
+    }
+    if (glossaryParents.has(targetRoute) && glossaryParents.get(targetRoute) !== sourceRoute) {
+      report("Glossary discovery link outside its tools collection", source, raw);
     }
     if (targetRoute === casebook && !irToolCollections.has(sourceRoute)) {
       report("Casebook discovery link outside the tools collection", source, raw);
@@ -123,15 +132,17 @@ for (const file of htmlFiles) {
 
 const nav = fs.readFileSync(path.join(root, "assets", "nav.js"), "utf8");
 const footer = nav.match(/var FOOTER = \[([\s\S]*?)\n  \];/)?.[1] ?? "";
-const headerRoutes = footer.match(/\{ head: \{ ja: "海外IRツール集", en: "IR Tools", jaHref: "([^"]+)", enHref: "([^"]+)" \}, items: \[\] \}/);
-const irRoutePattern = /["'\x60](?:https:\/\/jpinv\.com)?\/(?:en\/)?ir-tools(?:\/corrections)?\/?(?:[?#][^"'\x60]*)?["'\x60]/i;
-for (const collection of irToolCollections.keys()) {
+const irColumn = footer.match(/\{ head: \{ ja: "海外IRツール集", en: "IR Tools", jaHref: "([^"]+)", enHref: "([^"]+)" \}, items: \[([\s\S]*?)\] \}/);
+const irRoutePattern = /["'\x60](?:(?:https:\/\/jpinv\.com)?\/(?:en\/)?ir-tools(?:\/[^"'\x60]*)?|https:\/\/tools\.jpinv\.com\/ir-english-check\/[^"'\x60]*)["'\x60]/i;
+for (const [collection, expected] of irToolCollections) {
   if (!fileSet.has(fileForPathname(collection))) report("missing IR tools page", "assets/nav.js", collection);
-  if (headerRoutes?.slice(1).filter((route) => route === collection).length !== 1) {
-    report("expected an IR tools heading in the main footer", "assets/nav.js", collection);
+  const locale = collection.startsWith("/en/") ? "en" : "ja";
+  const links = [...(irColumn?.[3] ?? "").matchAll(new RegExp(`${locale}Href: "([^"]+)"`, "g"))].map((match) => match[1]);
+  if (irColumn?.[locale === "ja" ? 1 : 2] !== collection || JSON.stringify(links) !== JSON.stringify(expected)) {
+    report("expected the IR tools heading and all three direct links in the main footer", "assets/nav.js", collection);
   }
 }
-if (irRoutePattern.test(nav.replace(headerRoutes?.[0] ?? "", ""))) {
+if (irRoutePattern.test(nav.replace(irColumn?.[0] ?? "", ""))) {
   report("IR tools discovery link outside the main footer", "assets/nav.js", "/ir-tools/");
 }
 for (const [legacy, target] of legacyIrRoutes) {
@@ -145,7 +156,7 @@ for (const [legacy, target] of legacyIrRoutes) {
 const sitemapPath = path.join(root, "sitemap.xml");
 const sitemap = fs.readFileSync(sitemapPath, "utf8");
 const locations = Array.from(sitemap.matchAll(/<loc>([^<]+)<\/loc>/g), (match) => match[1]);
-for (const route of [...irToolCollections.keys(), casebook]) {
+for (const route of [...irToolCollections.keys(), ...glossaryParents.keys(), casebook]) {
   if (!locations.includes(`https://jpinv.com${route}`)) report("IR tools route missing from sitemap", "sitemap.xml", route);
 }
 for (const location of locations) {

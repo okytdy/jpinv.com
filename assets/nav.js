@@ -122,7 +122,11 @@
         { ja: "沿革",           en: "History",                  jaHref: "/%E6%B2%BF%E9%9D%A9/", enHref: "/en/history/" },
         { ja: "お問い合わせ",   en: "Contact",                  jaHref: CONTACT.jaHref, enHref: CONTACT.enHref }
       ] },
-    { head: { ja: "海外IRツール集", en: "IR Tools", jaHref: "/ir-tools/", enHref: "/en/ir-tools/" }, items: [] }
+    { head: { ja: "海外IRツール集", en: "IR Tools", jaHref: "/ir-tools/", enHref: "/en/ir-tools/" }, items: [
+        { ja: "決算短信の無料英訳", en: "Free earnings release translation", jaHref: "https://tools.jpinv.com/ir-english-check/?source=website-ja-home&mode=translate", enHref: "https://tools.jpinv.com/ir-english-check/?mode=translate" },
+        { ja: "IR英訳の無料チェック", en: "Free IR translation check", jaHref: "https://tools.jpinv.com/ir-english-check/?source=website-ja-home&mode=edit", enHref: "https://tools.jpinv.com/ir-english-check/?mode=edit" },
+        { ja: "IR用語集の無料作成", en: "Free IR glossary builder", jaHref: "/ir-tools/glossary/", enHref: "/en/ir-tools/glossary/" }
+      ] }
   ];
 
   var FOOTER_LINKS = [
