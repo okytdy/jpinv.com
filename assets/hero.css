@@ -507,6 +507,7 @@ html[lang="en"] .voices .voice-pull { letter-spacing: 0; line-height: 1.55; }
 .nw{padding:64px 0 68px}
 .nw-head h2{font-size:clamp(23px,2.2vw,28px);font-weight:400;line-height:1.55}
 .nw-context{font-size:15px;line-height:1.9}
+.nw-context-phrase{display:inline-block;max-width:100%}
 html[lang="ja"] .nw-in{grid-template-columns:240px minmax(0,1fr);gap:40px}
 .nw-list li{font-size:14px;line-height:1.75}
 .svr-head{padding:64px 0 34px}
@@ -547,7 +548,9 @@ html[lang="ja"] .nw-in{grid-template-columns:240px minmax(0,1fr);gap:40px}
 }
 .nw-report-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; color: var(--text-mid); font-size: 12px; }
 .nw-report-meta b { background: #f4eee1; color: #654a1f; font-weight: 600; padding: 3px 10px; }
-.nw-report-company { font-size: 13px; color: var(--ink-soft); }
-.nw-report-title { font-family: var(--serif); font-size: clamp(16px,2vw,19px); color: var(--ink); line-height: 1.5; }
+.nw-report-company { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 5px; line-height: 1.35; }
+.nw-report-name { font-size: clamp(20px, 2.1vw, 24px); font-weight: 600; color: var(--ink); overflow-wrap: anywhere; }
+.nw-report-ticker { color: var(--ink-soft); font-size: 13px; white-space: nowrap; }
+.nw-report-title { font-family: var(--serif); font-size: clamp(16px, 1.6vw, 19px); color: var(--ink); line-height: 1.5; overflow-wrap: anywhere; }
 .nw-report a:hover .nw-report-title { text-decoration: underline; text-underline-offset: 3px; }
 .nw-report-open { font-size: 12px; color: var(--ink-soft); }

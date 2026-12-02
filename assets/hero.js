@@ -202,7 +202,8 @@
       return '<li class="nw-report"><a href="' + esc(r.href_jp) + '" type="application/pdf">' +
              '<span class="nw-report-meta"><b>' + esc(r.label_jp) + '</b><time datetime="' + esc(r.date) +
              '">' + newsDate(r.date) + '</time></span>' +
-             '<span class="nw-report-company">' + esc(r.name_jp) + '（' + esc(r.ticker) + '）</span>' +
+             '<span class="nw-report-company"><strong class="nw-report-name">' + esc(r.name_jp) +
+             '</strong><span class="nw-report-ticker">（' + esc(r.ticker) + '）</span></span>' +
              '<strong class="nw-report-title">' + esc(r.title) + '</strong>' +
              '<span class="nw-report-open">PDFを開く <span aria-hidden="true">↗</span></span>' +
              '</a></li>';

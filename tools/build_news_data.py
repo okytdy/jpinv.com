@@ -124,7 +124,8 @@ def rows_html(payload, which, lang):
         for r in payload["reports"]:
             L.append('<li class="nw-report"><a href="%s" type="application/pdf">'
                      '<span class="nw-report-meta"><b>%s</b><time datetime="%s">%s</time></span>'
-                     '<span class="nw-report-company">%s（%s）</span>'
+                     '<span class="nw-report-company"><strong class="nw-report-name">%s</strong>'
+                     '<span class="nw-report-ticker">（%s）</span></span>'
                      '<strong class="nw-report-title">%s</strong>'
                      '<span class="nw-report-open">PDFを開く <span aria-hidden="true">↗</span></span>'
                      '</a></li>' % (esc(r["href_jp"]), esc(r["label_jp"]), esc(r["date"]), short(r["date"]),
