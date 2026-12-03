@@ -289,14 +289,21 @@ function deckControls(busy) {
 }
 
 function sampleDecks() {
-  const page = terms => [{
-    page: 1,
-    blocks: terms.map((text, index) => ({text, x: 0.17, y: 0.23 + index * 0.12, width: 0.33}))
-  }];
-  return [
-    page(['日本基準', '運用支援クラウド', '契約更新率', '売上高', '営業利益', '2026 Q2 1,250 18.7%']),
-    page(['Japanese GAAP', 'Operations Support Cloud', 'Contract Renewal Rate', 'Net sales', 'Operating profit', '2026 Q2 1,250 18.7%'])
+  const rows = [
+    ['日本基準', 'Japanese GAAP'],
+    ['運用支援クラウド', 'Operations Support Cloud'],
+    ['契約更新率', 'Contract Renewal Rate', '96.2%'],
+    ['売上高', 'Net sales', '12,000'],
+    ['営業利益', 'Operating profit', '1,250'],
   ];
+  return [0, 1].map(language => [{
+    page: 1,
+    blocks: rows.flatMap((row, index) => {
+      const y = 0.23 + index * 0.12;
+      const term = {text: row[language], x: 0.17, y, width: 0.33};
+      return row[2] ? [term, {text: row[2], x: 0.63, y, width: 0.16}] : [term];
+    })
+  }]);
 }
 
 async function runDeckExtraction(example = false) {
