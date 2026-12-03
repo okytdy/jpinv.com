@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{pageTitle}}</title>
+  <meta name="description" content="{{description}}">
+  <link rel="canonical" href="{{canonical}}">
+  <link rel="alternate" hreflang="ja" href="https://jpinv.com/ir-tools/">
+  <link rel="alternate" hreflang="en" href="https://jpinv.com/en/ir-tools/">
+  <link rel="alternate" hreflang="x-default" href="https://jpinv.com/ir-tools/">
+  <meta property="og:title" content="{{pageTitle}}">
+  <meta property="og:description" content="{{description}}">
+  <meta property="og:url" content="{{canonical}}">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://jpinv.com/og/jii-default.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/ir-tools.css?v={{css}}">
+  <script type="application/ld+json">{{structuredData}}</script>
+</head>
+<body>
+  <main class="ir-dashboard" id="main-content" tabindex="-1" aria-labelledby="ir-title">
+    <div class="ir-dash-wrap">
+      <h1 id="ir-title">{{title}}</h1>
+      <ul class="ir-apps" role="list">
+{{cards}}
+      </ul>
+      <div class="ir-dash-archive" id="correction-examples">
+        <a href="{{archiveUrl}}" hreflang="ja">{{archiveLink}}<span class="ir-launch-arrow" aria-hidden="true"></span></a>
+      </div>
+    </div>
+  </main>
+  <script src="/assets/ir-dashboard.js?v={{script}}" defer></script>
+  <script src="/assets/nav.js?v={{nav}}" defer></script>
+</body>
+</html>

@@ -2,6 +2,7 @@
 
 import fs from "node:fs";
 import path from "node:path";
+import { correctionsArchive as casebook, irTools, toolsHub } from "./lib/ir-tools.mjs";
 
 const root = path.resolve(import.meta.dirname, "..");
 const ignoredDirectories = new Set([".git", "node_modules"]);
@@ -43,16 +44,11 @@ function fileForPathname(pathname) {
 
 const publicFiles = walk(root);
 const fileSet = new Set(publicFiles.map(relative));
-const casebook = "/ir-tools/corrections/";
-const inlineCasebook = "/ir-tools/";
 const tdnetPage = /^https:\/\/www2\.jpx\.co\.jp\/disc\/[0-9A-Z]{5}\/\d{18}\.pdf#page=[1-9]\d*$/;
-const worker = "https://tools.jpinv.com/ir-english-check/";
-const irToolCollections = new Map(["/ir-tools/", "/en/ir-tools/"].map((route) => {
-  const tracking = route.startsWith("/en/") ? "" : "source=website-ja-home&";
-  return [route, [`${worker}?${tracking}mode=translate`, `${worker}?${tracking}mode=edit`, `${route}glossary/`]];
-}));
-const glossaryParents = new Map([...irToolCollections].map(([parent, links]) => [links[2], parent]));
-const expandedIrLinks = ["presentation/", "bilingual-check/", "investor-qa/"];
+const irToolCollections = new Map(Object.entries(toolsHub).map(([locale, route]) =>
+  [route, irTools.map(tool => tool[locale])]));
+const glossary = irTools.find(tool => tool.key === "glossary");
+const glossaryParents = new Map(Object.entries(toolsHub).map(([locale, route]) => [glossary[locale], route]));
 const legacyIrRoutes = new Map([
   ["/governance/", "/ir-tools/"],
   ["/en/governance/", "/en/ir-tools/"],
@@ -87,21 +83,13 @@ for (const file of htmlFiles) {
   ];
   const approvedTools = irToolCollections.get(sourceRoute);
   if (approvedTools) {
-    const embedded = sourceRoute === inlineCasebook;
-    const localePrefix = sourceRoute.startsWith("/en/") ? "en/" : "";
-    const expected = [...approvedTools, ...expandedIrLinks.map((route) => worker + localePrefix + route)];
-    if (!embedded) expected.push(casebook);
-    const embeddedHtml = embedded ? body.match(/<!-- JII-IR-CASEBOOK-START -->([\s\S]*?)<!-- JII-IR-CASEBOOK-END -->/)?.[1] : "";
-    const inlineLinks = [...(embeddedHtml ?? "").matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)].map((match) => match[1]);
-    if (embedded && (!embeddedHtml?.includes('id="correction-examples"') || !inlineLinks.some((href) => tdnetPage.test(href)))) {
-      report("Japanese IR tools page must contain the correction casebook", source, inlineCasebook);
+    const expected = [...approvedTools, casebook];
+    const links = targets.map(target => target.replaceAll("&amp;", "&"));
+    if (links.length !== expected.length || expected.some((target, index) => links[index] !== target)) {
+      report("IR tools page must link to each approved tool in footer order, followed by the archive", source, links.join(", "));
     }
-    const links = targets.filter((target) => !inlineLinks.includes(target)).map((target) => target.replaceAll("&amp;", "&"));
-    if (links.length !== expected.length || expected.some((target) => !links.includes(target))) {
-      report("IR tools page must link to each approved tool and surface the casebook", source, links.join(", "));
-    }
-    for (const href of inlineLinks) {
-      if (!href.startsWith("#") && !tdnetPage.test(href)) report("Embedded casebook link must cite an exact TDnet PDF page", source, href);
+    if (/JII-IR-CASEBOOK-START|class="rc-case"|assets\/ir-corrections\.js/.test(body)) {
+      report("Correction records must stay in the archive", source, casebook);
     }
   }
   if (sourceRoute === casebook) {
@@ -111,6 +99,7 @@ for (const file of htmlFiles) {
         report("Casebook link must cite an exact TDnet PDF page", source, href);
       }
     }
+    if (!targets.some(href => tdnetPage.test(href))) report("Casebook is missing source PDFs", source, casebook);
   }
   for (const raw of targets) {
     if (!raw || raw.startsWith("#") || /^(?:mailto:|tel:|javascript:|data:)/i.test(raw)) continue;
@@ -153,7 +142,7 @@ for (const [collection, expected] of irToolCollections) {
   const locale = collection.startsWith("/en/") ? "en" : "ja";
   const links = [...(irColumn?.[3] ?? "").matchAll(new RegExp(`${locale}Href: "([^"]+)"`, "g"))].map((match) => match[1]);
   if (irColumn?.[locale === "ja" ? 1 : 2] !== collection || JSON.stringify(links) !== JSON.stringify(expected)) {
-    report("expected the IR tools heading and all three direct links in the main footer", "assets/nav.js", collection);
+    report("expected the IR tools heading and all six links in dashboard order in the main footer", "assets/nav.js", collection);
   }
 }
 if (irRoutePattern.test(nav.replace(irColumn?.[0] ?? "", ""))) {

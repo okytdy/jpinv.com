@@ -1,71 +1,56 @@
 (() => {
-  const form = document.querySelector('.rc-filter');
+  const form = document.querySelector('.rc-search');
   const query = document.querySelector('#rc-query');
-  const category = document.querySelector('#rc-category');
-  const documentType = document.querySelector('#rc-document');
-  const count = document.querySelector('#rc-count');
   const empty = document.querySelector('.rc-empty');
   const more = document.querySelector('#rc-more');
-  const increment = 6;
+  const results = document.querySelector('#rc-results');
+  const pageSize = Number(results.dataset.pageSize);
   const normalize = text => text.normalize('NFKC').toLowerCase().replaceAll('髙', '高').replace(/[−–]/g, '-');
-  const cases = [...document.querySelectorAll('.rc-case')].map(element => ({
+  const cases = [...results.querySelectorAll('.rc-case')].map(element => ({
     element,
-    text: normalize(element.textContent + ' ' + element.dataset.keywords),
+    text: normalize(`${element.id} ${element.textContent} ${element.dataset.keywords}`),
   }));
-  let limit = increment;
+  let limit = pageSize;
 
-  function filteredCases() {
+  function matchedCases() {
     const words = normalize(query.value).trim().split(/\s+/u).filter(Boolean);
-    return cases.filter(({element, text}) => (
-      (!category.value || element.dataset.category === category.value) &&
-      (!documentType.value || element.dataset.document === documentType.value) &&
-      words.every(word => text.includes(word))
-    ));
+    return cases.filter(({text}) => words.every(word => text.includes(word)));
   }
 
-  function render() {
-    const matches = filteredCases();
+  function render(matches = matchedCases()) {
     const visible = new Set(matches.slice(0, limit));
     for (const item of cases) item.element.hidden = !visible.has(item);
-    const notices = new Set(matches.map(({element}) => element.dataset.notice));
-    count.textContent = count.dataset.format.replace('{spots}', matches.length).replace('{notices}', notices.size);
-    if (visible.size < matches.length) count.textContent += `（${visible.size}箇所を表示）`;
     empty.hidden = matches.length !== 0;
-    more.hidden = visible.size >= matches.length;
-  }
-
-  function filter() {
-    limit = increment;
-    render();
+    more.hidden = matches.length <= limit;
   }
 
   function revealAnchor() {
-    const target = document.getElementById(location.hash.slice(1));
-    const index = cases.findIndex(({element}) => element === target);
-    if (index !== -1 && target.hidden) {
+    const targetId = location.hash.slice(1);
+    const index = cases.findIndex(({element}) => element.id === targetId || element.querySelector('h2').id === targetId);
+    if (index < 0) return;
+    const target = cases[index].element;
+    if (target.hidden) {
       query.value = '';
-      category.value = '';
-      documentType.value = '';
-      limit = Math.ceil((index + 1) / increment) * increment;
+      limit = Math.max(limit, Math.ceil((index + 1) / pageSize) * pageSize);
       render();
-      requestAnimationFrame(() => target.scrollIntoView({block: 'start'}));
-    } else if (target?.id.startsWith('pattern-')) {
-      target.closest('details').open = true;
-      requestAnimationFrame(() => target.scrollIntoView({block: 'start'}));
     }
+    requestAnimationFrame(() => target.scrollIntoView({block: 'start'}));
   }
 
-  more.addEventListener('click', () => {
-    const firstHidden = filteredCases()[limit];
-    limit += increment;
+  form.addEventListener('input', () => {
+    limit = pageSize;
     render();
-    firstHidden?.element.querySelector('h3 a').focus();
   });
-  form.addEventListener('input', filter);
   form.addEventListener('submit', event => event.preventDefault());
-  form.addEventListener('reset', () => requestAnimationFrame(filter));
+  more.addEventListener('click', () => {
+    const matches = matchedCases();
+    const firstHidden = matches[limit];
+    limit += pageSize;
+    render(matches);
+    firstHidden.element.focus();
+  });
   window.addEventListener('hashchange', revealAnchor);
   form.hidden = false;
-  filter();
+  render();
   revealAnchor();
 })();

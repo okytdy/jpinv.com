@@ -19,4 +19,5 @@ jobs:
       - run: python3 tools/test_signal_disclaimer_parity.py
       - run: npm run check:english-parity
       - run: npm run check:indexing
+      - run: node tools/build-ir-tools-dashboard.mjs --check
       - run: python3 tools/build-ir-corrections.py --check

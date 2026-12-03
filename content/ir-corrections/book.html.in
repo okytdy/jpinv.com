@@ -1,43 +1,17 @@
     <section class="rc-book" id="correction-examples" aria-labelledby="rc-title">
-      <div class="ir-wrap rc-wrap">
+      <div class="rc-wrap">
         <header class="rc-header">
-{{BACK_LINK}}
-          <h{{LEVEL}} id="rc-title">{{HEADING}}</h{{LEVEL}}>
-          <p>{{INTRO}}</p>
+          <a class="rc-parent" href="/ir-tools/"><span class="ir-launch-arrow" aria-hidden="true"></span>{{BACK}}</a>
+          <h1 id="rc-title">{{HEADING}}</h1>
         </header>
-        <form class="rc-filter" role="search" aria-label="訂正事例を検索" hidden>
-          <div class="rc-query">
-            <label for="rc-query">キーワード</label>
-            <input type="search" id="rc-query" placeholder="社名、用語、金額など" autocomplete="off">
-          </div>
-          <div class="rc-select">
-            <label for="rc-category">訂正の種類</label>
-            <select id="rc-category">
-              <option value="">すべて</option>
-{{CATEGORIES}}
-            </select>
-          </div>
-          <div class="rc-select">
-            <label for="rc-document">資料種別</label>
-            <select id="rc-document">
-              <option value="">すべて</option>
-{{DOCUMENTS}}
-            </select>
-          </div>
-          <button type="reset">クリア</button>
+        <form class="rc-search" role="search" hidden>
+          <label class="ir-sr-only" for="rc-query">{{SEARCH}}</label>
+          <input type="search" id="rc-query" placeholder="{{SEARCH}}" autocomplete="off">
         </form>
-        <p class="rc-count" role="status" id="rc-count" data-format="{{COUNT_FORMAT}}">{{COUNT}}</p>
-        <p class="rc-empty" hidden>該当する事例はありません。</p>
-        <div class="rc-grid" id="rc-results">
+        <p class="rc-empty" role="status" hidden>{{EMPTY}}</p>
+        <div class="rc-grid" id="rc-results" data-page-size="{{PAGE_SIZE}}">
 {{CARDS}}
         </div>
-        <button class="rc-more" id="rc-more" type="button" hidden>さらに表示</button>
-        <details class="rc-checks">
-          <summary>公表前の確認項目</summary>
-          <ul>
-{{CHECKS}}
-          </ul>
-        </details>
-        <p class="rc-scope">{{SCOPE}}</p>
+        <button class="rc-more" id="rc-more" type="button" aria-controls="rc-results" hidden>{{MORE}}</button>
       </div>
     </section>

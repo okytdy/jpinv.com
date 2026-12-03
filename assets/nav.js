@@ -122,11 +122,16 @@
         { ja: "沿革",           en: "History",                  jaHref: "/%E6%B2%BF%E9%9D%A9/", enHref: "/en/history/" },
         { ja: "お問い合わせ",   en: "Contact",                  jaHref: CONTACT.jaHref, enHref: CONTACT.enHref }
       ] },
+  /* IR-TOOLS-FOOTER-START */
     { head: { ja: "海外IRツール集", en: "IR Tools", jaHref: "/ir-tools/", enHref: "/en/ir-tools/" }, items: [
-        { ja: "決算短信の無料英訳", en: "Free earnings release translation", jaHref: "https://tools.jpinv.com/ir-english-check/?source=website-ja-home&mode=translate", enHref: "https://tools.jpinv.com/ir-english-check/?mode=translate" },
-        { ja: "IR英訳の無料チェック", en: "Free IR translation check", jaHref: "https://tools.jpinv.com/ir-english-check/?source=website-ja-home&mode=edit", enHref: "https://tools.jpinv.com/ir-english-check/?mode=edit" },
-        { ja: "IR用語集の無料作成", en: "Free IR glossary builder", jaHref: "/ir-tools/glossary/", enHref: "/en/ir-tools/glossary/" }
+        { ja: "決算短信の英訳", en: "Earnings Release Translation", jaHref: "https://tools.jpinv.com/ir-english-check/?source=website-ja-home&mode=translate", enHref: "https://tools.jpinv.com/ir-english-check/?mode=translate" },
+        { ja: "和文・英文の照合", en: "Japanese–English Comparison", jaHref: "https://tools.jpinv.com/ir-english-check/bilingual-check/", enHref: "https://tools.jpinv.com/ir-english-check/en/bilingual-check/" },
+        { ja: "決算説明資料の英訳", en: "Earnings Presentation Translation", jaHref: "https://tools.jpinv.com/ir-english-check/presentation/", enHref: "https://tools.jpinv.com/ir-english-check/en/presentation/" },
+        { ja: "海外投資家面談の想定Q&A", en: "Investor Meeting Q&A", jaHref: "https://tools.jpinv.com/ir-english-check/investor-qa/", enHref: "https://tools.jpinv.com/ir-english-check/en/investor-qa/" },
+        { ja: "対訳用語集の作成", en: "Bilingual Glossary", jaHref: "/ir-tools/glossary/", enHref: "/en/ir-tools/glossary/" },
+        { ja: "英文開示の修正", en: "English Disclosure Revision", jaHref: "https://tools.jpinv.com/ir-english-check/?source=website-ja-home&mode=edit", enHref: "https://tools.jpinv.com/ir-english-check/?mode=edit" }
       ] }
+  /* IR-TOOLS-FOOTER-END */
   ];
 
   var FOOTER_LINKS = [
