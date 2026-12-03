@@ -19,8 +19,9 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600&amp;family=Noto+Serif+JP:wght@400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&amp;family=Noto+Serif+JP:wght@400&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/ir-tools.css?v=d551c40774">
+  <link rel="stylesheet" href="/assets/ir-workflow.css?v=30538d0c5199">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"IR用語集の無料作成","description":"同じIR資料の日英版から用語候補を抽出します。採用する訳語を確認し、用語集をCSVで保存できます。","url":"https://jpinv.com/ir-tools/glossary/","inLanguage":"ja","isAccessibleForFree":true}</script>
 </head>
 <body>
@@ -29,14 +30,37 @@
       <div class="ir-wrap">
         <a class="ir-reference-link" href="/ir-tools/">海外IRツール集</a>
         <h1 id="ir-title">IR用語集の無料作成</h1>
-        <p>同じIR資料の日英版から用語候補を抽出します。採用する訳語を確認し、用語集をCSVで保存できます。</p>
-        <p class="ir-note">資料はお使いのブラウザ内で処理します。</p>
       </div>
     </section>
     <div class="ir-wrap ir-glossary">
+      <!-- IR-WORKFLOW-START -->
+      <ol class="ir-flow" role="list" data-workflow="glossary">
+          <li>
+            <span class="ir-flow-count" aria-hidden="true">1</span>
+            <span class="ir-flow-art" data-art="pair" aria-hidden="true"><i></i></span>
+            <span class="ir-flow-label">同じ版の日英資料を選択</span>
+          </li>
+          <li>
+            <span class="ir-flow-count" aria-hidden="true">2</span>
+            <span class="ir-flow-art" data-art="run" aria-hidden="true"><i></i></span>
+            <span class="ir-flow-label">用語候補を抽出</span>
+          </li>
+          <li>
+            <span class="ir-flow-count" aria-hidden="true">3</span>
+            <span class="ir-flow-art" data-art="select" aria-hidden="true"><i></i></span>
+            <span class="ir-flow-label">収録用語を選択</span>
+          </li>
+          <li>
+            <span class="ir-flow-count" aria-hidden="true">4</span>
+            <span class="ir-flow-art" data-art="save" aria-hidden="true"><i></i></span>
+            <span class="ir-flow-label">CSVで保存</span>
+          </li>
+        </ol>
+      <!-- IR-WORKFLOW-END -->
       <form id="glossary-decks">
         <h2>日英のIR資料を選ぶ</h2>
         <p class="ir-glossary-status" id="glossary-deck-help">同じ版の公表済み資料を選んでください。PPTXまたは文字を選択できるPDFに対応しています（各50MB・120ページまで）。</p>
+        <p class="ir-glossary-status">資料はお使いのブラウザ内で処理します。</p>
         <div class="ir-glossary-files">
           <div>
             <label for="glossary-ja-file">日本語版</label>

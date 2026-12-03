@@ -19,8 +19,9 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600&amp;family=Noto+Serif+JP:wght@400&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&amp;family=Noto+Serif+JP:wght@400&amp;display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/assets/ir-tools.css?v=d551c40774">
+  <link rel="stylesheet" href="/assets/ir-workflow.css?v=30538d0c5199">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Free IR glossary builder","description":"Choose the Japanese and English versions of a published IR deck, review the terms and download a glossary CSV.","url":"https://jpinv.com/en/ir-tools/glossary/","inLanguage":"en","isAccessibleForFree":true}</script>
 </head>
 <body>
@@ -29,14 +30,37 @@
       <div class="ir-wrap">
         <a class="ir-reference-link" href="/en/ir-tools/">Free IR Tools</a>
         <h1 id="ir-title">Free IR glossary builder</h1>
-        <p>Choose the Japanese and English versions of a published IR deck, review the terms and download a glossary CSV.</p>
-        <p class="ir-note">Your files are processed in your browser.</p>
       </div>
     </section>
     <div class="ir-wrap ir-glossary">
+      <!-- IR-WORKFLOW-START -->
+      <ol class="ir-flow" role="list" data-workflow="glossary">
+          <li>
+            <span class="ir-flow-count" aria-hidden="true">1</span>
+            <span class="ir-flow-art" data-art="pair" aria-hidden="true"><i></i></span>
+            <span class="ir-flow-label">Select same-version JP/EN documents</span>
+          </li>
+          <li>
+            <span class="ir-flow-count" aria-hidden="true">2</span>
+            <span class="ir-flow-art" data-art="run" aria-hidden="true"><i></i></span>
+            <span class="ir-flow-label">Extract term candidates</span>
+          </li>
+          <li>
+            <span class="ir-flow-count" aria-hidden="true">3</span>
+            <span class="ir-flow-art" data-art="select" aria-hidden="true"><i></i></span>
+            <span class="ir-flow-label">Select terms to include</span>
+          </li>
+          <li>
+            <span class="ir-flow-count" aria-hidden="true">4</span>
+            <span class="ir-flow-art" data-art="save" aria-hidden="true"><i></i></span>
+            <span class="ir-flow-label">Save as CSV</span>
+          </li>
+        </ol>
+      <!-- IR-WORKFLOW-END -->
       <form id="glossary-decks">
         <h2>Choose your Japanese and English decks</h2>
         <p class="ir-glossary-status" id="glossary-deck-help">Choose the published versions of the same deck. Use PowerPoint (PPTX) or a PDF with selectable text, up to 50 MB and 120 pages per file.</p>
+        <p class="ir-glossary-status">Your files are processed in your browser.</p>
         <div class="ir-glossary-files">
           <div>
             <label for="glossary-ja-file">Japanese deck</label>

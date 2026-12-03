@@ -20,4 +20,5 @@ jobs:
       - run: npm run check:english-parity
       - run: npm run check:indexing
       - run: node tools/build-ir-tools-dashboard.mjs --check
+      - run: node tools/build-ir-glossary-workflow.mjs --check
       - run: python3 tools/build-ir-corrections.py --check
