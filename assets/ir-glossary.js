@@ -1,4 +1,4 @@
-import {extractDeckGlossary} from './ir-glossary-engine.mjs';
+import {extractDeckGlossary} from './ir-glossary-engine.mjs?v=38aad4dd8290';
 
 const ja = document.documentElement.lang === 'ja';
 const copy = ja ? {
@@ -294,8 +294,8 @@ function sampleDecks() {
     blocks: terms.map((text, index) => ({text, x: 0.17, y: 0.23 + index * 0.12, width: 0.33}))
   }];
   return [
-    page(['運用支援クラウド', '契約更新率', '売上高', '営業利益', '2026 Q2 1,250 18.7%']),
-    page(['Operations Support Cloud', 'Contract Renewal Rate', 'Net sales', 'Operating profit', '2026 Q2 1,250 18.7%'])
+    page(['日本基準', '運用支援クラウド', '契約更新率', '売上高', '営業利益', '2026 Q2 1,250 18.7%']),
+    page(['Japanese GAAP', 'Operations Support Cloud', 'Contract Renewal Rate', 'Net sales', 'Operating profit', '2026 Q2 1,250 18.7%'])
   ];
 }
 

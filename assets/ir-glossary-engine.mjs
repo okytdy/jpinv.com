@@ -16,10 +16,11 @@ function anchors(text) {
   ]);
 }
 
-function pageData(document) {
+function pageData(document, lane) {
   return document.map(page => {
-    const text = page.blocks.map(block => block.text).join('\n');
-    return { ...page, text, anchors: anchors(text), density: page.blocks.filter(block => block.y !== null).length };
+    const blocks = page.blocks.map((block, index) => ({...block, id: `${lane}${page.page}.${index + 1}`}));
+    const text = blocks.map(block => block.text).join('\n');
+    return { ...page, blocks, text, anchors: anchors(text), density: blocks.filter(block => block.y !== null).length };
   });
 }
 
@@ -121,6 +122,11 @@ function positionScore(source, target, sourceNumbers, targetNumbers) {
   if (dy > 0.032 || dx > 0.10) return null;
   let equalNumbers = 0;
   for (const token of sourceNumbers) if (targetNumbers.has(token)) equalNumbers++;
+  // A row with actual figures on both sides needs some numerical corroboration.
+  // Otherwise matching geometry alone can pair neighboring but distinct metrics.
+  const numeric = tokens => [...tokens].some(token => /^\d/.test(token));
+  if (numeric(sourceNumbers) && numeric(targetNumbers) &&
+      ![...sourceNumbers].some(token => /^\d/.test(token) && targetNumbers.has(token))) return null;
   const score = 0.26 - 3.5 * dy - 1.55 * dx + Math.min(equalNumbers, 2) * 0.07;
   return {score, equalNumbers};
 }
@@ -149,17 +155,22 @@ function escapeRegExp(text) {
   return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
 
-function observedReference(source, target, reference) {
+function observedReference(source, target, reference, alignedLabels, anchored) {
   const jaBlocks = source.blocks.map(block => [block, compactJapanese(block.text)]);
   const enBlocks = target.blocks.map(block => [block, foldEnglish(block.text)]);
   return reference.flatMap(({ja, pattern}) => {
-    const jp = jaBlocks.find(([, folded]) => folded === ja) ?? jaBlocks.find(([, folded]) => folded.includes(ja));
-    if (!jp) return [];
-    const en = enBlocks.find(([, folded]) => pattern.test(folded));
-    if (!en) return [];
-    const match = en[0].text.match(pattern);
-    if (!match || !match[0]) return [];
-    return [{ja: jp[0], en: en[0], japanese: ja, english: match[0], method: 'reference', score: 0.32}];
+    const jp = jaBlocks.filter(([, folded]) => folded === ja ||
+      (ja.length >= 3 && folded.includes(ja)));
+    const en = enBlocks.filter(([, folded]) => pattern.test(folded));
+    const confirmed = alignedLabels.find(pair =>
+      jp.some(([block]) => block.id === pair.ja.id) &&
+      en.some(([block]) => block.id === pair.en.id));
+    if (!confirmed) return [];
+    const match = confirmed.en.text.match(pattern);
+    if (!match?.[0]) return [];
+    const exact = anchored && compactJapanese(confirmed.ja.text) === ja &&
+      foldEnglish(confirmed.en.text) === foldEnglish(match[0]);
+    return [{...confirmed, japanese: ja, english: match[0], method: 'reference', exact, score: Math.max(0.32, confirmed.score)}];
   });
 }
 
@@ -171,11 +182,14 @@ function languageScore(pages) {
 }
 
 export function extractDeckGlossary(japaneseDeck, englishDeck, dictionary) {
-  const japanese = pageData(japaneseDeck), english = pageData(englishDeck);
+  const japanese = pageData(japaneseDeck, 'J'), english = pageData(englishDeck, 'E');
   const sourceLanguage = languageScore(japanese), targetLanguage = languageScore(english);
   if (sourceLanguage.japanese < 6 || targetLanguage.english < 10 || targetLanguage.japanese > targetLanguage.english) throw new Error('languages');
   const {aligned, confirmed} = alignPages(japanese, english);
-  const reference = dictionary.map(([ja, en]) => ({
+  const text = japanese.slice(0, 3).map(page => page.text).join('\n');
+  const basis = /国際会計基準|\bIFRS\b/i.test(text) ? 'IFRS' : /日本基準|Japanese GAAP/i.test(text) ? 'JGAAP' : null;
+  const reference = dictionary.filter(([, , frameworks]) => !frameworks ||
+    frameworks.includes('common') || frameworks.includes(basis)).map(([ja, en]) => ({
     ja: compactJapanese(ja),
     pattern: new RegExp('(?<![A-Za-z0-9])' + escapeRegExp(en.trim()).replace(/\s+/g, '\\s+') + '(?![A-Za-z0-9])', 'i')
   }));
@@ -183,17 +197,19 @@ export function extractDeckGlossary(japaneseDeck, englishDeck, dictionary) {
   const byTerm = new Map();
   for (const [j, e, anchored] of aligned) {
     const source = japanese[j], target = english[e];
-    const pairs = [...observedReference(source, target, reference), ...geometryPairs(source, target, anchored)];
+    const labelPairs = geometryPairs(source, target, anchored);
+    const pairs = [...observedReference(source, target, reference, labelPairs, anchored), ...labelPairs];
     for (const pair of pairs) {
       const ja = pair.japanese ?? pair.ja.text, en = pair.english ?? pair.en.text;
       const jpKey = compactJapanese(ja), enKey = foldEnglish(en);
       const key = jpKey + '\0' + enKey;
       const evidence = {
         jaPage: source.page, enPage: target.page,
-        ja: pair.ja.text, en: pair.en.text, method: pair.method
+        ja: pair.ja.text, en: pair.en.text, method: pair.method,
+        jaId: pair.ja.id, enId: pair.en.id,
       };
       if (!results.has(key)) {
-        const entry = {ja, en, score: 0, reference: false, strong: false, sources: []};
+        const entry = {ja, en, score: 0, reference: false, confirmedReference: false, strong: false, sources: []};
         results.set(key, entry);
         if (!byTerm.has(jpKey)) byTerm.set(jpKey, []);
         byTerm.get(jpKey).push(entry);
@@ -204,6 +220,7 @@ export function extractDeckGlossary(japaneseDeck, englishDeck, dictionary) {
       else if (entry.sources[prior].method === 'layout') entry.sources[prior] = evidence;
       entry.strong ||= pair.method === 'reference' || pair.method === 'figures';
       entry.reference ||= pair.method === 'reference';
+      entry.confirmedReference ||= pair.exact === true;
       entry.score = Math.max(entry.score, pair.score);
     }
   }
@@ -211,7 +228,7 @@ export function extractDeckGlossary(japaneseDeck, englishDeck, dictionary) {
   const candidates = [];
   for (const entries of byTerm.values()) {
     for (const entry of entries) {
-      const selected = entries.length === 1 && entry.reference;
+      const selected = entries.length === 1 && entry.confirmedReference;
       candidates.push({...entry, selected, conflict: entries.length > 1});
     }
   }
