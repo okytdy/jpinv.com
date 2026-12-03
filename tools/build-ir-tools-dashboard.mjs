@@ -33,6 +33,7 @@ function verifyLabels(labels, keys, context, allowEmpty = []) {
 if (!copy.ja || !copy.en || Object.keys(copy).length !== 2) throw new Error("Both dashboard languages are required");
 for (const [lang, labels] of Object.entries(copy)) {
   verifyLabels({ title: labels.title, description: labels.description }, ["title", "description"], lang);
+  verifyLabels(labels.timing, ["full", "short"], lang + ".timing");
   verifyLabels(labels.archive, ["link", "title", "search", "more", "empty", "sources", "back"], lang + ".archive");
   for (const { key } of irTools) verifyLabels(labels.tools[key], ["title", "cue"], lang + "." + key, ["cue"]);
 }
@@ -50,13 +51,15 @@ output("assets/nav.js", nav);
 
 function card(tool, lang) {
   const label = copy[lang].tools[tool.key];
+  const timing = tool.key === "glossary" ? "" : copy[lang].timing[tool.key === "release" ? "full" : "short"];
   const titleId = `ir-tool-${tool.key}`;
-  const description = label.cue ? ` aria-describedby="${titleId}-cue"` : "";
+  const descriptionIds = [label.cue && `${titleId}-cue`, timing && `${titleId}-time`].filter(Boolean);
+  const description = descriptionIds.length ? ` aria-describedby="${descriptionIds.join(" ")}"` : "";
   return `        <li>
           <a class="ir-app" data-tool="${tool.key}" href="${encode(tool[lang])}" aria-labelledby="${titleId}"${description}>
             <span class="ir-icon" aria-hidden="true"><i></i></span>
             <span class="ir-app-title" id="${titleId}">${encode(label.title)}</span>${label.cue ? `\n            <span class="ir-app-cue" id="${titleId}-cue">${encode(label.cue)}</span>` : ""}
-            <span class="ir-launch-arrow" aria-hidden="true"></span>
+${timing ? `            <span class="ir-app-time" id="${titleId}-time">${encode(timing)}</span>\n` : ""}            <span class="ir-launch-arrow" aria-hidden="true"></span>
           </a>
         </li>`;
 }
