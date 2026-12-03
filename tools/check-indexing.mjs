@@ -52,6 +52,7 @@ const irToolCollections = new Map(["/ir-tools/", "/en/ir-tools/"].map((route) =>
   return [route, [`${worker}?${tracking}mode=translate`, `${worker}?${tracking}mode=edit`, `${route}glossary/`]];
 }));
 const glossaryParents = new Map([...irToolCollections].map(([parent, links]) => [links[2], parent]));
+const expandedIrLinks = ["presentation/", "bilingual-check/", "investor-qa/"];
 const legacyIrRoutes = new Map([
   ["/governance/", "/ir-tools/"],
   ["/en/governance/", "/en/ir-tools/"],
@@ -87,7 +88,9 @@ for (const file of htmlFiles) {
   const approvedTools = irToolCollections.get(sourceRoute);
   if (approvedTools) {
     const embedded = sourceRoute === inlineCasebook;
-    const expected = embedded ? approvedTools : [...approvedTools, casebook];
+    const localePrefix = sourceRoute.startsWith("/en/") ? "en/" : "";
+    const expected = [...approvedTools, ...expandedIrLinks.map((route) => worker + localePrefix + route)];
+    if (!embedded) expected.push(casebook);
     const embeddedHtml = embedded ? body.match(/<!-- JII-IR-CASEBOOK-START -->([\s\S]*?)<!-- JII-IR-CASEBOOK-END -->/)?.[1] : "";
     const inlineLinks = [...(embeddedHtml ?? "").matchAll(/<a\b[^>]*\bhref="([^"]+)"/g)].map((match) => match[1]);
     if (embedded && (!embeddedHtml?.includes('id="correction-examples"') || !inlineLinks.some((href) => tdnetPage.test(href)))) {
@@ -95,7 +98,7 @@ for (const file of htmlFiles) {
     }
     const links = targets.filter((target) => !inlineLinks.includes(target)).map((target) => target.replaceAll("&amp;", "&"));
     if (links.length !== expected.length || expected.some((target) => !links.includes(target))) {
-      report("IR tools page must link to the three tools and surface the casebook", source, links.join(", "));
+      report("IR tools page must link to each approved tool and surface the casebook", source, links.join(", "));
     }
     for (const href of inlineLinks) {
       if (!href.startsWith("#") && !tdnetPage.test(href)) report("Embedded casebook link must cite an exact TDnet PDF page", source, href);
