@@ -1,31 +1,5 @@
-.pricing-page main {
-  --price-line: #dce1e7;
-  --price-paper: #f7f6f2;
-  --price-accent: #806129;
-}
-
-.pricing-page #top {
-  padding: calc(var(--nav-h) + clamp(29px, 5vw, 62px)) 0 clamp(30px, 5vw, 62px);
-  background: var(--price-paper);
-}
-
-.pricing-page #top h1 {
-  margin: 0 0 5px;
-  color: var(--ink);
-  font: 400 clamp(30px, 4vw, 45px)/1.28 var(--serif);
-}
-
-.pricing-page main :is(a, summary, input, select, textarea, button):focus-visible {
-  outline: 2px solid var(--price-accent);
-  outline-offset: 3px;
-}
-
 .pricing-page main [hidden] {
   display: none !important;
-}
-
-.price-header {
-  margin-bottom: clamp(18px, 3vw, 30px);
 }
 
 .price-fineprint {
@@ -40,27 +14,8 @@
   gap: 16px;
 }
 
-.price-card {
-  min-width: 0;
-  padding: clamp(15px, 2.6vw, 30px);
-  background: #fff;
-  border: 1px solid var(--price-line);
-  border-top: 2px solid var(--ink-soft);
-}
-
-.price-card h2,
-.price-contact h2 {
-  color: var(--ink);
-  font: 400 clamp(20px, 2.5vw, 28px)/1.45 var(--serif);
-  text-wrap: pretty;
-}
-
-.price-card h2 {
-  margin-bottom: 10px;
-}
-
 .price-rates {
-  border-top: 1px solid var(--price-line);
+  border-top: 1px solid var(--offer-line);
 }
 
 .price-rates > div {
@@ -69,7 +24,7 @@
   align-items: center;
   gap: 7px 13px;
   padding: 10px 0;
-  border-bottom: 1px solid var(--price-line);
+  border-bottom: 1px solid var(--offer-line);
 }
 
 .price-rates dt {
@@ -119,7 +74,10 @@
   margin-top: 12px;
 }
 
-.price-inline-link,
+.price-card .price-rush {
+  margin-top: 3px;
+}
+
 .price-calculator summary {
   display: inline-flex;
   min-height: 44px;
@@ -129,14 +87,13 @@
   font-size: .91rem;
 }
 
-.price-inline-link:hover,
 .price-calculator summary:hover {
-  color: var(--price-accent);
+  color: var(--offer-accent);
 }
 
 .price-calculator {
   margin-top: 1px;
-  border-top: 1px solid var(--price-line);
+  border-top: 1px solid var(--offer-line);
 }
 
 .price-calculator summary {
@@ -146,7 +103,7 @@
 }
 
 .price-calculator summary::marker {
-  color: var(--price-accent);
+  color: var(--offer-accent);
 }
 
 .quote-fields {
@@ -312,7 +269,7 @@
 .price-attached-estimate,
 .price-success {
   padding: 10px 13px;
-  border: 1px solid var(--price-line);
+  border: 1px solid var(--offer-line);
   background: var(--bg-soft);
   color: var(--ink);
 }
@@ -341,10 +298,6 @@
 }
 
 @media (max-width: 520px) {
-  .pricing-page #top {
-    padding-top: calc(var(--nav-h) + 17px);
-  }
-
   .price-form-grid {
     grid-template-columns: minmax(0, 1fr);
   }

@@ -31,7 +31,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;500&family=Noto+Sans+JP:wght@300;400;500&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css?v=20260831c">
-<link rel="stylesheet" href="/assets/pricing.css?v=20261210b">
+<link rel="stylesheet" href="/assets/offer.css?v=20261210">
+<link rel="stylesheet" href="/assets/pricing.css?v=20261210c">
 <script src="/assets/locale-switcher.js" defer></script>
 
 <script type="application/ld+json">
@@ -44,25 +45,26 @@
   "inLanguage": "ja"
 }
 </script></head>
-<body class="pricing-page">
+<body class="offer-page pricing-page">
 <a class="skip-link" href="#main-content">本文へ移動</a>
 <main id="main-content" tabindex="-1">
   <section id="top" aria-labelledby="price-page-title">
     <div class="wrap">
-      <header class="price-header">
+      <header class="offer-heading">
         <h1 id="price-page-title">IR翻訳・通訳の料金</h1>
         <p class="price-fineprint">表示価格は税別です。正式料金は作業範囲・納期・納品形式に応じてお見積もりします。</p>
       </header>
       <div class="price-grid">
-        <article class="price-card" id="translation-rate" aria-labelledby="translation-title">
+        <article class="offer-card price-card" id="translation-rate" aria-labelledby="translation-title">
           <h2 id="translation-title">翻訳料金</h2>
           <dl class="price-rates">
-          <div><dt>英訳：決算短信・適時開示</dt><dd><span class="price-rate-amount">6〜9円</span><span class="price-rate-unit">／日本語1文字</span></dd></div>
+          <div><dt>英訳：決算短信・適時開示資料</dt><dd><span class="price-rate-amount">6〜9円</span><span class="price-rate-unit">／日本語1文字</span></dd></div>
           <div><dt>英訳：統合報告書・有価証券報告書・中期経営計画</dt><dd><span class="price-rate-amount">10〜14円</span><span class="price-rate-unit">／日本語1文字</span></dd></div>
           <div><dt>和訳：IR資料</dt><dd><span class="price-rate-amount">12〜22円</span><span class="price-rate-unit">／英語1語</span></dd></div>
           </dl>
-          <p class="price-example">例：決算短信5,000字の英訳は30,000〜45,000円。 特急料金が加わる場合があります。</p>
-          <a class="price-inline-link" href="#contact" data-rfq-service="translation" data-rfq-source="pricing_translation">見積もりを依頼する</a>
+          <p class="price-example">例：原文が5,000字の決算短信を英訳する場合、通常料金は30,000〜45,000円です。</p>
+          <p class="price-fineprint price-rush">特急翻訳の料金は通常料金の20％増しです。</p>
+          <a class="offer-link" href="#contact" data-rfq-service="translation" data-rfq-source="pricing_translation">見積もりを依頼する</a>
           <details class="price-calculator" id="instant-quote" hidden>
             <summary>翻訳料金を計算する</summary>
             <div class="quote-fields">
@@ -82,30 +84,30 @@
                 </div>
               </div>
             </div>
-            <label class="quote-estimate-label" for="quote-result">概算料金（税別）</label>
-            <output class="quote-result" id="quote-result" for="quote-direction quote-document quote-count" aria-live="polite" data-empty="原文の分量を入力してください" data-tax="概算料金（税別）">原文の分量を入力してください</output>
-            <a class="price-inline-link" id="quote-cta" href="#contact" hidden>この条件で見積もりを依頼する</a>
+            <label class="quote-estimate-label" for="quote-result">通常料金の目安</label>
+            <output class="quote-result" id="quote-result" for="quote-direction quote-document quote-count" aria-live="polite" data-empty="原文の分量を入力してください。" data-tax="通常料金の目安">原文の分量を入力してください。</output>
+            <a class="offer-link" id="quote-cta" href="#contact" hidden>この条件で見積もりを依頼する</a>
           </details>
         </article>
-        <article class="price-card" id="interpretation-rate" aria-labelledby="interpretation-title">
+        <article class="offer-card price-card" id="interpretation-rate" aria-labelledby="interpretation-title">
           <h2 id="interpretation-title">投資家面談の通訳</h2>
           <dl class="price-rates">
           <div class="price-booking"><dt><a href="#contact" data-rfq-service="interpretation" data-rfq-source="pricing_interpretation" data-rfq-context="半日（3時間以内） · 50,000円〜" aria-describedby="interpreting-rate-0">半日（3時間以内）</a></dt><dd id="interpreting-rate-0">50,000円〜</dd></div>
           <div class="price-booking"><dt><a href="#contact" data-rfq-service="interpretation" data-rfq-source="pricing_interpretation" data-rfq-context="1日（8時間以内） · 80,000円〜" aria-describedby="interpreting-rate-1">1日（8時間以内）</a></dt><dd id="interpreting-rate-1">80,000円〜</dd></div>
           </dl>
-          <p class="price-fineprint">逐次通訳者1名の料金です。事前の資料・想定問答の確認を含みます。国内交通費・延長料金は別途お見積もりします。</p>
+          <p class="price-fineprint">通訳者1名による逐次通訳の料金です。資料・想定問答の事前確認を含み、国内交通費・延長料金は別途お見積もりします。</p>
         </article>
       </div>
       <div class="price-plans" id="plans">
-        <a class="price-inline-link" href="#contact" data-rfq-service="ongoing" data-rfq-source="pricing_support">継続翻訳・英文レビュー・IR相談</a>
+        <a class="offer-link" href="#contact" data-rfq-service="ongoing" data-rfq-source="pricing_support">継続翻訳・英文レビュー・IR相談</a>
         <p class="price-fineprint">内容に応じてお見積もりします。</p>
       </div>
     </div>
   </section>
   <section class="price-contact" id="contact" aria-labelledby="price-contact-title">
     <div class="wrap"><div class="price-contact-inner">
-      <h2 id="price-contact-title" tabindex="-1">お見積もりのご依頼</h2>
-      <p class="price-fineprint">分量や日程が未定でもご相談ください。通常1営業日以内にご連絡します。</p>
+      <h2 class="offer-section-title" id="price-contact-title" tabindex="-1">お見積もりのご依頼</h2>
+      <p class="price-fineprint">資料の分量や納期、面談日が未定でもご相談ください。通常1営業日以内にご連絡します。</p>
       <div class="price-success" id="form-success" tabindex="-1" hidden>
         <h3>お見積もり依頼を受け付けました</h3>
         <p>内容を確認し、通常1営業日以内にご連絡します。</p>
@@ -138,9 +140,9 @@
             </select>
           </div>
           <div class="price-form-field price-form-full">
-            <label for="message">ご依頼内容</label>
-            <textarea id="message" name="message" rows="3" placeholder="資料の種類・分量・希望納期、または面談日時・所要時間など" aria-describedby="message-help" required></textarea>
-            <p class="price-fineprint" id="message-help">未公表情報は記載せず、NDA締結後にお送りください。</p>
+            <label for="message">ご相談内容</label>
+            <textarea id="message" name="message" rows="3" placeholder="資料名・分量・希望納期、または面談の日時・所要時間など" aria-describedby="message-help" required></textarea>
+            <p class="price-fineprint" id="message-help">未公表情報はフォームに記載せず、秘密保持契約（NDA）締結後にお送りください。</p>
           </div>
         </div>
         <p class="price-attached-estimate" id="attached-estimate" aria-live="polite" hidden></p>
