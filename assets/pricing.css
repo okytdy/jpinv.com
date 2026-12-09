@@ -20,7 +20,7 @@
   outline-offset: 3px;
 }
 
-.pricing-page main :is([hidden], .price-calculator[hidden]) {
+.pricing-page main [hidden] {
   display: none !important;
 }
 
@@ -77,6 +77,7 @@
   font-size: .9rem;
   line-height: 1.55;
   overflow-wrap: break-word;
+  text-wrap: pretty;
 }
 
 .price-rates dd {
@@ -340,14 +341,25 @@
 }
 
 @media (max-width: 520px) {
+  .pricing-page #top {
+    padding-top: calc(var(--nav-h) + 17px);
+  }
+
   .price-form-grid {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .price-rates dd {
-    max-width: 14ch;
+  .price-rate-amount,
+  .price-rate-unit {
+    display: block;
+    white-space: nowrap;
   }
 
+  .price-rate-unit {
+    color: var(--text-mid);
+    font-size: .76rem;
+    font-weight: 400;
+  }
 }
 
 @media (max-width: 360px) {
@@ -357,7 +369,6 @@
   }
 
   .price-rates dd {
-    max-width: none;
     text-align: left;
   }
 }
