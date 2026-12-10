@@ -3,8 +3,10 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 
 export function sourceHash(value) {
-  // Navigation cache versions and line-ending conventions do not change copy.
-  const stable = value.replaceAll('\r\n', '\n').replace(/(assets\/(?:nav\.js|hero\.js|hero\.css)\?v=)[0-9a-zA-Z]+/g, '$1');
+  // Cache versions for shared assets and line endings do not change copy.
+  const stable = value.replaceAll('\r\n', '\n')
+    .replace(/(assets\/(?:nav\.js|hero\.js|hero\.css)\?v=)[0-9a-zA-Z]+/g, '$1')
+    .replace(/(\bhref\s*=\s*["']\/(?:favicon(?:-\d+x\d+)?\.(?:ico|png|svg)|apple-touch-icon\.png|site\.webmanifest))\?v=\d{8}(?=["'])/g, '$1');
   return crypto.createHash('sha256').update(stable).digest('hex');
 }
 
