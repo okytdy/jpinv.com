@@ -18,9 +18,11 @@ and every page points at a URL that has never been requested before.
 
     python3 tools/bump_nav_version.py
 
-Run it after ANY edit to assets/nav.js, before committing.
+Run it after ANY edit to assets/nav.js, before committing. A path-limited
+run also includes the published forecast overviews from the model catalog.
 """
 import hashlib
+import json
 import os
 import re
 import sys
@@ -52,32 +54,44 @@ def walk_site():
                 yield os.path.join(base, name)
 
 
+def asset_version(name):
+    path = os.path.join(ROOT, "assets", name)
+    with open(path, encoding="utf-8") as source:
+        # Strip embedded asset versions so version changes cannot feed back
+        # into the hash. Keep each asset's cache key independent.
+        stable = PATTERN.sub(r"\1", source.read())
+    return hashlib.sha256(stable.encode("utf-8")).hexdigest()[:10]
+
+
+def published_forecast_pages():
+    # The model catalog also covers live pages excluded from the sitemap.
+    catalog_path = os.path.join(ROOT, "en", "models", "model-index.json")
+    with open(catalog_path, encoding="utf-8") as catalog:
+        return {
+            os.path.join(ROOT, model["overview_url"].strip("/"), "index.html")
+            for model in json.load(catalog)["models"]
+        }
+
+
 def main():
     if not os.path.exists(NAV):
         sys.exit("assets/nav.js not found")
-    # Hash every versioned asset together, with any version strings stripped
-    # out first, so that a version written into a file's own header comment
-    # cannot change the hash and send this into a loop where every run
-    # produces a different answer. One shared version keeps it simple: edit
-    # any of them and every page picks up all of them.
-    # One hash PER ASSET, not one shared hash. A shared hash meant that editing
-    # hero.css — which only the two homepages load — changed the version on all
-    # 400 pages, producing a 400-file diff for a two-file change. Git churn on
-    # that scale is what turned a stash/pop into 382 conflicts on August 3, 2026.
-    version = {}
-    for name in VERSIONED:
-        p = os.path.join(ROOT, "assets", name)
-        if os.path.exists(p):
-            src = PATTERN.sub(r"\1", open(p, encoding="utf-8").read())
-            version[name] = hashlib.sha256(src.encode("utf-8")).hexdigest()[:10]
+
+    version = {
+        name: asset_version(name)
+        for name in VERSIONED
+        if os.path.exists(os.path.join(ROOT, "assets", name))
+    }
 
     roots = sys.argv[1:]
     changed = 0
     scanned = 0
     paths = list(walk_site()) + EXTERNAL
     if roots:
+        forecasts = {os.path.normpath(path) for path in published_forecast_pages()}
         paths = [p for p in paths
-                 if any(os.path.relpath(p, ROOT).replace(os.sep, "/").startswith(r) for r in roots)]
+                 if os.path.normpath(p) in forecasts
+                 or any(os.path.relpath(p, ROOT).replace(os.sep, "/").startswith(r) for r in roots)]
     for path in paths:
         if os.path.abspath(path) == os.path.abspath(NAV):
             continue

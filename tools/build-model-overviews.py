@@ -14,6 +14,8 @@ import json
 from datetime import date
 from bs4 import BeautifulSoup
 
+from bump_nav_version import asset_version
+
 ROOT = Path(__file__).resolve().parents[1]
 esc = lambda value: html.escape(str(value), quote=True)
 
@@ -29,6 +31,7 @@ def build(check=False):
     announcements = json.loads((ROOT / 'en/models/announcements.json').read_text('utf-8'))['models']
     assert set(summaries) == {m['ticker'] for m in catalog}, 'Every published model needs a summary'
     assert set(announcements) == set(summaries), 'Every model needs its next announcement'
+    nav_version = asset_version("nav.js")
     report = []
     for model in catalog:
         ticker = model['ticker']
@@ -75,7 +78,7 @@ def build(check=False):
 <section aria-labelledby="outlook" data-model-section="forecast"><h2 id="outlook">Forecast</h2><p class="caption">{esc(summary['caption'])}</p><div class="table-wrap" tabindex="0" role="region" aria-label="Annual base-case forecast">{annual}</div><p class="swipe">Swipe sideways to view all years →</p><p class="note">{esc(summary['forecast_notes'])}</p></section>
 <section aria-labelledby="assumptions" data-model-section="assumptions"><h2 id="assumptions">Key Assumptions</h2><ul class="assumption-summary">{bullets}</ul></section>
 <section aria-labelledby="downloads" data-model-section="downloads"><h2 id="downloads">Downloads</h2><a class="primary-download" href="{esc(model['full_model_url'])}" download><span>Download the complete model</span><span class="filetype">ZIP ↓</span></a><p class="download-caption">Model calculations, input data and supporting notes.</p><div class="download-options"><a href="{esc(model['annual_csv_url'])}" download>Annual forecasts · CSV</a><a href="{esc(summary['data_url'])}" download>Full dataset · JSON</a><a href="downloads/supporting_notes.txt" download>Supporting notes &amp; source links · TXT</a></div>{download_note}{related_html}</section>
-<footer><b>Japan Investor Interface</b><span>Dated estimates. Actual outcomes may differ.</span></footer></main><script src="/assets/nav.js?v=959a0fd822" defer></script></body></html>'''
+<footer><b>Japan Investor Interface</b><span>Dated estimates. Actual outcomes may differ.</span></footer></main><script src="/assets/nav.js?v={nav_version}" defer></script></body></html>'''
         if check:
             current = BeautifulSoup(page.read_text('utf-8'), 'html.parser')
             assert [x.get('data-model-section') for x in current.select('main > section')] == ['forecast', 'assumptions', 'downloads'], f'{ticker}: wrong reading order'
