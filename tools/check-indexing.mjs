@@ -159,6 +159,10 @@ for (const [legacy, target] of legacyIrRoutes) {
 const sitemapPath = path.join(root, "sitemap.xml");
 const sitemap = fs.readFileSync(sitemapPath, "utf8");
 const locations = Array.from(sitemap.matchAll(/<loc>([^<]+)<\/loc>/g), (match) => match[1]);
+const alternates = new Set(Array.from(
+  sitemap.matchAll(/<xhtml:link\b(?=[^>]*\brel=["']alternate["'])(?=[^>]*\bhref=["']([^"']+)["'])[^>]*>/gi),
+  (match) => match[1],
+));
 for (const route of [...irToolCollections.keys(), ...glossaryParents.keys(), casebook]) {
   if (!locations.includes(`https://jpinv.com${route}`)) report("IR tools route missing from sitemap", "sitemap.xml", route);
 }
@@ -167,25 +171,35 @@ for (const location of locations) {
     report("duplicate sitemap location", "sitemap.xml", location);
   }
 }
-for (const location of locations) {
-  const url = new URL(location);
+function checkSitemapTarget(location, kind) {
+  const url = URL.parse(location);
+  if (url?.origin !== "https://jpinv.com" || url.search || url.hash) {
+    report(`invalid ${kind} URL`, "sitemap.xml", location);
+    return;
+  }
   const targetFile = fileForPathname(url.pathname);
   if (!fileSet.has(targetFile)) {
-    report("sitemap target missing", "sitemap.xml", location);
-    continue;
+    report(`${kind} target missing`, "sitemap.xml", location);
+    return;
   }
   const file = path.join(root, ...targetFile.split("/"));
   const body = bodies.get(file) ?? fs.readFileSync(file, "utf8");
   if (/<meta[^>]+http-equiv=["']?refresh/i.test(body)) {
-    report("sitemap target redirects", "sitemap.xml", location);
+    report(`${kind} target redirects`, "sitemap.xml", location);
   }
-  if (/<meta[^>]+name=["']robots["'][^>]+noindex/i.test(body)) {
-    report("sitemap target is noindex", "sitemap.xml", location);
+  if (/<meta\b(?=[^>]*\bname=["'](?:robots|googlebot)["'])(?=[^>]*\bcontent=["'][^"']*\bnoindex\b)[^>]*>/i.test(body)) {
+    report(`${kind} target is noindex`, "sitemap.xml", location);
   }
   const canonical = body.match(/<link(?=[^>]*\brel=["']canonical["'])(?=[^>]*\bhref=["']([^"']+)["'])[^>]*>/i)?.[1];
-  if (!canonical || new URL(canonical, location).href !== url.href) {
-    report("sitemap canonical mismatch", "sitemap.xml", `${location} -> ${canonical ?? "missing"}`);
+  if (!canonical || URL.parse(canonical, location)?.href !== url.href) {
+    report(`${kind} canonical mismatch`, "sitemap.xml", `${location} -> ${canonical ?? "missing"}`);
   }
+}
+
+const locationSet = new Set(locations);
+for (const location of locationSet) checkSitemapTarget(location, "sitemap");
+for (const alternate of alternates) {
+  if (!locationSet.has(alternate)) checkSitemapTarget(alternate, "sitemap alternate");
 }
 
 if (issues.length) {
@@ -193,5 +207,5 @@ if (issues.length) {
   for (const issue of issues) console.error(`- ${issue.kind}: ${issue.source} -> ${issue.target}`);
   process.exitCode = 1;
 } else {
-  console.log(`Indexing check passed: ${htmlFiles.length} HTML files and ${locations.length} sitemap URLs.`);
+  console.log(`Indexing check passed: ${htmlFiles.length} HTML files, ${locations.length} sitemap locations and ${alternates.size} unique alternate targets.`);
 }

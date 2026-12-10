@@ -17,6 +17,7 @@ Outputs (relative to repo root, computed from __file__):
     compounders/feed/data/feed.json
     compounders/feed/data/index.json
     compounders/feed/data/_meta.json
+    compounders/feed/data/refresh-status.json        (public refresh time)
     compounders/feed/data/by-ticker/{ticker}.json   (per ticker w/ >=1 match)
 
 Idempotency: matches are keyed by `id`. Existing feed.json is loaded and
@@ -65,6 +66,7 @@ FEED_DIR = REPO_ROOT / "compounders" / "feed" / "data"
 FEED_JSON = FEED_DIR / "feed.json"
 INDEX_JSON = FEED_DIR / "index.json"
 META_JSON = FEED_DIR / "_meta.json"
+REFRESH_STATUS_JSON = FEED_DIR / "refresh-status.json"
 BY_TICKER_DIR = FEED_DIR / "by-ticker"
 ARCHIVE_DIR = FEED_DIR / "archive"
 LEDGER_PATH = _SCRIPT_DIR / "llm_ledger.json"
@@ -500,6 +502,7 @@ def main() -> int:
     )
     meta["last_run_truncated"] = truncated
     _write_json(META_JSON, meta)
+    _write_json(REFRESH_STATUS_JSON, {"last_refresh_iso": run_iso})
 
     latest_iso = kept[0]["ts"] if kept else ""
     suffix = " (time budget hit; remainder deferred to next run)" if truncated else ""

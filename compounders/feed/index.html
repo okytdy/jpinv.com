@@ -249,7 +249,6 @@
     activeClasses: new Set(Object.keys(CLASS_LABELS)),
     tickerFilter: null,
     index: {},         // index.json
-    meta: null,
     mode: "all",       // "all" | "ticker"
     includeLowSignal: false
   };
@@ -494,8 +493,7 @@
       });
   }
 
-  fetchJSON("data/_meta.json").then(function(m){
-    state.meta = m;
+  fetchJSON("data/refresh-status.json").then(function(m){
     if (m && m.last_refresh_iso) $lastRefresh.textContent = m.last_refresh_iso;
     else $lastRefresh.textContent = "—";
   }).catch(function(){ $lastRefresh.textContent = "—"; });
