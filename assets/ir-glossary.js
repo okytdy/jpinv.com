@@ -1,4 +1,4 @@
-import {extractDeckGlossary} from './ir-glossary-engine.mjs?v=38aad4dd8290';
+import {extractDeckGlossary} from './ir-glossary-engine.mjs?v=2015e2cc645a';
 
 const ja = document.documentElement.lang === 'ja';
 const copy = ja ? {
@@ -20,7 +20,7 @@ const copy = ja ? {
   capped: '上位200件を表示しています。',
   include: '採用',
   evidence: (jp, en) => `出典（日 ${jp}ページ・英 ${en}ページ）`,
-  criteria: {reference: '両資料でJII登録語と一致', figures: '同じ数値のある行', layout: '見出し・表の位置'},
+  criteria: {reference: '両資料でJII登録語と一致', figures: '同じ数値のある行', layout: '見出し・表の位置', name: '両資料で同じ表記'},
   conflict: '別の訳語候補あり',
   check: '要確認',
   selectedCount: (picked, total) => `${total}件中${picked}件を採用`,
@@ -55,7 +55,7 @@ const copy = ja ? {
   capped: 'Showing the first 200 candidates.',
   include: 'Include',
   evidence: (jp, en) => `Source (JA p. ${jp}, EN p. ${en})`,
-  criteria: {reference: 'JII reference term occurs in both files', figures: 'Rows with matching figures', layout: 'Heading or table position'},
+  criteria: {reference: 'JII reference term occurs in both files', figures: 'Rows with matching figures', layout: 'Heading or table position', name: 'Same spelling in both files'},
   conflict: 'Other translation found',
   check: 'Review',
   selectedCount: (picked, total) => `${picked} of ${total} selected`,

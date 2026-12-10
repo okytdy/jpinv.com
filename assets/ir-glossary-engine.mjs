@@ -151,6 +151,30 @@ function geometryPairs(source, target, confirmed) {
   return result;
 }
 
+function sharedNamePairs(source,target,confirmed) {
+  if (!confirmed) return [];
+  // Exact issuer spelling can be useful even when an English brand is printed
+  // verbatim in the Japanese deck. Keep the entire label and require uniqueness.
+  const name=block=>block.y!==null && /^[A-Za-z][A-Za-z0-9 .&+()’-]{2,56}$/u.test(block.text) &&
+    (/[a-z][A-Z]/u.test(block.text) || /^[A-Z]{3,8}[- ]?\d[A-Z0-9]*$/u.test(block.text) ||
+      /^[A-Z][\w&'-]+(?: [A-Z][\w&'-]+){1,4}$/u.test(block.text)) &&
+    !/^(?:FY[0-9]|Copyright|Financial Results|Annual Report|Net Income|Operating Profit)/iu.test(block.text);
+  const japanese=source.blocks.filter(name), english=target.blocks.filter(name);
+  return japanese.flatMap(ja=>{
+    const key=foldEnglish(ja.text);
+    const matches=english.filter(en=>foldEnglish(en.text)===key);
+    if (matches.length!==1 || japanese.filter(item=>foldEnglish(item.text)===key).length!==1) return [];
+    const en=matches[0];
+    const match=positionScore(ja,en,new Set(),new Set());
+    return match&&match.score>.19 ? [{ja,en,method:'name',score:match.score}] : [];
+  });
+}
+
+function companyLabel(japanese, english) {
+  return /株式会社|アプリ|サービス|ファンドラップ|ブランド|プラットフォーム|専用端末|プロジェクト/u.test(japanese) ||
+    /\b[A-Z][a-z]+[A-Z][a-z]+\b/u.test(english);
+}
+
 function escapeRegExp(text) {
   return text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 }
@@ -198,7 +222,8 @@ export function extractDeckGlossary(japaneseDeck, englishDeck, dictionary) {
   for (const [j, e, anchored] of aligned) {
     const source = japanese[j], target = english[e];
     const labelPairs = geometryPairs(source, target, anchored);
-    const pairs = [...observedReference(source, target, reference, labelPairs, anchored), ...labelPairs];
+    const pairs = [...observedReference(source, target, reference, labelPairs, anchored), ...labelPairs,
+      ...sharedNamePairs(source,target,anchored)];
     for (const pair of pairs) {
       const ja = pair.japanese ?? pair.ja.text, en = pair.english ?? pair.en.text;
       const jpKey = compactJapanese(ja), enKey = foldEnglish(en);
@@ -209,7 +234,8 @@ export function extractDeckGlossary(japaneseDeck, englishDeck, dictionary) {
         jaId: pair.ja.id, enId: pair.en.id,
       };
       if (!results.has(key)) {
-        const entry = {ja, en, score: 0, reference: false, confirmedReference: false, strong: false, sources: []};
+        const entry = {ja, en, score: 0, reference: false, confirmedReference: false, confirmedSpelling: false, strong: false,
+          issuerTerm:pair.method==='name'||companyLabel(ja,en),sources: []};
         results.set(key, entry);
         if (!byTerm.has(jpKey)) byTerm.set(jpKey, []);
         byTerm.get(jpKey).push(entry);
@@ -219,8 +245,10 @@ export function extractDeckGlossary(japaneseDeck, englishDeck, dictionary) {
       if (prior < 0) entry.sources.push(evidence);
       else if (entry.sources[prior].method === 'layout') entry.sources[prior] = evidence;
       entry.strong ||= pair.method === 'reference' || pair.method === 'figures';
+      entry.issuerTerm ||= pair.method==='name'||companyLabel(ja,en);
       entry.reference ||= pair.method === 'reference';
       entry.confirmedReference ||= pair.exact === true;
+      entry.confirmedSpelling ||= pair.method==='name' && pair.ja.text===pair.en.text;
       entry.score = Math.max(entry.score, pair.score);
     }
   }
@@ -228,11 +256,12 @@ export function extractDeckGlossary(japaneseDeck, englishDeck, dictionary) {
   const candidates = [];
   for (const entries of byTerm.values()) {
     for (const entry of entries) {
-      const selected = entries.length === 1 && entry.confirmedReference;
+      const selected = entries.length === 1 && (entry.confirmedReference || entry.confirmedSpelling);
       candidates.push({...entry, selected, conflict: entries.length > 1});
     }
   }
   candidates.sort((a, b) => Number(b.selected) - Number(a.selected) ||
+    Number(b.issuerTerm) - Number(a.issuerTerm) ||
     Number(b.reference) - Number(a.reference) || Number(b.strong) - Number(a.strong) || b.sources.length - a.sources.length ||
     b.score - a.score || a.ja.localeCompare(b.ja, 'ja'));
   return {candidates: candidates.slice(0, 200), total: candidates.length, pairedPages: aligned.length, confirmedPages: confirmed};

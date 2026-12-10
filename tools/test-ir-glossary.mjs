@@ -39,3 +39,15 @@ test("does not pair contradictory numeric rows on geometry alone", () => {
   const legitimate = new Set(rows.map(([japanese, english]) => japanese + "\0" + english));
   assert(result.candidates.filter(term => term.ja !== "日本基準").every(term => legitimate.has(term.ja + "\0" + term.en)));
 });
+
+test("selects an exact product spelling printed in both paired decks", () => {
+  const japan=deck(rows,"ja"), english=deck(rows,"en");
+  for (const document of [japan,english]) {
+    document[0].blocks.push({text:"ExampleCloud Platform",x:.15,y:.87,width:.3});
+  }
+  const result=extractDeckGlossary(japan,english,dictionary);
+  const item=result.candidates.find(term=>term.ja==="ExampleCloud Platform");
+  assert.equal(item?.en,"ExampleCloud Platform");
+  assert.equal(item?.selected,true);
+  assert.equal(item?.sources[0].method,"name");
+});
