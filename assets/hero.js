@@ -32,41 +32,47 @@
   var dotWrap = hero.querySelector(".jh-dots");
 
   if (slides.length > 1 && dotWrap) {
-    var i = 0, timer = null;
+    var i = 0, timer = null, selectedManually = false;
 
     slides.forEach(function (s, n) {
       var b = document.createElement("button");
       b.type = "button";
       b.setAttribute("aria-label", (isEn ? "Slide " : "スライド ") + (n + 1));
       b.setAttribute("aria-current", n === 0 ? "true" : "false");
-      b.addEventListener("click", function () { go(n); restart(); });
+      b.addEventListener("click", function () {
+        selectedManually = true;
+        go(n);
+        stop();
+      });
       dotWrap.appendChild(b);
     });
     var dots = [].slice.call(dotWrap.children);
 
     function go(n) {
       slides[i].classList.remove("is-on");
+      slides[i].inert = true;
       dots[i].setAttribute("aria-current", "false");
       i = (n + slides.length) % slides.length;
       slides[i].classList.add("is-on");
+      slides[i].inert = false;
       dots[i].setAttribute("aria-current", "true");
     }
+    function stop() {
+      clearInterval(timer);
+      timer = null;
+    }
     function restart() {
-      if (timer) clearInterval(timer);
-      if (!reduce) timer = setInterval(function () { go(i + 1); }, 7000);
+      stop();
+      if (reduce || selectedManually || document.hidden || hero.matches(":hover, :focus-within")) return;
+      timer = setInterval(function () { go(i + 1); }, 7000);
     }
 
-    slides[0].classList.add("is-on");
     restart();
-
-    /* Stop while the tab is hidden; a slider running in a background tab
-       is wasted work and lands the visitor on a random slide. */
-    document.addEventListener("visibilitychange", function () {
-      if (document.hidden) { if (timer) clearInterval(timer); }
-      else { restart(); }
-    });
-    hero.addEventListener("mouseenter", function () { if (timer) clearInterval(timer); });
+    document.addEventListener("visibilitychange", restart);
+    hero.addEventListener("mouseenter", stop);
     hero.addEventListener("mouseleave", restart);
+    hero.addEventListener("focusin", stop);
+    hero.addEventListener("focusout", function () { setTimeout(restart, 0); });
   }
 
   /* ---------------- 2. The live panel ---------------- */

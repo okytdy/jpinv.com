@@ -3,9 +3,19 @@
   --jii-line: #dce1e7;
   --jii-navy: #1a2a4a;
   --jii-gold: #806129;
-  --jii-title: clamp(30px, 4vw, 45px);
-  --jii-section-title: clamp(20px, 2.5vw, 28px);
+  --jii-title: clamp(24px, 2.4vw, 33px);
+  --jii-section-title: clamp(19px, 2.1vw, 23px);
   --jii-width: 1100px;
+}
+
+.jii-cohesion main :is(h1, h2, h3) {
+  text-wrap: balance;
+}
+
+html.jii-cohesion[lang="ja"] main :is(h1, h2, h3, .qj-strength p, .offer-intro, .offer-service-grid p, .sd-hero-copy > p, .jh-lead, .jh-research-note) {
+  line-break: strict;
+  word-break: auto-phrase;
+  overflow-wrap: anywhere;
 }
 
 .jii-cohesion main :is(a, summary, input, select, textarea, button):focus-visible {
@@ -32,12 +42,16 @@
   padding-block: clamp(18px, 3vw, 36px) clamp(24px, 4vw, 48px);
 }
 
+.jii-cohesion #top.sd-hero {
+  padding-top: calc(var(--nav-h, 64px) + clamp(18px, 2.6vw, 30px));
+}
+
 .jii-cohesion #top .sd-crumbs {
-  margin-bottom: clamp(12px, 2.5vw, 28px);
+  margin-bottom: clamp(10px, 1.5vw, 18px);
 }
 
 .jii-cohesion #top .sd-hero-copy {
-  padding-bottom: clamp(20px, 4vw, 35px);
+  padding-bottom: clamp(14px, 2.4vw, 27px);
 }
 
 .jii-cohesion #top:is(.sd-hero, .qj-hero)::after,
@@ -50,14 +64,19 @@
 }
 
 .jii-cohesion #top :is(h1.mincho-xl, .sd-hero-copy h1, .qj-hero-copy h1),
-.jii-cohesion :is(.ir-dashboard, .ir-hero, .research-library-head, .ml-header, .rc-header) h1 {
+.jii-cohesion :is(.ir-dashboard, .ir-hero, .research-library-head, .research-mast, .ra-head, .ml-header, .rc-header) h1 {
   color: var(--jii-navy);
   font-family: var(--serif, 'Noto Serif JP', 'Yu Mincho', serif);
   font-size: var(--jii-title);
   font-weight: 400;
   letter-spacing: normal;
-  line-height: 1.3;
-  text-wrap: pretty;
+  line-height: 1.4;
+  text-wrap: balance;
+}
+
+.jii-cohesion h1 .sd-ln {
+  max-inline-size: 100%;
+  white-space: nowrap;
 }
 
 .jii-cohesion #top :is(.sd-crumbs, .sd-crumbs a, .qj-crumbs, .qj-crumbs a),
@@ -98,32 +117,18 @@
   color: var(--jii-gold);
 }
 
-.jii-cohesion #top .qj-purpose {
-  background: #fff;
-  border-color: var(--jii-line);
-}
-
-.jii-cohesion #top .qj-purpose strong,
-.jii-cohesion #top .qj-purpose li {
-  color: var(--jii-navy);
-  border-color: var(--jii-line);
-}
-
-.jii-cohesion #top .qj-purpose > span {
-  color: var(--jii-gold);
-}
-
 .jii-cohesion :is(.ir-dashboard, .ir-hero) {
   background-color: var(--jii-paper);
 }
 
-.jii-cohesion :is(.sd-head, .sd-photo-copy, .qj-section-head) h2 {
+.jii-cohesion :is(.sd-head, .sd-photo-copy, .qj-section-head, .qj-page .section-head, .sd-form-intro) h2,
+.jii-cohesion main h2.mincho-lg {
   font-size: var(--jii-section-title);
   line-height: 1.45;
 }
 
 .jii-cohesion .svr-head {
-  padding-block: clamp(28px, 5vw, 62px) clamp(16px, 3vw, 32px);
+  padding-block: clamp(23px, 3.8vw, 42px) clamp(13px, 2.2vw, 23px);
 }
 
 .jii-cohesion .home-offer-card {
@@ -136,7 +141,7 @@
 }
 
 .jii-cohesion .sd-page .sd-section {
-  padding-block: clamp(32px, 5vw, 68px) !important;
+  padding-block: clamp(28px, 4vw, 49px) !important;
 }
 
 .jii-cohesion .sd-section--paper,
@@ -146,7 +151,7 @@
 
 .jii-cohesion .sd-head {
   gap: clamp(12px, 4vw, 48px);
-  margin-bottom: clamp(18px, 3vw, 32px);
+  margin-bottom: clamp(14px, 2.3vw, 26px);
 }
 
 .jii-cohesion .sd-photo-split {
@@ -154,11 +159,11 @@
 }
 
 .jii-cohesion .sd-photo {
-  min-height: clamp(180px, 28vw, 365px);
+  min-height: clamp(170px, 24vw, 310px);
 }
 
 .jii-cohesion .sd-photo-copy {
-  padding-block: clamp(22px, 5vw, 52px);
+  padding-block: clamp(20px, 3.6vw, 43px);
 }
 
 .jii-cohesion .sd-page .sd-final.contact-band {
@@ -226,14 +231,14 @@
   padding: 9px 20px;
   border: 1px solid var(--jii-navy);
   border-radius: 4px;
-  background: var(--jii-navy);
-  color: #fff;
+  background: #fff;
+  color: var(--jii-navy);
   text-decoration: none;
   font-size: .9rem;
 }
 
 .jii-cohesion .jfc-btn:is(:hover, :focus-visible) {
-  background: #fff;
+  background: #f0ebe0;
   color: var(--jii-navy);
 }
 
@@ -241,6 +246,8 @@
   .jii-cohesion .jfc-in {
     flex-wrap: wrap;
   }
+
+  .jii-cohesion .sd-photo { height: clamp(170px, 45vw, 240px); }
 
   .jii-cohesion .sd-head {
     display: block;
@@ -254,4 +261,73 @@
     flex-basis: 43%;
     white-space: normal;
   }
+}
+
+/* Research and tools use the same title scale and light surfaces. */
+.jii-cohesion :is(.research-mast, .ra-head) {
+  background: var(--jii-paper);
+  color: var(--jii-navy);
+  border-bottom: 1px solid var(--jii-line);
+}
+
+.jii-cohesion .research-mast,
+.jii-cohesion .research-library {
+  padding-top: calc(var(--nav-h, 64px) + clamp(23px, 3.3vw, 38px));
+}
+
+.jii-cohesion .research-mast,
+.jii-cohesion .ra-head {
+  padding-bottom: clamp(22px, 3.2vw, 36px);
+}
+
+.jii-cohesion .ra-head {
+  padding-top: clamp(22px, 3.2vw, 36px);
+}
+
+.jii-cohesion .ra-head .ra-kicker {
+  margin-bottom: 7px;
+  color: var(--jii-gold);
+}
+
+.jii-cohesion .ra-head p:not(.ra-kicker) {
+  margin-top: 11px;
+  color: var(--text-mid, #4a5566);
+}
+
+.jii-cohesion .research-library-head {
+  margin-bottom: clamp(18px, 2.4vw, 28px);
+}
+
+.jii-cohesion .research-mast .rule-accent {
+  background: var(--jii-gold);
+}
+
+.jii-cohesion .ir-hero {
+  padding-block: clamp(22px, 3.2vw, 36px);
+}
+
+.jii-cohesion .ir-hero h1::after {
+  margin-top: 12px;
+}
+
+.jii-cohesion .sd-section--navy {
+  background: var(--jii-paper);
+  color: var(--jii-navy);
+}
+
+.jii-cohesion .sd-section--navy .sd-kicker {
+  color: var(--jii-gold);
+}
+
+.jii-cohesion .sd-section--navy .sd-head-copy {
+  color: var(--text-mid, #4a5566);
+}
+
+.jii-cohesion .sd-section--navy h2 {
+  color: var(--jii-navy);
+}
+
+.jii-cohesion .wrap .cta-band {
+  gap: 12px 22px;
+  padding: clamp(15px, 2.1vw, 24px);
 }

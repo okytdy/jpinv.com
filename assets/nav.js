@@ -28,7 +28,7 @@
 
   var theme = document.createElement("link");
   theme.rel = "stylesheet";
-  theme.href = "/assets/site-cohesion.css?v=20261210";
+  theme.href = "/assets/site-cohesion.css?v=20261210layout";
   document.head.appendChild(theme);
   document.documentElement.classList.add("jii-cohesion");
 
@@ -249,8 +249,8 @@
     "#jii-nav .jn-lang a:hover{color:var(--ink,#1a2a4a);}",
     "#jii-nav .jn-lang .jn-cur{color:var(--ink,#1a2a4a);font-weight:600;}",
     "#jii-nav .jn-cta{font-family:var(--sans,'Noto Sans JP',system-ui,sans-serif);font-size:13px;letter-spacing:.06em;",
-    "background:var(--ink,#1a2a4a);color:#fff;display:flex;align-items:center;padding:0 34px;white-space:nowrap;transition:background .15s;}",
-    "#jii-nav .jn-cta:hover{background:var(--accent,#9a7838);}",
+    "background:#f7f6f2;color:var(--ink,#1a2a4a);display:flex;align-items:center;align-self:center;min-height:42px;margin-right:20px;padding:0 16px;border:1px solid #b7bfca;border-radius:4px;white-space:nowrap;transition:background .15s;}",
+    "#jii-nav .jn-cta:hover{background:#f0ebe0;border-color:#806129;}",
     "#jii-nav .jn-burger{display:none;background:none;border:none;cursor:pointer;padding:8px;margin-left:auto;margin-right:22px;}",
     "#jii-nav .jn-burger span{display:block;width:22px;height:1.5px;background:var(--ink,#1a2a4a);margin:5px 0;transition:transform .2s,opacity .2s;}",
     /* section sub-tabs */
@@ -267,10 +267,7 @@
     "#jii-nav .jn-menu a{font-family:var(--sans,'Noto Sans JP',system-ui,sans-serif);font-size:15px;color:var(--ink,#1a2a4a);padding:14px 40px;}",
     "#jii-nav .jn-menu .jn-menu-sub{font-size:13px;color:var(--text-mid,#4a5566);padding-left:58px;}",
     "#jii-nav .jn-menu .jn-menu-rule{border-top:1px solid var(--rule,#d6dee8);margin:8px 40px;}",
-    /* This must come after ".jn-menu a", which is more specific than
-       ".jn-cta" and was painting the contact button's text navy on navy —
-       it rendered as an empty dark block. */
-    "#jii-nav .jn-menu a.jn-cta{color:#fff;margin:16px 40px 0;justify-content:center;padding:15px 0;}",
+    "#jii-nav .jn-menu a.jn-cta{align-self:stretch;margin:12px 40px 0;justify-content:center;padding:10px 12px;}",
     "@media(max-width:1000px){#jii-nav .jn-links,#jii-nav .jn-right .jn-cta{display:none;}#jii-nav .jn-burger{display:block;}",
     "#jii-nav .jn-right{margin-left:auto;order:2;}#jii-nav .jn-burger{order:3;margin-left:0;}",
     "#jii-nav .jn-lang{padding:0 4px 0 0;}}",
@@ -289,9 +286,8 @@
        Nikkato's pattern: hover a section, a full-width white panel opens
        with the page list on the left and a visual tile on the right.
        White with a hairline top rule and a soft shadow — the panel is a
-       sheet of paper under the bar, not a second dark block. The tile is
-       navy so the panel carries the same two colors as the site: paper
-       and ink, with gold only as the accent. */
+       sheet of paper under the bar. The image tile uses a cream caption and
+       a gold accent. */
     /* `position:static` on purpose, so the panel below measures itself against
        #jii-nav and spans the full width of the window rather than the width of
        one label. `display:flex;align-items:center` makes the <li> fill the whole
@@ -348,7 +344,7 @@
     "opacity:0;transition:opacity .15s;}",
     "#jii-nav .jn-pcols a:hover{color:var(--ink,#1a2a4a);}",
     "#jii-nav .jn-pcols a:hover::after{opacity:1;}",
-    /* The tile: a photograph with a navy caption bar, Nikkato's own tile
+    /* The tile: a photograph with a light caption bar, Nikkato's own tile
        pattern. The photo zooms slightly on hover; the caption never moves. */
     "#jii-nav .jn-tile{display:block;text-decoration:none;border:1px solid var(--rule,#d6dee8);}",
     "#jii-nav .jn-timg{display:block;overflow:hidden;aspect-ratio:3/2;background:#f5f7fa;}",
@@ -356,33 +352,32 @@
     "transition:transform .6s ease;}",
     "#jii-nav .jn-tile:hover .jn-timg img{transform:scale(1.06);}",
     "#jii-nav .jn-tcap{display:flex;align-items:center;justify-content:space-between;gap:10px;",
-    "background:var(--ink,#1a2a4a);padding:13px 16px;}",
+    "background:#f7f6f2;padding:11px 14px;border-top:1px solid #dce1e7;}",
     "#jii-nav .jn-tcap b{font-family:var(--sans,'Noto Sans JP',system-ui,sans-serif);font-size:13.5px;",
-    "font-weight:500;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}",
+    "font-weight:500;color:var(--ink,#1a2a4a);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}",
     "#jii-nav .jn-tcap em{font-style:normal;font-family:var(--sans,'Noto Sans JP',system-ui,sans-serif);",
-    "font-size:11.5px;color:#c9a464;white-space:nowrap;}",
+    "font-size:11.5px;color:#806129;white-space:nowrap;}",
     /* footer sitemap */
     /* flex rules because Compounder profile pages set body{display:flex} to
-       center their column — without these the footer rendered as a dark
-       column BESIDE the report instead of below it (seen August 3, 2026). */
+       center their column — without these the footer rendered as a
+       column beside the report instead of below it (seen August 3, 2026). */
     "body{flex-wrap:wrap;}",
-    "#jii-foot{background:var(--ink,#1a2a4a);color:#cfd6e2;font-family:var(--sans,'Noto Sans JP',system-ui,sans-serif);",
-    "font-size:13px;line-height:1.8;margin-top:0;flex:0 0 100%;width:100%;min-width:100%;}",
-    "#jii-foot a{color:#cfd6e2;text-decoration:none;}",
-    "#jii-foot a:hover{color:#fff;text-decoration:underline;}",
-    "#jii-foot .jf-in{max-width:1100px;margin:0 auto;padding:56px 48px 30px;}",
+    "#jii-foot{background:#f6f7f8;color:#4a5566;border-top:1px solid #dce1e7;font-family:var(--sans,'Noto Sans JP',system-ui,sans-serif);",
+    "font-size:13px;line-height:1.8;margin-top:0;padding:0;flex:0 0 100%;width:100%;min-width:100%;}",
+    "#jii-foot a{color:#4a5566;text-decoration:none;}",
+    "#jii-foot a:hover{color:var(--ink,#1a2a4a);text-decoration:underline;}",
+    "#jii-foot .jf-in{max-width:1100px;margin:0 auto;padding:34px 48px 22px;}",
     "#jii-foot .jf-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;}",
-    "#jii-foot .jf-head{display:block;color:#fff;font-size:13.5px;font-weight:500;letter-spacing:.05em;",
-    "padding-bottom:11px;margin:0 0 12px;border-bottom:1px solid rgba(255,255,255,.18);}",
+    "#jii-foot .jf-head{display:block;color:var(--ink,#1a2a4a);font-size:13.5px;font-weight:500;letter-spacing:.05em;",
+    "padding-bottom:8px;margin:0 0 8px;border-bottom:1px solid #dce1e7;}",
     "#jii-foot ul{list-style:none;margin:0;padding:0;}",
     "#jii-foot li{margin-bottom:7px;font-size:12.5px;line-height:1.6;}",
-    "#jii-foot li a{color:rgba(255,255,255,.72);}",
-    "#jii-foot .jf-mark{margin-top:44px;padding-top:26px;border-top:1px solid rgba(255,255,255,.14);",
+    "#jii-foot .jf-mark{margin-top:22px;padding-top:17px;border-top:1px solid #dce1e7;",
     "display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:18px;}",
     "#jii-foot .jf-mark img{height:26px;width:auto;display:block;}",
     "#jii-foot .jf-policy{display:flex;gap:22px;flex-wrap:wrap;font-size:12px;}",
-    "#jii-foot .jf-legal{margin-top:20px;font-family:var(--mono,'DM Mono',monospace);font-size:11px;",
-    "letter-spacing:.06em;color:rgba(255,255,255,.5);line-height:1.8;}",
+    "#jii-foot .jf-legal{margin-top:12px;font-family:var(--mono,'DM Mono',monospace);font-size:11px;",
+    "letter-spacing:.035em;color:#5f6875;line-height:1.65;}",
     /* Floating top control. The text link remains available as an aria-label,
        while the visible control is the same quiet circular gesture on every
        background and in both languages. */
@@ -397,7 +392,7 @@
     "#jii-top:hover{background:#263b60;}",
     "#jii-top:focus-visible{outline:3px solid rgba(154,120,56,.55);outline-offset:3px;}",
     "@media(max-width:860px){#jii-foot .jf-cols{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px;}}",
-    "@media(max-width:520px){#jii-foot .jf-cols{grid-template-columns:1fr;}#jii-foot .jf-in{padding:40px 22px 26px;}",
+    "@media(max-width:520px){#jii-foot .jf-cols{gap:15px 18px;}#jii-foot .jf-in{padding:24px 20px 20px;}",
     "#jii-foot .jf-mark{flex-direction:column;align-items:flex-start;}}",
     /* retire the old systems wherever they still exist on the page */
     "nav#main-nav,nav.mobile-menu,#cmpnav{display:none!important;}",
@@ -569,7 +564,7 @@
       '<div class="jf-cols">' + colsHtml + '</div>' +
       '<div class="jf-mark">' +
         '<a href="' + homeHref + '" aria-label="' + (isEn ? "JII home" : "JII トップページへ") + '">' +
-          '<img src="/assets/logo-jii-wordmark-white.svg" alt="Japan Investor Interface Co., Ltd." width="328" height="40" loading="lazy" decoding="async">' +
+          '<img src="/assets/logo-jii-wordmark.svg" alt="Japan Investor Interface Co., Ltd." width="328" height="40" loading="lazy" decoding="async">' +
         '</a>' +
         '<div class="jf-policy">' + footerLinksHtml + '</div>' +
       '</div>' +

@@ -24,7 +24,7 @@ for (const prefix of ['', 'en/']) {
     check(page.includes('noindex,follow') && !/<table\b|data-sec=|UNIVERSE ·/.test(page), `${prefix}${route}: obsolete active content remains.`);
   }
   const home = read(`${prefix}index.html`);
-  check((home.match(/class="jh-slide"/g)||[]).length===4 && home.includes('class="jh-dots"'), `${prefix}: original four-slide carousel is missing.`);
+  check((home.match(/class="jh-slide(?:\s[^"]*)?"/g)||[]).length===4 && home.includes('class="jh-dots"'), `${prefix}: original four-slide carousel is missing.`);
   check(home.includes('class="jh-panel"') === !prefix, `${prefix}: disclosure panel must be Japanese-only.`);
   check(!/names watched|追跡銘柄|調査アーカイブ/.test(home), `${prefix}: retired homepage panel remains.`);
   check(home.includes('data-tab="reports"') === !prefix, `${prefix}: Japanese reports appear in the wrong homepage.`);

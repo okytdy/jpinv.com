@@ -1,274 +1,207 @@
-/* ===================================================================
-   jpinv.com — the full-bleed homepage hero.
-
-   Four slides that crossfade. Slide 1 carries the live capital-policy
-   panel; slides 2 to 4 are photographs under a heavy navy wash.
-
-   The slide markup lives in index.html and en/index.html (so the h1 is
-   in the HTML and crawlable). assets/hero.js only rotates the slides
-   and fills the panel.
-
-   Created August 3, 2026.
-   =================================================================== */
-
+/* Homepage carousel. Overlay the frames in one grid cell so switching slides
+   leaves the following section in place at every viewport width. */
 .jh {
-  position: relative;
-  width: 100%;
-  /* The navigation is fixed and 64px tall. The hero replaced the old #top
-     section, which was the element that used to reserve that space, so the
-     hero has to reserve it itself or its first 64px sit under the bar. */
-  margin-top: 64px;
-  min-height: 620px;
-  height: calc(100vh - 64px);
-  max-height: 780px;
-  overflow: hidden;
-  background: #0f1f3a;
+  --hero-gutter: clamp(20px, 4vw, 48px);
+  --hero-edge: var(--jii-line, #dce1e7);
+  display: grid;
+  margin-top: var(--nav-h, 64px);
+  padding: 0 0 4px;
+  background: var(--jii-paper, #f7f6f2);
+  border-bottom: 1px solid var(--hero-edge);
 }
 
-/* ---- slides ---- */
 .jh-slide {
-  position: absolute;
-  inset: 0;
+  display: grid;
+  grid-area: 1 / 1;
+  min-width: 0;
   opacity: 0;
   visibility: hidden;
-  transition: opacity 900ms ease;
 }
-.jh-slide.is-on { opacity: 1; visibility: visible; }
-.jh-slide:first-child { opacity: 1; visibility: visible; }
-
-.jh-photo {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+.jh-slide.is-on {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity .25s ease;
 }
 
-/* The diagonal wash. Two polygons, so the type side stays dark enough to
-   read while the far side keeps some of the photograph. */
-.jh-cut { position: absolute; inset: 0; width: 100%; height: 100%; }
-
-/* ---- content ---- */
 .jh-in {
-  position: relative;
-  height: 100%;
-  max-width: 1500px;
-  margin: 0 auto;
-  padding: 0 72px;
-  display: flex;
+  display: grid;
   align-items: center;
-  gap: 56px;
+  align-content: center;
+  width: 100%;
+  max-width: var(--jii-width, 1100px);
+  margin-inline: auto;
+  padding: clamp(24px, 3.15vw, 44px) var(--hero-gutter) 5px;
+  gap: clamp(20px, 3.4vw, 46px);
 }
-.jh-copy {
-  flex: 1 1 auto;
-  min-width: 0;
-  max-width: 720px;
-  container-type: inline-size;
+.jh-in:has(.jh-photo, .jh-panel) {
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr);
 }
+.jh-in:not(:has(.jh-photo, .jh-panel)) .jh-copy {
+  max-width: 680px;
+  margin-inline: auto;
+  text-align: center;
+}
+.jh-photo {
+  width: 100%;
+  max-height: 244px;
+  aspect-ratio: 1.9;
+  object-fit: cover;
+  display: block;
+  border: 1px solid var(--hero-edge);
+}
+.jh-copy { min-width: 0; }
 
 .jh-kick {
-  font-family: var(--sans, 'Noto Sans JP', sans-serif);
-  font-size: 12px;
-  letter-spacing: 0.24em;
-  color: #c9a464;
-  margin-bottom: 20px;
+  margin-bottom: 9px;
+  color: var(--jii-gold, #806129);
+  font-size: .8rem;
+  font-weight: 600;
+  letter-spacing: .06em;
 }
 .jh h1, .jh-h {
-  font-family: var(--serif, 'Noto Serif JP', serif);
-  font-size: var(--hero-title, clamp(32px, 3.5vw, 42px));
-  font-weight: 300;
-  line-height: 1.44;
-  letter-spacing: 0.04em;
-  color: #fff;
   margin: 0;
-  /* Japanese has no spaces, so without this the browser breaks a headline
-     wherever the line happens to end — which is how 意図まで伝える。 came to
-     wrap after 伝え and leave る。 alone on the second line. `strict` also
-     stops small kana and 、。 from starting a line. */
-  line-break: strict;
+  color: var(--ink, #1a2a4a);
+  font-family: var(--serif, 'Noto Serif JP', serif);
+  font-size: clamp(22px, 2vw, 28px);
+  font-weight: 400;
+  line-height: 1.43;
+  text-wrap: balance;
 }
-
-/* Each clause of a headline is wrapped in <span class="ln"> in the markup.
-   inline-block means the browser will only break BETWEEN clauses while they
-   still fit, so a headline lands on clean grammatical lines. A clause wider
-   than the column still breaks inside itself, so nothing overflows. */
-.jh h1 .ln, .jh-h .ln { display: inline-block; }
-.jh-lead {
-  font-family: var(--sans, 'Noto Sans JP', sans-serif);
-  font-size: 15px;
-  line-height: 1.95;
-  color: rgba(255, 255, 255, 0.78);
-  margin-top: 24px;
-  max-width: 520px;
+.jh h1 .ln { display: inline-block; max-width: 100%; }
+.jh-phrase { display: inline-block; max-width: 100%; }
+html[lang="ja"] .jh-lead { text-wrap: balance; }
+.jh-lead, .jh-research-note {
+  max-width: 54ch;
+  color: var(--text-mid, #4a5566);
+  line-height: 1.7;
+  text-wrap: pretty;
 }
-.jh-nowrap { white-space: nowrap; }
+.jh-lead { margin: 12px 0 0; font-size: .94rem; }
+.jh-copy:only-child .jh-lead { margin-inline: auto; }
+.jh-research-note { margin: 10px 0 0; font-size: .79rem; }
 .jh-btn {
-  display: inline-block;
-  margin-top: 32px;
-  background: #c9a464;
-  color: #12203a;
-  font-family: var(--sans, 'Noto Sans JP', sans-serif);
-  font-size: 14px;
-  letter-spacing: 0.06em;
-  padding: 15px 38px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  margin-top: 16px;
+  padding: 7px 17px;
+  border: 1px solid #a6afbd;
+  border-radius: 4px;
+  background: #fff;
+  color: var(--ink, #1a2a4a);
+  font-size: .88rem;
   text-decoration: none;
-  transition: background 0.15s;
 }
-.jh-btn:hover { background: #fff; }
+.jh-btn:hover { background: #f0ebe0; border-color: var(--jii-gold, #806129); }
 
-.jh-research-note {
-  margin: 12px 0 0;
-  max-width: 440px;
-  font-family: var(--sans, 'Noto Sans JP', sans-serif);
-  font-size: 13px;
-  line-height: 1.65;
-  color: rgba(255, 255, 255, 0.88);
-}
-
-/* ---- the live panel ---- */
 .jh-panel {
-  flex: 0 0 420px;
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  padding: 24px 26px;
-  font-family: var(--sans, 'Noto Sans JP', sans-serif);
-  text-decoration: none;
   display: block;
-  transition: border-color 0.2s, background 0.2s;
+  min-width: 0;
+  padding: 11px 15px;
+  border: 1px solid var(--hero-edge);
+  border-top: 2px solid #ae9465;
+  background: #fff;
+  color: var(--ink, #1a2a4a);
+  text-decoration: none;
 }
-.jh-panel:hover { border-color: rgba(201, 164, 100, 0.6); background: rgba(255, 255, 255, 0.09); }
-
+.jh-panel:hover { border-color: var(--jii-gold, #806129); }
 .jh-plabel {
   display: flex;
-  align-items: center;
-  gap: 9px;
-  font-size: 10.5px;
-  letter-spacing: 0.16em;
-  color: #c9a464;
-  margin-bottom: 16px;
+  align-items: baseline;
+  gap: 8px;
+  margin-bottom: 7px;
+  font-size: .8rem;
+  font-weight: 600;
+  color: var(--jii-gold, #806129);
 }
 .jh-dot {
-  width: 7px; height: 7px; border-radius: 50%;
-  background: #5dcaa5;
-  animation: jh-pulse 2.4s ease-in-out infinite;
+  flex: 0 0 6px;
+  align-self: center;
+  height: 6px;
+  border-radius: 50%;
+  background: #3d7962;
 }
-@keyframes jh-pulse { 0%,100% { opacity: 1; } 50% { opacity: 0.35; } }
-
-.jh-rows { margin: 0; padding: 0; list-style: none; min-height: 210px; }
+.jh-rows { margin: 0; padding: 0; list-style: none; }
 .jh-rows li {
   display: flex;
-  align-items: flex-start;
-  gap: 12px;
-  padding: 11px 0;
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
-  font-size: 13px;
-  color: rgba(255, 255, 255, 0.92);
+  align-items: baseline;
+  gap: 8px;
+  border-top: 1px solid var(--hero-edge);
+  padding: 5px 0;
+  font-size: .79rem;
   line-height: 1.5;
 }
-.jh-date {
-  flex: 0 0 52px;
+.jh-date, .jh-tick {
   font-family: var(--mono, monospace);
-  font-size: 11px;
-  color: rgba(255, 255, 255, 0.5);
-  padding-top: 2px;
+  font-size: .72rem;
+  color: var(--text-mid, #4a5566);
 }
+.jh-date { flex: 0 0 38px; }
+.jh-tick { margin-inline-end: 5px; white-space: nowrap; }
 .jh-tag {
-  flex: 0 0 auto;
-  font-size: 10.5px;
-  letter-spacing: 0.06em;
-  color: #12203a;
-  background: #c9a464;
-  padding: 2px 8px;
-  margin-top: 1px;
+  flex: 0 0 70px;
+  padding: 2px 3px;
+  background: #f4eee1;
+  color: #654a1f;
+  font-size: .7rem;
+  text-align: center;
   white-space: nowrap;
 }
 .jh-name { min-width: 0; }
-.jh-tick { font-family: var(--mono, monospace); font-size: 11px; color: rgba(255, 255, 255, 0.55); margin-right: 6px; }
+.jh-stats { padding-top: 5px; border-top: 1px solid var(--hero-edge); }
+.jh-stats > span { display: flex; align-items: baseline; gap: 6px; }
+.jh-stats b { color: var(--ink, #1a2a4a); font: 500 1rem/1.25 var(--mono, monospace); }
+.jh-stats span { color: var(--text-mid, #4a5566); font-size: .73rem; }
 
-.jh-stats {
-  display: flex;
-  gap: 30px;
-  margin-top: 18px;
-  padding-top: 16px;
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
-}
-.jh-stats b {
-  display: block;
-  font-family: var(--mono, monospace);
-  font-size: 23px;
-  font-weight: 400;
-  color: #fff;
-  line-height: 1.25;
-}
-.jh-stats span { font-size: 10.5px; color: rgba(255, 255, 255, 0.55); }
-
-/* ---- slide indicators ---- */
 .jh-dots {
-  position: absolute;
-  left: 72px;
-  bottom: 34px;
+  z-index: 1;
   display: flex;
-  gap: 9px;
-  z-index: 3;
+  margin: 0 auto;
 }
+.jh-dots:empty { display: none; }
 .jh-dots button {
-  width: 52px; height: 2px;
-  background: rgba(255, 255, 255, 0.28);
-  border: none; padding: 0; cursor: pointer;
-  transition: background 0.25s;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  cursor: pointer;
 }
-.jh-dots button[aria-current="true"] { background: #c9a464; }
-
-.jh-scroll {
-  position: absolute;
-  right: 40px; bottom: 34px;
-  font-family: var(--mono, monospace);
-  font-size: 10.5px;
-  letter-spacing: 0.22em;
-  color: rgba(255, 255, 255, 0.45);
-  writing-mode: vertical-rl;
-  z-index: 3;
+.jh-dots button::after {
+  content: '';
+  width: 23px;
+  height: 3px;
+  background: #858b93;
 }
-
-/* ---- responsive ---- */
-@media (max-width: 1100px) {
-  .jh-panel { flex-basis: 340px; }
-  .jh-in { padding: 0 44px; gap: 34px; }
-  .jh-dots { left: 44px; }
-}
-@media (max-width: 900px) {
-  .jh { height: auto; max-height: none; min-height: 0; }
-  .jh-slide { position: relative; opacity: 1; visibility: visible; display: none; }
-  .jh-slide.is-on, .jh-slide:first-child { display: block; }
-  .jh-slide:first-child:not(.is-on) { display: none; }
-  .jh-in { flex-direction: column; align-items: stretch; padding: 56px 24px 92px; gap: 30px; }
-  .jh h1, .jh-h { font-size: var(--hero-title-mobile, clamp(25px, 7.2vw, 29px)); line-height: 1.5; }
-  .jh-copy { max-width: none; }
-  .jh-panel { flex-basis: auto; }
-  .jh-dots { left: 24px; bottom: 30px; }
-  .jh-dots button { width: 38px; }
-  .jh-scroll { display: none; }
+.jh-dots button:is(:hover, :focus-visible)::after { background: var(--jii-gold, #806129); }
+.jh-dots button[aria-current="true"]::after {
+  height: 5px;
+  background: var(--ink, #1a2a4a);
 }
 
+@media (max-width: 700px) {
+  .jh-in { align-content: start; padding-top: 22px; gap: 15px; }
+  html[lang="ja"] .jh h1 { font-size: clamp(20px, 5.4vw, 24px); }
+  .jh-in:has(.jh-photo, .jh-panel) { grid-template-columns: minmax(0, 1fr); }
+  .jh-in:not(:has(.jh-photo, .jh-panel)) .jh-copy { margin-inline: 0; text-align: start; }
+  .jh-in .jh-copy:only-child .jh-lead { margin-inline: 0; }
+  .jh-photo { max-height: 148px; }
+  .jh-panel { padding: 8px 12px; }
+  .jh-rows li { padding-block: 4px; }
+}
+@media (max-width: 350px) {
+  .jh h1, .jh-h { font-size: 21px; }
+  .jh-date { flex-basis: 33px; }
+  .jh-tag { flex-basis: 62px; }
+}
 @media (prefers-reduced-motion: reduce) {
-  .jh-slide { transition: none; }
-  .jh-dot { animation: none; }
+  .jh-slide.is-on { transition: none; }
 }
 
-/* ===================================================================
-   The band directly under the hero - two cards, Nikkato's banner shape.
-
-   White, not navy: the hero above is navy, so a navy band read as one
-   continuous block with no break. Nikkato's banners sit on white with a
-   hairline border, and that is what separates them from the hero.
-
-   Neither card carries a photograph. Both left panels are type: a step
-   list and the newsletter masthead. Stock photography read as generic,
-   and a real post cover names one company and dates the moment that post
-   stops being the newest. Type ages at nobody's pace and cannot be
-   cropped. One line of copy per card - these are doors, not paragraphs.
-   =================================================================== */
-.jb { background: #fff; padding: 64px 0 68px; }
+/* Process and newsletter links */
+.jb { background: #fff; padding: clamp(22px, 3.8vw, 42px) 0; }
 .jb-in { max-width: 1100px; margin: 0 auto; padding: 0 48px; }
 .jb-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
 
@@ -309,15 +242,17 @@
   color: var(--text-mid, #4a5566); line-height: 1.7; }
 .jb-go { align-self: flex-start; margin-top: 4px;
   font-family: var(--sans, 'Noto Sans JP', sans-serif); font-size: 12px; letter-spacing: .06em;
-  color: #fff; background: var(--ink, #1a2a4a); padding: 9px 20px; transition: background .15s; }
-.jb-card:hover .jb-go { background: var(--accent, #9a7838); }
+  color: var(--ink, #1a2a4a); border-bottom: 1px solid var(--jii-gold, #806129); padding: 2px 0; }
+.jb-card:hover .jb-go { color: var(--jii-gold, #806129); }
 
 @media (max-width: 900px) { .jb-grid { grid-template-columns: 1fr; } }
 @media (max-width: 560px) {
-  .jb { padding: 44px 0 48px; }
-  .jb-in { padding: 0 22px; }
+  .jb-in { padding: 0 20px; }
+  .jb-grid { gap: 14px; }
+  .jb-steps { gap: 6px; padding: 13px 20px; }
+  .jb-body { padding: 15px 20px; }
   .jb-card { flex-direction: column; }
-  .jb-fig { flex: 0 0 auto; aspect-ratio: 3 / 2; }
+  .jb-fig { flex: 0 0 auto; min-height: 126px; }
 }
 
 /* Card titles break between clauses, not inside a word — same device as the
@@ -401,10 +336,7 @@
 /* ---- English page type fitting ----
    The JP letter-spacing and line-height are for kanji; on the EN page the
    same values make the serif look loose. */
-html[lang="en"] .jh h1, html[lang="en"] .jh-h { letter-spacing: 0; line-height: 1.3; }
-html[lang="en"] .jh-lead { max-width: 560px; line-height: 1.8; }
 html[lang="en"] .jb-t { letter-spacing: 0; }
-html[lang="en"] .jh-copy,
 html[lang="en"] .svr-tx,
 html[lang="en"] .voice-card2 { overflow-wrap: break-word; }
 
@@ -458,7 +390,7 @@ html[lang="en"] .svr-tx h3 { letter-spacing: 0; }
 .voices .voice-grid { gap: 18px; align-items: stretch; }
 .voices .voice-card2 {
   position: relative; overflow: hidden; display: flex; flex-direction: column;
-  min-height: 440px; padding: 34px 30px 30px; border: 0;
+  padding: 25px 24px; border: 0;
   border-top: 3px solid var(--accent, #9a7838); box-shadow: none;
 }
 .voices .voice-card2:nth-child(1) { background: #f6f1e8; }
@@ -476,7 +408,7 @@ html[lang="en"] .svr-tx h3 { letter-spacing: 0; }
   line-height: 1.25; white-space: normal;
 }
 .voices .voice-pull {
-  position: relative; z-index: 1; margin: 26px 0 22px;
+  position: relative; z-index: 1; margin: 15px 0 14px;
   font-family: var(--serif, 'Noto Serif JP', 'Yu Mincho', serif);
   font-size: clamp(18px, 1.55vw, 21px); font-weight: 400; line-height: 1.72;
   letter-spacing: .025em; color: var(--ink, #1a2a4a);
@@ -503,9 +435,8 @@ html[lang="en"] .svr-tx h3 { letter-spacing: 0; }
 }
 html[lang="en"] .voices .voice-pull { letter-spacing: 0; line-height: 1.55; }
 @media (max-width: 900px) {
-  .voices { padding: 54px 0 62px; }
   .voices .voice-grid { gap: 14px; }
-  .voices .voice-card2 { min-height: 0; padding: 30px 26px 28px; }
+  .voices .voice-card2 { padding: 20px; }
   .voices .voice-pull { margin: 22px 0 18px; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -513,14 +444,9 @@ html[lang="en"] .voices .voice-pull { letter-spacing: 0; line-height: 1.55; }
 }
 
 /* Content-first corporate hierarchy (2026-08-31) */
-/* Fit each Japanese headline clause beside the disclosure panel. The copy
-   column narrows before the mobile layout starts, so use its width rather
-   than the viewport to keep the first headline on two desktop lines. */
-.jh h1,.jh-h{font-size:clamp(20px,4.8cqi,28px);font-weight:400;line-height:1.5;text-wrap:pretty}
-.jh-lead{max-width:650px;font-size:14px;line-height:1.9}
 .jb-d{font-size:15px;line-height:1.8}
-.nw{padding:64px 0 68px}
-.nw-head h2{font-size:clamp(23px,2.2vw,28px);font-weight:400;line-height:1.55}
+.nw{padding:clamp(32px,4.2vw,48px) 0}
+.nw-head h2{font-size:var(--jii-section-title,clamp(19px,2.2vw,23px));font-weight:400;line-height:1.5}
 .nw-context{font-size:15px;line-height:1.9}
 .nw-context-phrase{display:inline-block;max-width:100%}
 html[lang="ja"] .nw-in{grid-template-columns:240px minmax(0,1fr);gap:40px}
@@ -529,15 +455,12 @@ html[lang="ja"] .nw-in{grid-template-columns:240px minmax(0,1fr);gap:40px}
 .svr-tx{padding:50px 56px}
 .svr-tx h3{font-size:clamp(22px,2.1vw,27px);font-weight:400;line-height:1.55;text-wrap:pretty}
 .svr-tx p{font-size:16px;line-height:1.9}
-.voices{padding:68px 0 72px}
+.voices{padding:clamp(32px,4.6vw,54px) 0}
 .voices h2{text-wrap:balance}
 .voices .voice-card2 blockquote{font-size:14px;line-height:1.9}
 .voices .voice-card2 .voice-firm{font-size:12px;line-height:1.65}
 
 @media(max-width:760px){
-  .jh h1,.jh-h{font-size:clamp(22px,6vw,24px);line-height:1.5}
-  .jh-lead{font-size:14px;line-height:1.9}
-  .nw{padding:48px 0 52px}
   /* Match the language-specific desktop selector so it cannot outrank the
      earlier responsive rule. Without this, the Japanese homepage remains a
      240px + content-column grid and widens the whole page on phones. */
