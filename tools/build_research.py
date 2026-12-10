@@ -61,7 +61,7 @@ def shell(lang, route, title, description, body):
 <meta property="og:title" content="{title} | JII">
 <meta property="og:description" content="{description}">
 <meta property="og:url" content="{url}">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.svg?v=20261210" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;500&amp;family=Noto+Sans+JP:wght@300;400;500;600&amp;family=DM+Mono&amp;display=swap">

@@ -204,8 +204,8 @@ def head(lang, title, desc, canon, alt_ja, alt_en, noindex=False):
       f'<link rel="alternate" hreflang="ja" href="{esc(alt_ja)}">\n'
       f'<link rel="alternate" hreflang="en" href="{esc(alt_en)}">\n'
       f'<link rel="alternate" hreflang="x-default" href="{esc(alt_ja)}">\n'
-      '<link rel="icon" type="image/svg+xml" href="/favicon.svg">\n'
-      '<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">\n'
+      '<link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261210">\n'
+      '<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=20261210">\n'
       f'{FONTS}\n<style>{CSS}</style>\n'
       '<script src="/assets/locale-switcher.js" defer></script>\n</head>\n')
 

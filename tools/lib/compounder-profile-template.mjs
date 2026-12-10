@@ -205,11 +205,11 @@ ${isArchived(article) ? '  <meta name="robots" content="noindex,follow">\n' : ''
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="${SITE_ORIGIN}/og/compounders/${escapeHtml(ticker)}.png">
   <meta name="twitter:image:alt" content="${escapeHtml(imageAlt)}">
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
-  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
-  <link rel="shortcut icon" type="image/svg+xml" href="/favicon.svg">
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=20261210">
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png?v=20261210">
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png?v=20261210">
+  <link rel="shortcut icon" type="image/svg+xml" href="/favicon.svg?v=20261210">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=20261210">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <script src="/assets/locale-switcher.js" defer></script>

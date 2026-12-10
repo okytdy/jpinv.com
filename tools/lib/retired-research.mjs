@@ -13,7 +13,7 @@ function shell(lang, canonical, title, body, nav, refresh = '') {
 <title>${title} | JII</title>
 <link rel="canonical" href="${origin}${canonical}">
 ${refresh}
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.svg?v=20261210" type="image/svg+xml">
 <link rel="stylesheet" href="/assets/site.css?v=20260831c">
 ${nav}
 </head>
