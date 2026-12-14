@@ -107,6 +107,7 @@
   var FOOTER = [
     { head: S("サービス"), items: [
         { ja: "開示翻訳",   en: "Disclosure translation",  jaHref: "/%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9/%E9%96%8B%E7%A4%BA%E7%BF%BB%E8%A8%B3/", enHref: "/en/services/disclosure-translation/" },
+        { ja: "英文レビュー", en: "English Disclosure Review", jaHref: "/%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9/disclosure-review/", enHref: "/en/services/disclosure-review/", mobileMenu: true },
         { ja: "IR通訳",     en: "IR interpretation",       jaHref: "/%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9/IR%E9%80%9A%E8%A8%B3/",                 enHref: "/en/services/ir-interpretation/" },
         { ja: "継続翻訳・IR相談", en: "Ongoing translation and IR consultation", jaHref: "/%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9/%E7%B6%99%E7%B6%9AIR%E6%94%AF%E6%8F%B4/", enHref: "/en/services/ongoing-ir-support/" },
         { ja: "招集通知・有報・統合報告書翻訳", en: "AGM notice and annual report", jaHref: "/%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9/%E6%8B%9B%E9%9B%86%E9%80%9A%E7%9F%A5%E3%83%BB%E6%9C%89%E5%A0%B1%E3%83%BB%E7%B5%B1%E5%90%88%E5%A0%B1%E5%91%8A%E6%9B%B8%E7%BF%BB%E8%A8%B3/", enHref: "/en/services/annual-agm-translation/" },
@@ -463,9 +464,12 @@
     linksHtml += '<li><a href="' + esc(h) + '"' + (on ? ' class="jn-on" aria-current="page"' : '') + '>' + esc(label(s)) + '</a>' +
                  (s.panel ? panelFor(s) : '') + '</li>';
     menuHtml += '<a href="' + esc(h) + '">' + esc(label(s)) + '</a>';
-    if (s.en === "Research") {
-      FOOTER.find(function (column) { return column.head === s; }).items.forEach(function (item) {
-        menuHtml += '<a class="jn-menu-sub" href="' + esc(href(item)) + '">' + esc(label(item)) + '</a>';
+    var mobileColumn = FOOTER.find(function (column) { return column.head === s; });
+    if (mobileColumn) {
+      mobileColumn.items.forEach(function (item) {
+        if (s.en === "Research" || item.mobileMenu) {
+          menuHtml += '<a class="jn-menu-sub" href="' + esc(href(item)) + '">' + esc(label(item)) + '</a>';
+        }
       });
     }
   }
