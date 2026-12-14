@@ -30,8 +30,7 @@
   const numbers = new Intl.NumberFormat(language);
   const rates = new Map(
     Array.from(document.querySelectorAll('[data-quote-rate]'), ({ dataset }) => [dataset.quoteRate, {
-      low: Number(dataset.rate),
-      high: Number(dataset.rateHigh ?? dataset.rate),
+      rate: Number(dataset.rate),
       perPage: Number(dataset.layoutRate ?? 0),
     }]),
   );
@@ -65,7 +64,7 @@
 
   function updateEstimate() {
     const englishSource = direction.value === 'en-ja';
-    const { low, high, perPage } = rates.get(englishSource ? 'en-ja' : documentType.value);
+    const { rate, perPage } = rates.get(englishSource ? 'en-ja' : documentType.value);
     const hasLayout = perPage > 0;
 
     documentField.hidden = englishSource;
@@ -84,14 +83,12 @@
 
     const count = volume.valueAsNumber;
     const layoutFee = hasLayout ? pages.valueAsNumber * perPage : 0;
-    const translationFee = count * low;
-    const lowFee = translationFee + layoutFee;
-    const highFee = count * high + layoutFee;
+    const translationFee = count * rate;
     if (hasLayout) {
       translationCost.textContent = '¥' + numbers.format(translationFee);
       layoutCost.textContent = '¥' + numbers.format(layoutFee);
     }
-    const fee = '¥' + numbers.format(lowFee) + (lowFee === highFee ? '' : '–¥' + numbers.format(highFee));
+    const fee = '¥' + numbers.format(translationFee + layoutFee);
     result.textContent = fee;
     estimateLink.hidden = false;
 
