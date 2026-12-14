@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Pricing | English IR Support Fees | JII</title>
-<meta name="description" content="IR translation and investor-meeting interpreting rates, from ¥6 per Japanese character for earnings releases and ¥50,000 per half day (excl. tax).">
+<meta name="description" content="IR translation rates: ¥10 per Japanese character for earnings releases and ¥12 for earnings presentations and medium-term plans, plus ¥1,000 per page for layout.">
 <meta property="og:title" content="Pricing | English IR Support Fees | JII">
-<meta property="og:description" content="IR translation and investor-meeting interpreting rates, from ¥6 per Japanese character for earnings releases and ¥50,000 per half day (excl. tax).">
+<meta property="og:description" content="IR translation rates: ¥10 per Japanese character for earnings releases and ¥12 for earnings presentations and medium-term plans, plus ¥1,000 per page for layout.">
 <meta property="og:url" content="https://jpinv.com/en/pricing/">
 <link rel="canonical" href="https://jpinv.com/en/pricing/">
 <link rel="alternate" hreflang="en" href="https://jpinv.com/en/pricing/">
@@ -32,7 +32,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;500&family=Noto+Sans+JP:wght@300;400;500&family=DM+Mono:wght@400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/site.css?v=20260831c">
 <link rel="stylesheet" href="/assets/offer.css?v=20261210layout">
-<link rel="stylesheet" href="/assets/pricing.css?v=20261210c">
+<link rel="stylesheet" href="/assets/pricing.css?v=20261215-rates">
 <script src="/assets/locale-switcher.js" defer></script>
 
 <script type="application/ld+json">
@@ -41,7 +41,7 @@
   "@type": "WebPage",
   "url": "https://jpinv.com/en/pricing/",
   "name": "Pricing | English IR Support Fees | JII",
-  "description": "IR translation and investor-meeting interpreting rates, from ¥6 per Japanese character for earnings releases and ¥50,000 per half day (excl. tax).",
+  "description": "IR translation rates: ¥10 per Japanese character for earnings releases and ¥12 for earnings presentations and medium-term plans, plus ¥1,000 per page for layout.",
   "inLanguage": "en"
 }
 </script></head>
@@ -58,12 +58,12 @@
         <article class="offer-card price-card" id="translation-rate" aria-labelledby="translation-title">
           <h2 id="translation-title">Translation</h2>
           <dl class="price-rates">
-          <div><dt>Japanese to English: earnings releases and timely disclosures</dt><dd><span class="price-rate-amount">¥6–9</span><span class="price-rate-unit"> per Japanese character</span></dd></div>
-          <div><dt>Japanese to English: earnings presentations (PowerPoint, slide formatting included)</dt><dd>Quoted individually</dd></div>
-          <div><dt>Japanese to English: integrated reports, securities reports and medium-term plans</dt><dd><span class="price-rate-amount">¥10–14</span><span class="price-rate-unit"> per Japanese character</span></dd></div>
-          <div><dt>English to Japanese: IR documents</dt><dd><span class="price-rate-amount">¥12–22</span><span class="price-rate-unit"> per English word</span></dd></div>
+          <div data-quote-rate="earnings-release" data-rate="10"><dt>Japanese to English: earnings releases</dt><dd><span class="price-rate-amount">¥10</span><span class="price-rate-unit"> per Japanese character</span></dd></div>
+          <div data-quote-rate="timely-disclosure" data-rate="6" data-rate-high="9"><dt>Japanese to English: timely disclosures</dt><dd><span class="price-rate-amount">¥6–9</span><span class="price-rate-unit"> per Japanese character</span></dd></div>
+          <div data-quote-rate="presentation-plan" data-rate="12" data-layout-rate="1000"><dt>Japanese to English: earnings presentations and medium-term management plans</dt><dd><span class="price-rate-amount">¥12</span><span class="price-rate-unit"> per Japanese character</span><span class="price-rate-layout">+ ¥1,000 per page for layout</span></dd></div>
+          <div data-quote-rate="report" data-rate="12"><dt>Japanese to English: integrated reports and securities reports</dt><dd><span class="price-rate-amount">¥12</span><span class="price-rate-unit"> per Japanese character</span></dd></div>
+          <div data-quote-rate="en-ja" data-rate="15"><dt>English to Japanese: IR documents</dt><dd><span class="price-rate-amount">¥15</span><span class="price-rate-unit"> per English word</span></dd></div>
           </dl>
-          <p class="price-example">Example: A 5,000-character Japanese earnings release costs an estimated ¥30,000–45,000.</p>
           <p class="price-fineprint price-rush">Rush translation costs 20% more than the standard rate.</p>
           <a class="offer-link" href="#contact" data-rfq-service="translation" data-rfq-source="pricing_translation">Request a quote</a>
           <details class="price-calculator" id="instant-quote" hidden>
@@ -75,7 +75,7 @@
               </div>
               <div class="quote-field">
                 <label for="quote-document">Document type</label>
-                <select id="quote-document"><option value="standard">Earnings releases and timely disclosures</option><option value="strategic">Integrated reports, securities reports and medium-term plans</option></select>
+                <select id="quote-document"><option value="earnings-release">Earnings releases</option><option value="timely-disclosure">Timely disclosures</option><option value="presentation-plan">Earnings presentations and medium-term management plans</option><option value="report">Integrated reports and securities reports</option></select>
               </div>
               <div class="quote-field">
                 <label for="quote-count">Source volume</label>
@@ -84,9 +84,17 @@
                   <span class="quote-unit" id="quote-unit" data-characters="characters" data-words="words">characters</span>
                 </div>
               </div>
+              <div class="quote-field" hidden>
+                <label for="quote-pages">Number of pages for layout</label>
+                <input id="quote-pages" type="number" inputmode="numeric" min="1" max="1000000" step="1" autocomplete="off" data-singular="page" data-plural="pages" disabled>
+              </div>
             </div>
+            <dl class="price-rates" id="quote-breakdown" hidden>
+              <div><dt>Translation fee</dt><dd id="quote-translation-fee"></dd></div>
+              <div><dt>Layout fee</dt><dd id="quote-layout-fee"></dd></div>
+            </dl>
             <label class="quote-estimate-label" for="quote-result">Estimated fee (excl. tax)</label>
-            <output class="quote-result" id="quote-result" for="quote-direction quote-document quote-count" aria-live="polite" data-empty="Enter the source volume" data-tax="Estimated fee (excl. tax)">Enter the source volume</output>
+            <output class="quote-result" id="quote-result" data-pages-empty="Enter the source volume and page count." for="quote-direction quote-document quote-count quote-pages" aria-live="polite" data-empty="Enter the source volume" data-tax="Estimated fee (excl. tax)">Enter the source volume</output>
             <a class="offer-link" id="quote-cta" href="#contact" hidden>Request a quote for this estimate</a>
           </details>
         </article>
@@ -157,7 +165,7 @@
     </div></div>
   </section>
 </main>
-<script src="/assets/pricing.js?v=20261210" defer></script>
+<script src="/assets/pricing.js?v=20261215-rates" defer></script>
 <script src="/assets/nav.js?v=192a1b15ab" defer></script>
 </body>
 </html>

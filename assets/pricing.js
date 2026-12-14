@@ -9,8 +9,13 @@
   const documentType = document.getElementById('quote-document');
   const documentField = documentType.closest('.quote-field');
   const volume = document.getElementById('quote-count');
+  const pages = document.getElementById('quote-pages');
+  const pageField = pages.closest('.quote-field');
   const unit = document.getElementById('quote-unit');
   const result = document.getElementById('quote-result');
+  const breakdown = document.getElementById('quote-breakdown');
+  const translationCost = document.getElementById('quote-translation-fee');
+  const layoutCost = document.getElementById('quote-layout-fee');
   const estimateLink = document.getElementById('quote-cta');
   const contact = document.getElementById('contact');
   const attachedEstimate = document.getElementById('attached-estimate');
@@ -23,6 +28,13 @@
 
   const language = document.documentElement.lang;
   const numbers = new Intl.NumberFormat(language);
+  const rates = new Map(
+    Array.from(document.querySelectorAll('[data-quote-rate]'), ({ dataset }) => [dataset.quoteRate, {
+      low: Number(dataset.rate),
+      high: Number(dataset.rateHigh ?? dataset.rate),
+      perPage: Number(dataset.layoutRate ?? 0),
+    }]),
+  );
   const baseSource = 'pricing';
   const estimateSource = 'pricing_instant_quote';
   const initialSubmitLabel = submit.textContent;
@@ -47,23 +59,50 @@
     setEstimate('');
   }
 
+  function positiveInteger(field) {
+    return field.validity.valid && Number.isSafeInteger(field.valueAsNumber) && field.valueAsNumber > 0;
+  }
+
   function updateEstimate() {
     const englishSource = direction.value === 'en-ja';
-    const count = volume.valueAsNumber;
-    const validCount = volume.validity.valid && Number.isInteger(count) && count > 0;
-    const [low, high] = englishSource ? [12, 22] : documentType.value === 'strategic' ? [10, 14] : [6, 9];
+    const { low, high, perPage } = rates.get(englishSource ? 'en-ja' : documentType.value);
+    const hasLayout = perPage > 0;
 
     documentField.hidden = englishSource;
     documentType.disabled = englishSource;
+    pageField.hidden = !hasLayout;
+    pages.disabled = !hasLayout;
     unit.textContent = englishSource ? unit.dataset.words : unit.dataset.characters;
-    const fee = validCount ? '¥' + numbers.format(count * low) + '–¥' + numbers.format(count * high) : '';
-    result.textContent = fee || result.dataset.empty;
-    estimateLink.hidden = !fee;
-    if (!fee) return '';
+
+    const valid = positiveInteger(volume) && (!hasLayout || positiveInteger(pages));
+    breakdown.hidden = !hasLayout || !valid;
+    if (!valid) {
+      result.textContent = hasLayout ? result.dataset.pagesEmpty : result.dataset.empty;
+      estimateLink.hidden = true;
+      return '';
+    }
+
+    const count = volume.valueAsNumber;
+    const layoutFee = hasLayout ? pages.valueAsNumber * perPage : 0;
+    const translationFee = count * low;
+    const lowFee = translationFee + layoutFee;
+    const highFee = count * high + layoutFee;
+    if (hasLayout) {
+      translationCost.textContent = '¥' + numbers.format(translationFee);
+      layoutCost.textContent = '¥' + numbers.format(layoutFee);
+    }
+    const fee = '¥' + numbers.format(lowFee) + (lowFee === highFee ? '' : '–¥' + numbers.format(highFee));
+    result.textContent = fee;
+    estimateLink.hidden = false;
 
     const scope = englishSource ? chosenLabel(direction) : chosenLabel(documentType);
     const quantity = numbers.format(count) + ' ' + unit.textContent;
-    return [scope, quantity, fee, result.dataset.tax].join(' · ');
+    const estimate = [scope, quantity];
+    if (hasLayout) {
+      const pageUnit = pages.valueAsNumber === 1 ? pages.dataset.singular : pages.dataset.plural;
+      estimate.push(numbers.format(pages.valueAsNumber) + ' ' + pageUnit);
+    }
+    return [...estimate, fee, result.dataset.tax].join(' · ');
   }
 
   function onEstimateInput() {
@@ -92,6 +131,7 @@
   direction.addEventListener('change', onEstimateInput);
   documentType.addEventListener('change', onEstimateInput);
   volume.addEventListener('input', onEstimateInput);
+  pages.addEventListener('input', onEstimateInput);
   estimateLink.addEventListener('click', () => {
     const estimate = updateEstimate();
     if (estimate) {

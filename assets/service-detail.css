@@ -227,3 +227,33 @@ html[lang="ja"] .sd-head-copy{max-width:720px;margin-top:13px;padding-top:0}
   .sd-photo-copy p{font-size:15px;line-height:1.9}
   .sd-final{padding:54px 0!important}
 }
+
+/* Compact Japanese disclosure translation page */
+.sd-disclosure .sd-final { padding: clamp(32px, 4.4vw, 54px) 0 !important; }
+.sd-page.sd-disclosure .sd-head { margin-bottom: 20px; }
+.sd-page.sd-disclosure #approach .sd-head { margin-bottom: 0; }
+.sd-disclosure .sd-disclosure-documents {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(20px, 3vw, 44px);
+}
+.sd-disclosure-illustration {
+  width: 100%;
+  height: auto;
+  border-radius: 4px;
+}
+.sd-disclosure-types { margin: 0; border-top: 1px solid var(--ink); }
+.sd-disclosure-types > div { padding: 11px 0; border-bottom: 1px solid var(--rule); }
+.sd-disclosure-types dt { font-weight: 600; color: var(--ink); }
+.sd-disclosure-types dd { margin: 2px 0 0; color: var(--text-mid); font-size: .91rem; }
+.sd-disclosure .sd-process { padding: 0; list-style: none; }
+.sd-disclosure-nda { margin: 20px 0 0; color: var(--text-mid); font-size: .91rem; }
+@media (max-width: 760px) {
+  .sd-disclosure .sd-disclosure-documents { grid-template-columns: minmax(0, 1fr); }
+  .sd-disclosure .sd-process { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 12px; }
+  .sd-disclosure .sd-process::before { display: none; }
+  .sd-disclosure .sd-step { grid-template-columns: 34px minmax(0, 1fr); gap: 7px; align-items: center; }
+  .sd-disclosure .sd-step i { grid-row: auto; width: 34px; height: 34px; }
+  .sd-disclosure .sd-step h3 { align-self: auto; font-size: 14px; }
+}

@@ -64,10 +64,16 @@
   background: var(--bg-soft);
 }
 
-.price-example {
-  margin-top: 12px;
+.price-rate-layout {
+  display: block;
   color: var(--text-mid);
-  font-size: .86rem;
+  font-size: .82rem;
+  font-weight: 400;
+  line-height: 1.55;
+}
+
+#quote-breakdown {
+  margin-top: 12px;
 }
 
 .price-card .price-fineprint {
@@ -312,6 +318,17 @@
     color: var(--text-mid);
     font-size: .76rem;
     font-weight: 400;
+  }
+}
+
+@media (max-width: 560px) {
+  .price-rates > [data-layout-rate] {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+  }
+
+  .price-rates > [data-layout-rate] dd {
+    text-align: left;
   }
 }
 

@@ -6,7 +6,11 @@ const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const load=p=>JSON.parse(fs.readFileSync(path.join(root,p),'utf8'));
 const ja=load('content/free-trial/ja.json'),english=load('content/free-trial/en.json');
 const fields={ホーム:['見出し','導入','主ボタン','AIリンク','AI注記'],開示翻訳:['見出し','導入','条件','進め方','主ボタン','AIリンク','AI説明'],問い合わせ:['選択項目','案内']};
-for(const copy of [ja,english.copy])for(const [section,keys] of Object.entries(fields))for(const key of keys)if(typeof copy?.[section]?.[key]!=='string'||!copy[section][key].trim())throw Error(`Missing copy: ${section}.${key}`);
+for(const copy of [ja,english.copy])for(const [section,keys] of Object.entries(fields))for(const key of keys){
+ const value=copy?.[section]?.[key];
+ const optionalIntro=section==='開示翻訳'&&key==='導入';
+ if(typeof value!=='string'||(!optionalIntro&&!value.trim()))throw Error(`Missing copy: ${section}.${key}`);
+}
 const hash=s=>createHash('sha256').update(s).digest('hex');
 if(english.sourceSha256!==hash(JSON.stringify(ja)))throw Error('Review English against the current Japanese source before building.');
 const escape=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -38,7 +42,8 @@ for(const locale of ['ja','en']){
  homeHtml=insert(homeHtml,'free-sample',homeBlock,/<section\b[^>]*class="voices"|<section\b[^>]*class="voices /);
  homeHtml=asset(homeHtml,'free-trial.css','link');fs.writeFileSync(homePath,homeHtml);
  const servicePath=path.join(root,decodeURI(route).slice(1),'index.html');let serviceHtml=fs.readFileSync(servicePath,'utf8');
- const serviceBlock=`<section class="jii-trial jii-trial-detail" id="free-trial" aria-labelledby="free-trial-title"><div class="wrap"><h2 class="mincho-lg" id="free-trial-title">${s('見出し')}</h2><p>${s('導入')}</p><p class="jii-trial-terms">${s('条件')}</p><p>${s('進め方')}</p><a class="btn btn-primary jii-trial-cta" href="${encodeURI(contact)}?inquiry=translation-trial#inquiry-form">${s('主ボタン')}</a><div class="jii-trial-ai"><a href="${tool('service')}">${s('AIリンク')}</a><p>${s('AI説明')}</p></div></div></section>`;
+ const serviceIntro=service['導入'].trim()?`<p>${s('導入')}</p>`:'';
+ const serviceBlock=`<section class="jii-trial jii-trial-detail" id="free-trial" aria-labelledby="free-trial-title"><div class="wrap"><h2 class="mincho-lg" id="free-trial-title">${s('見出し')}</h2>${serviceIntro}<p class="jii-trial-terms">${s('条件')}</p><p>${s('進め方')}</p><a class="btn btn-primary jii-trial-cta" href="${encodeURI(contact)}?inquiry=translation-trial#inquiry-form">${s('主ボタン')}</a><div class="jii-trial-ai"><a href="${tool('service')}">${s('AIリンク')}</a><p>${s('AI説明')}</p></div></div></section>`;
  serviceHtml=insert(serviceHtml,'trial-details',serviceBlock,/<section\b[^>]*id="process"/);
  if(!serviceHtml.includes('href="#free-trial"'))serviceHtml=serviceHtml.replace(/(<nav\b[^>]*class="sd-local"[^>]*>[\s\S]*?)(<\/nav>)/,(_,content,end)=>content+`<a href="#free-trial">${h('見出し')}</a>`+end);
  serviceHtml=asset(serviceHtml,'free-trial.css','link');fs.writeFileSync(servicePath,serviceHtml);
