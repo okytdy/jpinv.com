@@ -5,7 +5,7 @@ import {fileURLToPath} from 'node:url';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const load=p=>JSON.parse(fs.readFileSync(path.join(root,p),'utf8'));
 const ja=load('content/free-trial/ja.json'),english=load('content/free-trial/en.json');
-const fields={ホーム:['見出し','導入','主ボタン','AIリンク','AI注記'],開示翻訳:['見出し','条件','進め方','主ボタン','AIリンク','AI説明','見積もり','AI見出し','依頼見出し','試訳見出し'],問い合わせ:['選択項目','案内']};
+const fields={ホーム:['見出し','導入','主ボタン','AIリンク','AI注記'],開示翻訳:['見出し','条件','進め方','主ボタン','AIリンク','AI説明','見積もり','AI見出し','依頼見出し','試訳見出し','担当者の確認'],問い合わせ:['選択項目','案内']};
 for(const copy of [ja,english.copy])for(const [section,keys] of Object.entries(fields))for(const key of keys){
  const value=copy?.[section]?.[key];
  if(typeof value!=='string'||!value.trim())throw Error(`Missing copy: ${section}.${key}`);
@@ -54,15 +54,16 @@ for(const locale of ['ja','en']){
   <div class="wrap">
     <h2 class="mincho-lg" id="free-trial-title">${s('見出し')}</h2>
     <div class="sd-disclosure-free-options">
-      <div>
-        <h3>${s('試訳見出し')}</h3>
+      <div class="svc-choice svc-choice--human">
+        <h3><span class="svc-icon" data-icon="person" aria-hidden="true"><i></i></span>${s('試訳見出し')}</h3>
+        <p class="svc-choice-lead">${s('担当者の確認')}</p>
         <p>${s('条件')}</p>
-        <a href="${encodeURI(contact)}?inquiry=translation-trial#inquiry-form">${s('主ボタン')}</a>
+        <a class="svc-choice-action" href="${encodeURI(contact)}?inquiry=translation-trial#inquiry-form">${s('主ボタン')}<span aria-hidden="true">→</span></a>
       </div>
-      <div class="sd-disclosure-ai">
-        <h3 id="disclosure-ai-title">${s('AI見出し')}</h3>
+      <div class="sd-disclosure-ai svc-choice svc-choice--ai">
+        <h3 id="disclosure-ai-title"><span class="svc-icon" data-icon="screen" aria-hidden="true"><i></i></span>${s('AI見出し')}</h3>
         <p>${s('AI説明')}</p>
-        <a href="${tool('service')}">${s('AIリンク')}</a>
+        <a class="svc-choice-action" href="${tool('service')}">${s('AIリンク')}<span aria-hidden="true">→</span></a>
       </div>
     </div>
   </div>
