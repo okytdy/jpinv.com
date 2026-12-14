@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
 import fs from "node:fs";
-import { correctionsArchive, irTools, servicesOverview, toolsHub } from "./lib/ir-tools.mjs";
+import { correctionsArchive, irTools, toolsHub } from "./lib/ir-tools.mjs";
 
 const root = new URL("../", import.meta.url);
 const read = path => fs.readFileSync(new URL(path, root), "utf8").replaceAll("\r\n", "\n");
@@ -32,7 +32,7 @@ function verifyLabels(labels, keys, context, allowEmpty = []) {
 
 if (!copy.ja || !copy.en || Object.keys(copy).length !== 2) throw new Error("Both dashboard languages are required");
 for (const [lang, labels] of Object.entries(copy)) {
-  verifyLabels({ title: labels.title, description: labels.description, servicesLink: labels.servicesLink }, ["title", "description", "servicesLink"], lang);
+  verifyLabels({ title: labels.title, description: labels.description }, ["title", "description"], lang);
   if ("searchTitle" in labels) verifyLabels({ searchTitle: labels.searchTitle }, ["searchTitle"], lang);
   verifyLabels(labels.timing, ["full", "short"], lang + ".timing");
   verifyLabels(labels.archive, ["link", "title", "search", "more", "empty", "sources", "back"], lang + ".archive");
@@ -71,7 +71,6 @@ for (const lang of ["ja", "en"]) {
   const values = {
     lang, canonical, title: encode(content.title), pageTitle: encode((content.searchTitle ?? content.title) + " | JII"),
     description: encode(content.description), archiveUrl: correctionsArchive, archiveLink: encode(content.archive.link),
-    servicesUrl: encode(servicesOverview[lang]), servicesLink: encode(content.servicesLink),
     css: version(read("assets/ir-tools.css")), nav: version(nav.replace(/(assets\/(?:nav\.js|hero\.js|hero\.css)\?v=)[0-9a-zA-Z]+/g, "$1")),
     script: version(read("assets/ir-dashboard.js")),
     cards: irTools.map(tool => card(tool, lang)).join("\n"),

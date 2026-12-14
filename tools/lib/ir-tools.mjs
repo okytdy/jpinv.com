@@ -1,6 +1,5 @@
 export const toolsHub = { ja: "/ir-tools/", en: "/en/ir-tools/" };
 export const correctionsArchive = "/ir-tools/corrections/";
-export const servicesOverview = { ja: "/サービス/", en: "/en/services/" };
 
 const worker = "https://tools.jpinv.com/ir-english-check/";
 const japaneseTracking = "source=website-ja-home&";
