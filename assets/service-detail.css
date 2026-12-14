@@ -291,7 +291,8 @@ html[lang="ja"] .sd-head-copy{max-width:720px;margin-top:13px;padding-top:0}
 .sd-disclosure #faq .sd-faq { max-width: 850px; }
 .sd-disclosure #faq .sd-answer p + p { margin-top: 8px; }
 
-.sd-disclosure-links { display: flex; flex-wrap: wrap; gap: 7px 24px; list-style: none; }
+.sd-disclosure-links,
+.sd-related-links { display: flex; flex-wrap: wrap; gap: 7px 24px; list-style: none; }
 .sd-disclosure-free-options {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -309,3 +310,18 @@ html[lang="ja"] .sd-head-copy{max-width:720px;margin-top:13px;padding-top:0}
   .sd-disclosure-rates,
   .sd-disclosure-free-options { grid-template-columns: minmax(0, 1fr); }
 }
+
+
+/* Shared typography for service detail pages. */
+.sd-service-page .sd-head h2,
+.sd-service-page .sd-photo-copy h2,
+.sd-service-page .ci-policy-heading h2 {
+  font-size: var(--jii-section-title, clamp(19px, 2.1vw, 23px));
+  font-weight: 400;
+}
+.sd-service-page .sd-head-copy {
+  font-size: inherit;
+  line-height: 1.9;
+}
+.sd-service-page .sd-hero-action { margin-top: 18px; }
+.sd-related-links a { text-underline-offset: .22em; }
