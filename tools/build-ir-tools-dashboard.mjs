@@ -33,6 +33,7 @@ function verifyLabels(labels, keys, context, allowEmpty = []) {
 if (!copy.ja || !copy.en || Object.keys(copy).length !== 2) throw new Error("Both dashboard languages are required");
 for (const [lang, labels] of Object.entries(copy)) {
   verifyLabels({ title: labels.title, description: labels.description }, ["title", "description"], lang);
+  if ("searchTitle" in labels) verifyLabels({ searchTitle: labels.searchTitle }, ["searchTitle"], lang);
   verifyLabels(labels.timing, ["full", "short"], lang + ".timing");
   verifyLabels(labels.archive, ["link", "title", "search", "more", "empty", "sources", "back"], lang + ".archive");
   for (const { key } of irTools) verifyLabels(labels.tools[key], ["title", "cue"], lang + "." + key, ["cue"]);
@@ -68,7 +69,7 @@ for (const lang of ["ja", "en"]) {
   const content = copy[lang];
   const canonical = "https://jpinv.com" + toolsHub[lang];
   const values = {
-    lang, canonical, title: encode(content.title), pageTitle: encode(content.title + " | JII"),
+    lang, canonical, title: encode(content.title), pageTitle: encode((content.searchTitle ?? content.title) + " | JII"),
     description: encode(content.description), archiveUrl: correctionsArchive, archiveLink: encode(content.archive.link),
     css: version(read("assets/ir-tools.css")), nav: version(nav.replace(/(assets\/(?:nav\.js|hero\.js|hero\.css)\?v=)[0-9a-zA-Z]+/g, "$1")),
     script: version(read("assets/ir-dashboard.js")),

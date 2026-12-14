@@ -47,6 +47,7 @@ const fileSet = new Set(publicFiles.map(relative));
 const tdnetPage = /^https:\/\/www2\.jpx\.co\.jp\/disc\/[0-9A-Z]{5}\/\d{18}\.pdf#page=[1-9]\d*$/;
 const irToolCollections = new Map(Object.entries(toolsHub).map(([locale, route]) =>
   [route, irTools.map(tool => tool[locale])]));
+const casebookContextLinks = [irTools.find(tool => tool.key === "check").ja, "/サービス/開示翻訳/"];
 const glossary = irTools.find(tool => tool.key === "glossary");
 const glossaryParents = new Map(Object.entries(toolsHub).map(([locale, route]) => [glossary[locale], route]));
 const legacyIrRoutes = new Map([
@@ -93,8 +94,11 @@ for (const file of htmlFiles) {
     }
   }
   if (sourceRoute === casebook) {
+    for (const href of casebookContextLinks) {
+      if (!targets.includes(href)) report("Casebook is missing a contextual link", source, href);
+    }
     for (const href of targets) {
-      if (href === "/ir-tools/" || href.startsWith("#")) continue;
+      if (href === toolsHub.ja || casebookContextLinks.includes(href) || href.startsWith("#")) continue;
       if (!tdnetPage.test(href)) {
         report("Casebook link must cite an exact TDnet PDF page", source, href);
       }
