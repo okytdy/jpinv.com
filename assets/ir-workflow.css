@@ -1,3 +1,29 @@
+main .ir-tool-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  color: #4d5667;
+  font: 500 13px/1.4 "Noto Sans JP", system-ui, sans-serif;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+main h1.ir-tool-title {
+  margin: 7px 0 14px;
+  color: #1a2a4a;
+  font: 700 clamp(22px, 2.5vw, 30px)/1.38 "Noto Sans JP", system-ui, sans-serif;
+  text-wrap: balance;
+}
+.ir-tool-title:lang(ja) { word-break: auto-phrase; }
+main h1.ir-tool-title::after { content: none; }
+main button.ir-tool-action { min-height: 44px; border-radius: 7px; }
+main h2.ir-workflow-title {
+  margin: 0 0 7px;
+  color: #1a2a4a;
+  font-size: 16px;
+  font-weight: 700;
+  line-height: 1.45;
+}
 .ir-flow {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -139,22 +165,16 @@
 .ir-flow-art[data-art="save"] i::before { inset: 17px 5px 4px; border: solid; border-width: 0 1.5px 1.5px; border-radius: 0 0 2px 2px; }
 .ir-flow-art[data-art="save"] i::after { inset: 10px 12px 12px; border: solid; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
 
-.ir-glossary-hero.ir-hero { padding: 13px 0 17px; background: #f4f6f9; }
-.ir-glossary-hero h1 { margin: 3px 0 0; font: 700 clamp(23px, 2.5vw, 30px)/1.38 var(--sans); text-wrap: balance; }
-.ir-glossary-hero h1::after { content: none; }
-.ir-glossary-hero .ir-reference-link {
-  display: inline-flex;
-  align-items: center;
-  min-height: 36px;
-  color: var(--text-mid);
-  font-size: 13px;
-  text-underline-offset: 3px;
+main .ir-glossary-hero.ir-hero {
+  padding: clamp(19px, 3.2vw, 34px) 0 0;
+  border: 0;
+  background: transparent;
 }
-.ir-glossary { padding-block-start: 14px; }
-.ir-glossary > .ir-flow { margin-bottom: 15px; }
+main .ir-glossary { padding-block-start: 0; }
 .ir-glossary #glossary-decks h2 { font: 700 17px/1.4 var(--sans); }
 
 @media (max-width: 580px) {
+  main button.ir-tool-action { inline-size: 100%; flex: 0 0 100%; }
   .ir-flow { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 13px; }
   .ir-flow > li { grid-template-rows: 36px auto; gap: 5px; padding: 8px 10px; }
   .ir-flow > li:nth-child(3) { border-inline-start: 0; }
@@ -165,4 +185,4 @@
   .ir-flow-art { width: 49px; height: 36px; }
   .ir-flow-label { font-size: 12px; }
 }
-@media print { .ir-flow { display: none; } }
+@media print { main .ir-tool-back, .ir-workflow { display: none; } }
