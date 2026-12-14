@@ -11,7 +11,7 @@ for(const copy of [ja,english.copy])for(const [section,keys] of Object.entries(f
  const optionalIntro=section==='開示翻訳'&&key==='導入';
  if(typeof value!=='string'||(!optionalIntro&&!value.trim()))throw Error(`Missing copy: ${section}.${key}`);
 }
-for(const key of ['見積もり','AI見出し']){
+for(const key of ['見積もり','AI見出し','依頼見出し','試訳見出し']){
  if(typeof ja['開示翻訳'][key]!=='string'||!ja['開示翻訳'][key].trim())throw Error('Missing Japanese disclosure copy: '+key);
 }
 const hash=s=>createHash('sha256').update(s).digest('hex');
@@ -47,29 +47,33 @@ for(const locale of ['ja','en']){
  const servicePath=path.join(root,decodeURI(route).slice(1),'index.html');let serviceHtml=fs.readFileSync(servicePath,'utf8');
  const serviceIntro=service['導入'].trim()?`<p>${s('導入')}</p>`:'';
  const englishServiceBlock=`<section class="jii-trial jii-trial-detail" id="free-trial" aria-labelledby="free-trial-title"><div class="wrap"><h2 class="mincho-lg" id="free-trial-title">${s('見出し')}</h2>${serviceIntro}<p class="jii-trial-terms">${s('条件')}</p><p>${s('進め方')}</p><a class="btn btn-primary jii-trial-cta" href="${encodeURI(contact)}?inquiry=translation-trial#inquiry-form">${s('主ボタン')}</a><div class="jii-trial-ai"><a href="${tool('service')}">${s('AIリンク')}</a><p>${s('AI説明')}</p></div></div></section>`;
- const japaneseServiceBlock=`<section id="process" class="sd-section sd-disclosure-section" aria-labelledby="free-trial-title">
-  <div class="wrap" id="free-trial">
+ const japaneseServiceBlock=`<section id="process" class="sd-section sd-disclosure-section" aria-labelledby="process-title">
+  <div class="wrap">
+    <h2 class="mincho-lg" id="process-title">${s('依頼見出し')}</h2>
+    <div class="sd-disclosure-prose"><p>${s('進め方')}</p></div>
+    <a class="btn btn-primary sd-disclosure-quote" href="${encodeURI(contact)}">${s('見積もり')}</a>
+  </div>
+</section>
+
+<section id="free-trial" class="sd-section sd-section--paper sd-disclosure-section" aria-labelledby="free-trial-title">
+  <div class="wrap">
     <h2 class="mincho-lg" id="free-trial-title">${s('見出し')}</h2>
-    <div class="sd-disclosure-prose">
-      <p>${s('進め方')}</p>
-      <p>${s('条件')}</p>
-    </div>
-    <div class="sd-disclosure-actions">
-      <a class="btn btn-primary" href="${encodeURI(contact)}">${s('見積もり')}</a>
-      <a class="btn btn-outline" href="${encodeURI(contact)}?inquiry=translation-trial#inquiry-form">${s('主ボタン')}</a>
+    <div class="sd-disclosure-free-options">
+      <div>
+        <h3>${s('試訳見出し')}</h3>
+        <p>${s('条件')}</p>
+        <a href="${encodeURI(contact)}?inquiry=translation-trial#inquiry-form">${s('主ボタン')}</a>
+      </div>
+      <div class="sd-disclosure-ai">
+        <h3 id="disclosure-ai-title">${s('AI見出し')}</h3>
+        <p>${s('AI説明')}</p>
+        <a href="${tool('service')}">${s('AIリンク')}</a>
+      </div>
     </div>
   </div>
 </section>`;
  const serviceBlock=locale==='ja'?japaneseServiceBlock:englishServiceBlock;
  serviceHtml=insert(serviceHtml,'trial-details',serviceBlock,/<section\b[^>]*id="process"/);
- if(locale==='ja'){
-  const aiBlock=`    <aside class="sd-disclosure-ai" aria-labelledby="disclosure-ai-title">
-      <h3 id="disclosure-ai-title">${s('AI見出し')}</h3>
-      <p><a href="${tool('service')}">${s('AIリンク')}</a></p>
-      <p>${s('AI説明')}</p>
-    </aside>`;
-  serviceHtml=insert(serviceHtml,'trial-ai',aiBlock,/<\/main>/);
- }
  if(!serviceHtml.includes('href="#free-trial"'))serviceHtml=serviceHtml.replace(/(<nav\b[^>]*class="sd-local"[^>]*>[\s\S]*?)(<\/nav>)/,(_,content,end)=>content+`<a href="#free-trial">${h('見出し')}</a>`+end);
  serviceHtml=asset(serviceHtml,'free-trial.css','link');fs.writeFileSync(servicePath,serviceHtml);
  const contactPath=path.join(root,decodeURI(contact).slice(1),'index.html');let contactHtml=fs.readFileSync(contactPath,'utf8');
