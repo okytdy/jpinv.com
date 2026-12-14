@@ -2,7 +2,7 @@
 
 import fs from "node:fs";
 import path from "node:path";
-import { correctionsArchive as casebook, irTools, toolsHub } from "./lib/ir-tools.mjs";
+import { correctionsArchive as casebook, irTools, servicesOverview, toolsHub } from "./lib/ir-tools.mjs";
 
 const root = path.resolve(import.meta.dirname, "..");
 const ignoredDirectories = new Set([".git", "node_modules"]);
@@ -47,6 +47,7 @@ const fileSet = new Set(publicFiles.map(relative));
 const tdnetPage = /^https:\/\/www2\.jpx\.co\.jp\/disc\/[0-9A-Z]{5}\/\d{18}\.pdf#page=[1-9]\d*$/;
 const irToolCollections = new Map(Object.entries(toolsHub).map(([locale, route]) =>
   [route, irTools.map(tool => tool[locale])]));
+const collectionServices = new Map(Object.entries(toolsHub).map(([locale, route]) => [route, servicesOverview[locale]]));
 const reviewRoutes = new Set(["/サービス/disclosure-review/", "/en/services/disclosure-review/"]);
 const casebookContextLinks = [irTools.find(tool => tool.key === "check").ja, "/サービス/disclosure-review/"];
 const glossary = irTools.find(tool => tool.key === "glossary");
@@ -85,10 +86,10 @@ for (const file of htmlFiles) {
   ];
   const approvedTools = irToolCollections.get(sourceRoute);
   if (approvedTools) {
-    const expected = [...approvedTools, casebook];
+    const expected = [...approvedTools, casebook, collectionServices.get(sourceRoute)];
     const links = targets.map(target => target.replaceAll("&amp;", "&"));
     if (links.length !== expected.length || expected.some((target, index) => links[index] !== target)) {
-      report("IR tools page must link to each approved tool in footer order, followed by the archive", source, links.join(", "));
+      report("IR tools page must link to each approved tool in footer order, followed by the archive and services overview", source, links.join(", "));
     }
     if (/JII-IR-CASEBOOK-START|class="rc-case"|assets\/ir-corrections\.js/.test(body)) {
       report("Correction records must stay in the archive", source, casebook);
