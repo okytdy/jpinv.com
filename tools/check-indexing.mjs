@@ -47,7 +47,8 @@ const fileSet = new Set(publicFiles.map(relative));
 const tdnetPage = /^https:\/\/www2\.jpx\.co\.jp\/disc\/[0-9A-Z]{5}\/\d{18}\.pdf#page=[1-9]\d*$/;
 const irToolCollections = new Map(Object.entries(toolsHub).map(([locale, route]) =>
   [route, irTools.map(tool => tool[locale])]));
-const casebookContextLinks = [irTools.find(tool => tool.key === "check").ja, "/料金/?service_type=editing_review#contact"];
+const reviewRoutes = new Set(["/サービス/disclosure-review/", "/en/services/disclosure-review/"]);
+const casebookContextLinks = [irTools.find(tool => tool.key === "check").ja, "/サービス/disclosure-review/"];
 const glossary = irTools.find(tool => tool.key === "glossary");
 const glossaryParents = new Map(Object.entries(toolsHub).map(([locale, route]) => [glossary[locale], route]));
 const legacyIrRoutes = new Map([
@@ -131,8 +132,8 @@ for (const file of htmlFiles) {
     if (glossaryParents.has(targetRoute) && glossaryParents.get(targetRoute) !== sourceRoute) {
       report("Glossary discovery link outside its tools collection", source, raw);
     }
-    if (targetRoute === casebook && !irToolCollections.has(sourceRoute)) {
-      report("Casebook discovery link outside the tools collection", source, raw);
+    if (targetRoute === casebook && !irToolCollections.has(sourceRoute) && !reviewRoutes.has(sourceRoute)) {
+      report("Casebook discovery link outside the tools collection or review service", source, raw);
     }
   }
 }
