@@ -37,6 +37,40 @@
     });
   }
 
+  for (const gallery of document.querySelectorAll('[data-svc-doc-browser]')) {
+    const nav = gallery.querySelector('.svc-doc-nav');
+    const picker = gallery.querySelector('.svc-doc-select');
+    const buttons = [...nav.querySelectorAll('button')];
+    const panels = [...gallery.querySelectorAll('.svc-doc-item')];
+    const first = panels[0].id;
+
+    const showDocument = (id) => {
+      picker.value = id;
+      for (const node of buttons) node.setAttribute('aria-pressed', String(node.getAttribute('aria-controls') === id));
+      for (const panel of panels) {
+        panel.open = panel.id === id;
+        panel.hidden = !panel.open;
+      }
+    };
+    const openDocumentAnchor = () => {
+      const id = location.hash.slice(1);
+      if (!panels.some((panel) => panel.id === id)) return;
+      showDocument(id);
+      requestAnimationFrame(() => document.getElementById(id).scrollIntoView());
+    };
+
+    gallery.classList.add('is-ready');
+    nav.hidden = false;
+    picker.hidden = false;
+    showDocument(first);
+    openDocumentAnchor();
+    window.addEventListener('hashchange', openDocumentAnchor);
+    for (const node of buttons) {
+      node.addEventListener('click', () => showDocument(node.getAttribute('aria-controls')));
+    }
+    picker.addEventListener('change', () => showDocument(picker.value));
+  }
+
   const disclosure = document.querySelector('.svc-page[data-svc-family="disclosure"]');
   if (!disclosure) return;
   const trackedLinks = {
