@@ -79,14 +79,18 @@ for (const file of htmlFiles) {
   const body = bodies.get(file);
   const sourceRoute = routeForFile(file);
   const source = relative(file);
+  const serviceToolsSection = /^\/(?:サービス\/|特急翻訳\/$|en\/services\/)/.test(sourceRoute)
+    ? body.match(/<section\b[^>]*\bdata-svc-section="tools"[^>]*>[\s\S]*?<\/section>/i)
+    : null;
   const targets = [
-    ...Array.from(body.matchAll(/<a\b[^>]*\bhref\s*=\s*["']([^"']+)["'][^>]*>/gi), (match) => match[1]),
-    ...Array.from(body.matchAll(/\bdata-share-url\s*=\s*["']([^"']+)["']/gi), (match) => match[1]),
+    ...body.matchAll(/<a\b[^>]*\bhref\s*=\s*["']([^"']+)["'][^>]*>/gi),
+    ...body.matchAll(/\bdata-share-url\s*=\s*["']([^"']+)["']/gi),
   ];
+  const hrefs = targets.map((match) => match[1]);
   const approvedTools = irToolCollections.get(sourceRoute);
   if (approvedTools) {
     const expected = [...approvedTools, casebook];
-    const links = targets.map(target => target.replaceAll("&amp;", "&"));
+    const links = hrefs.map(target => target.replaceAll("&amp;", "&"));
     if (links.length !== expected.length || expected.some((target, index) => links[index] !== target)) {
       report("IR tools page must link to each approved tool in footer order, followed by the archive", source, links.join(", "));
     }
@@ -96,17 +100,18 @@ for (const file of htmlFiles) {
   }
   if (sourceRoute === casebook) {
     for (const href of casebookContextLinks) {
-      if (!targets.includes(href)) report("Casebook is missing a contextual link", source, href);
+      if (!hrefs.includes(href)) report("Casebook is missing a contextual link", source, href);
     }
-    for (const href of targets) {
+    for (const href of hrefs) {
       if (href === toolsHub.ja || casebookContextLinks.includes(href) || href.startsWith("#")) continue;
       if (!tdnetPage.test(href)) {
         report("Casebook link must cite an exact TDnet PDF page", source, href);
       }
     }
-    if (!targets.some(href => tdnetPage.test(href))) report("Casebook is missing source PDFs", source, casebook);
+    if (!hrefs.some(href => tdnetPage.test(href))) report("Casebook is missing source PDFs", source, casebook);
   }
-  for (const raw of targets) {
+  for (const match of targets) {
+    const raw = match[1];
     if (!raw || raw.startsWith("#") || /^(?:mailto:|tel:|javascript:|data:)/i.test(raw)) continue;
     let url;
     try {
@@ -126,10 +131,16 @@ for (const file of htmlFiles) {
     const casebookParent = sourceRoute === casebook && targetRoute === "/ir-tools/";
     const legacyRedirect = legacyIrRoutes.get(sourceRoute) === targetRoute && redirects.has(sourceRoute);
     const glossaryParent = glossaryParents.get(sourceRoute) === targetRoute;
-    if (irToolCollections.has(targetRoute) && !casebookParent && !legacyRedirect && !glossaryParent) {
+    const serviceToolsHub = serviceToolsSection && match.index >= serviceToolsSection.index &&
+      match.index < serviceToolsSection.index + serviceToolsSection[0].length
+      ? toolsHub[sourceRoute.startsWith("/en/") ? "en" : "ja"]
+      : null;
+    if (irToolCollections.has(targetRoute) && !casebookParent && !legacyRedirect && !glossaryParent &&
+        targetRoute !== serviceToolsHub) {
       report("IR tools discovery link outside the approved routes", source, raw);
     }
-    if (glossaryParents.has(targetRoute) && glossaryParents.get(targetRoute) !== sourceRoute) {
+    if (glossaryParents.has(targetRoute) && glossaryParents.get(targetRoute) !== sourceRoute &&
+        glossaryParents.get(targetRoute) !== serviceToolsHub) {
       report("Glossary discovery link outside its tools collection", source, raw);
     }
     if (targetRoute === casebook && !irToolCollections.has(sourceRoute) && !reviewRoutes.has(sourceRoute)) {

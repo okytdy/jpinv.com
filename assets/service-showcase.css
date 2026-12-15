@@ -81,8 +81,8 @@ html body .svc-page[data-svc-family="directory"] #top { padding: 0; border: 0; b
   padding: 12px 0;
 }
 .svc-directory-row + .svc-directory-row { border-top: 1px solid var(--svc-rule); }
-.svc-directory-row h2 { margin: 0; font: 500 19px/1.45 var(--sans, sans-serif); }
-.svc-directory-row h2 a {
+.svc-directory-row :is(h2, h3) { margin: 0; font: 500 19px/1.45 var(--sans, sans-serif); }
+.svc-directory-row :is(h2, h3) a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -285,8 +285,8 @@ html.jii-cohesion .svc-page.sd-page .svc-express-grid .sd-section {
 }
 .svc-icon[data-icon="phone"] i::before { inset: 1px; content: "☎"; text-align: center; font: 400 16px/18px var(--sans, sans-serif); }
 
-.svc-directory-row h2 a { gap: 9px; }
-.svc-directory-row h2 a .svc-icon { width: 28px; height: 28px; }
+.svc-directory-row :is(h2, h3) a { gap: 9px; }
+.svc-directory-row :is(h2, h3) a .svc-icon { width: 28px; height: 28px; }
 .svc-page :is(#documents.svc-workflow, #support) .sd-disclosure-prose { max-width: none; }
 .svc-flow {
   display: grid;
@@ -301,6 +301,77 @@ html.jii-cohesion .svc-page.sd-page .svc-express-grid .sd-section {
 .svc-flow p { margin-top: 7px; }
 .svc-flow strong { color: var(--svc-ink); font-weight: 500; }
 .svc-flow-note { margin-top: 14px; color: var(--svc-muted); }
+
+.svc-page .svc-order-section {
+  border-block-end: 1px solid var(--svc-rule);
+}
+html.jii-cohesion body .svc-page .svc-order-section[data-svc-section="fees"] {
+  background: var(--svc-paper);
+}
+.svc-page .svc-request-steps {
+  --step-size: 2rem;
+  margin: 16px 0 0;
+  padding: 0;
+  list-style: none;
+  border-block-start: 1px solid var(--svc-rule);
+}
+.svc-page .svc-request-steps > li {
+  display: grid;
+  grid-template-columns: var(--step-size) minmax(9rem, 13rem) minmax(0, 1fr);
+  align-items: baseline;
+  gap: 4px 16px;
+  padding: 12px 0;
+  border-block-end: 1px solid var(--svc-rule);
+}
+.svc-page .svc-request-steps h3 {
+  margin: 0;
+  color: var(--svc-ink);
+  font: 500 1rem/1.5 var(--sans, sans-serif);
+}
+.svc-page .svc-request-steps p { margin: 0; color: var(--svc-muted); }
+.svc-step-number {
+  display: inline-grid;
+  width: var(--step-size);
+  height: var(--step-size);
+  place-items: center;
+  border: 1px solid var(--svc-rule);
+  background: var(--bg-mid, var(--svc-paper));
+  color: var(--svc-ink);
+  font: 500 .875rem/1 var(--sans, sans-serif);
+}
+.svc-page .svc-flow-action { margin: 14px 0 0; }
+.svc-page .svc-flow-action a { min-height: 44px; }
+.svc-page .svc-order-faq .sd-faq { margin-top: 14px; max-width: 58rem; border-color: var(--svc-rule); }
+.svc-page .svc-order-faq summary,
+.svc-page .svc-order-faq .sd-answer {
+  display: grid;
+  grid-template-columns: 1.75rem minmax(0, 1fr);
+  gap: 4px 8px;
+  align-items: baseline;
+}
+.svc-page .svc-order-faq summary { padding-inline-start: 0; font-weight: 500; }
+.svc-page .svc-order-faq .sd-answer { margin: 0; padding: 0 34px 13px 0; }
+.svc-page .svc-order-faq .sd-answer p { margin: 0; }
+.svc-qa-mark { color: var(--svc-muted); font-weight: 500; font-variant-numeric: tabular-nums; }
+.svc-page .svc-tool-links { margin-top: 12px; }
+.svc-page .svc-tool-links a { display: inline-flex; align-items: center; min-height: 44px; }
+.svc-page .svc-order-section .svc-directory-catalog { padding-bottom: 0; }
+.svc-page .svc-order-express .sd-form-grid { width: 100%; margin-top: 16px; padding: 0; }
+.svc-page .svc-order-express .sd-form-intro h3 { margin: 0 0 8px; }
+.svc-page .svc-order-timing .sd-table-wrap { margin-block: 14px; }
+.svc-page .svc-order-timing .sd-table { min-width: 0; table-layout: fixed; }
+.svc-page .svc-order-timing .sd-table :is(th, td) {
+  padding: 7px 8px;
+  font: 400 .875rem/1.55 var(--sans, sans-serif);
+  overflow-wrap: anywhere;
+}
+
+@media (max-width: 670px) {
+  .svc-page .svc-request-steps > li { grid-template-columns: var(--step-size) minmax(0, 1fr); gap: 4px 10px; }
+  .svc-page .svc-request-steps p { grid-column: 2; }
+  .svc-page .svc-order-express .sd-form-grid { grid-template-columns: 1fr; gap: 10px; }
+  .svc-page .svc-order-timing .sd-table :is(th, td) { padding-inline: 5px; }
+}
 
 .svc-page .sd-disclosure-free-options {
   display: grid;
