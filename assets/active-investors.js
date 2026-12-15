@@ -47,7 +47,7 @@
       feedSearch: "企業・コードで検索…",
       viewMore: "詳細", flipHint: "最近の動きを見る",
       recent: "件の提出", latest: "最新", noMoves: "選択期間に該当する提出はありません。",
-      feedTitle: "新規5%報告。東証全体", feedSub: "新規提出の大量保有報告書を、提出者を問わず随時掲載",
+      feedTitle: "東証上場企業の大量保有報告書（新たに5％超）", feedSub: "新規提出の大量保有報告書を、提出者を問わず随時掲載",
       viewAll: "ツール全体を見る", viewAllFilings: "すべての新規5%報告を見る",
       tracked: "追跡中", showing: "表示", of: "/", investors: "投資家",
       colDate: "提出日", colCo: "企業", colTk: "コード", colType: "種別", colMove: "動き",
