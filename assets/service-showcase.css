@@ -322,7 +322,13 @@ html.jii-cohesion .svc-page.sd-page .svc-express-grid .sd-section {
 .svc-page .svc-tool-links { margin-top: 12px; }
 .svc-page .svc-tool-links a { display: inline-flex; align-items: center; min-height: 44px; }
 .svc-page .svc-order-section .svc-directory-catalog { padding-bottom: 0; }
-.svc-page .svc-order-express .sd-form-grid { width: 100%; margin-top: 16px; padding: 0; }
+.svc-page .svc-order-express .svc-detail-steps { margin-block-start: clamp(20px, 2vw, 26px); }
+.svc-page .svc-order-express #short-form { margin-block-start: clamp(24px, 3vw, 40px); }
+.svc-page .svc-order-express .sd-form-grid {
+  width: 100%;
+  gap: clamp(20px, 4.2vw, 54px);
+  padding-inline: clamp(16px, 2.8vw, 36px);
+}
 .svc-page .svc-order-express .sd-form-intro h3 { margin: 0 0 8px; }
 .svc-page .svc-order-timing .sd-table-wrap { margin-block: 14px; }
 .svc-page .svc-order-timing .sd-table { min-width: 0; table-layout: fixed; }
@@ -332,8 +338,21 @@ html.jii-cohesion .svc-page.sd-page .svc-express-grid .sd-section {
   overflow-wrap: anywhere;
 }
 
+@media (min-width: 1081px) {
+  .svc-page .svc-order-express .policy-steps.svc-detail-steps { --phase-gap: clamp(16px, 1.5vw, 22px); }
+  .svc-page .svc-order-express .svc-detail-steps > li:nth-child(2) { flex-grow: 1.2; }
+  .svc-page .svc-order-express .svc-detail-steps .policy-points > li { text-wrap: pretty; }
+}
+
+@media (max-width: 1080px) {
+  .svc-page .svc-order-express .policy-steps.svc-detail-steps { --phase-gap: 16px; }
+}
+
+@media (max-width: 760px) {
+  .svc-page .svc-order-express #urgent-form { padding: 16px; }
+}
+
 @media (max-width: 670px) {
-  .svc-page .svc-order-express .sd-form-grid { grid-template-columns: 1fr; gap: 10px; }
   .svc-page .svc-order-timing .sd-table :is(th, td) { padding-inline: 5px; }
 }
 
