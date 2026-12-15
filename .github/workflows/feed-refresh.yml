@@ -7,14 +7,15 @@ name: feed-refresh
 
 on:
   schedule:
-    # Every 30 minutes. GitHub may delay scheduled runs under heavy load;
-    # the refresh script is idempotent so late catch-ups are safe.
-    - cron: '*/30 * * * *'
+    # Every 30 minutes, outside the top-of-hour contention window.
+    # GitHub may delay scheduled runs. The refresh is safe to replay.
+    - cron: '19,49 * * * *'
   workflow_dispatch:
     # Manual trigger -- exposed as a "Run workflow" button in the Actions tab.
 
 permissions:
-  contents: write    # so the job can commit and push the refreshed JSON
+  contents: write    # Commit the refreshed JSON
+  pages: write       # Request a Pages build for the bot commit
 
 concurrency:
   # Serialize homepage news writes with active-investors-refresh. Keep every
@@ -177,6 +178,7 @@ jobs:
           fi
 
       - name: Commit and push refreshed data
+        id: push
         if: steps.diff.outputs.changed == 'true'
         timeout-minutes: 3
         run: |
@@ -202,6 +204,14 @@ jobs:
           done
           echo "Push still failing after 5 attempts." >&2
           exit 1
+
+      - name: Publish refreshed Pages data
+        if: steps.push.outcome == 'success'
+        timeout-minutes: 2
+        env:
+          GH_TOKEN: ${{ github.token }}
+        # A commit pushed with GITHUB_TOKEN does not trigger branch-based Pages.
+        run: gh api --method POST "repos/$GITHUB_REPOSITORY/pages/builds" --silent
 
       - name: Job summary
         if: always()
