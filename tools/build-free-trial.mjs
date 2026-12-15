@@ -58,7 +58,7 @@ for(const locale of ['ja','en']){
         <a class="svc-choice-action" href="${tool('service')}">${s('AIリンク')}<span aria-hidden="true">→</span></a>
       </div>
     </div>
-    <ul class="sd-related-links svc-tool-links" role="list"><li><a href="${toolsRoute}">${s('全ツールリンク')}</a></li></ul>
+    <ul class="sd-related-links svc-tool-links policy-related-links" role="list"><li><a href="${toolsRoute}">${s('全ツールリンク')}</a></li></ul>
   </div>
 </section>`;
  serviceHtml=insert(serviceHtml,'trial-details',serviceBlock,/<section\b[^>]*aria-labelledby="related-title"/);

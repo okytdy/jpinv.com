@@ -305,58 +305,6 @@ html.jii-cohesion .svc-page.sd-page .svc-express-grid .sd-section {
 .svc-page .svc-order-section {
   border-block-end: 1px solid var(--svc-rule);
 }
-html.jii-cohesion body .svc-page .svc-order-section[data-svc-section="fees"] {
-  background: var(--svc-paper);
-}
-.svc-page .svc-request-steps {
-  --step-size: 2.125rem;
-  --step-padding: 8px;
-  margin: 12px 0 0;
-  padding: 0;
-  list-style: none;
-}
-.svc-page .svc-request-steps > li {
-  position: relative;
-  display: grid;
-  grid-template-columns: var(--step-size) minmax(9rem, 12rem) minmax(0, 1fr);
-  align-items: start;
-  gap: 2px 14px;
-  padding-block: var(--step-padding);
-}
-.svc-page .svc-request-steps > li:not(:last-child)::before {
-  position: absolute;
-  inset-inline-start: calc(var(--step-size) / 2);
-  inset-block: calc(var(--step-padding) + var(--step-size) / 2) calc(-1 * (var(--step-padding) + var(--step-size) / 2));
-  border-inline-start: 1px solid var(--svc-rule);
-  content: "";
-}
-.svc-page .svc-request-steps .svc-icon {
-  position: relative;
-  z-index: 1;
-  width: var(--step-size);
-  height: var(--step-size);
-  border: 1px solid var(--svc-rule);
-  border-radius: 50%;
-}
-.svc-page .svc-request-steps h3 {
-  margin: 0;
-  padding-block-start: .25rem;
-  color: var(--svc-ink);
-  font: 500 1rem/1.5 var(--sans, sans-serif);
-}
-.svc-page .svc-step-points {
-  margin: 0;
-  padding: 0;
-  padding-block-start: .25rem;
-  padding-inline-start: 1.15em;
-  list-style: disc;
-  color: var(--svc-muted);
-  font-size: .9375rem;
-  line-height: 1.55;
-  overflow-wrap: anywhere;
-}
-.svc-page .svc-step-points > li + li { margin-top: 3px; }
-.svc-page .svc-step-points > li::marker { color: var(--svc-ink); }
 .svc-page .svc-flow-action { margin: 14px 0 0; }
 .svc-page .svc-flow-action a { min-height: 44px; }
 .svc-page .svc-order-faq .sd-faq { margin-top: 14px; max-width: 58rem; border-color: var(--svc-rule); }
@@ -385,9 +333,6 @@ html.jii-cohesion body .svc-page .svc-order-section[data-svc-section="fees"] {
 }
 
 @media (max-width: 670px) {
-  .svc-page .svc-request-steps > li { grid-template-columns: var(--step-size) minmax(0, 1fr); gap: 1px 10px; }
-  .svc-page .svc-request-steps .svc-icon { grid-row: 1 / span 2; }
-  .svc-page .svc-step-points { grid-column: 2; padding-block-start: 0; }
   .svc-page .svc-order-express .sd-form-grid { grid-template-columns: 1fr; gap: 10px; }
   .svc-page .svc-order-timing .sd-table :is(th, td) { padding-inline: 5px; }
 }
