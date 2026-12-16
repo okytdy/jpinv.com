@@ -93,7 +93,6 @@
      /compounders/. These are the tabs the old compounders-nav.js drew. */
   var SUBTABS = [
     { k: "research", en: "Research", enHref: "/en/research/", englishOnly: true },
-    { k: "models", en: "Forecast models", path: "/models/", englishOnly: true },
     { k: "signals",     ja: "資本政策開示",       en: "Capital Actions", path: "/compounders/feed/", japaneseOnly: true },
     { k: "disclosures", ja: "大量保有報告",       en: "5% Filings",   path: "/compounders/active-investors/", japaneseOnly: true }
   ];
@@ -115,8 +114,7 @@
         { ja: "品質管理と機密保持", en: "Quality Control and Confidentiality", jaHref: "/%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9/AI%E3%81%A8%E6%A9%9F%E5%AF%86%E4%BF%9D%E6%8C%81/", enHref: "/en/services/ai-confidentiality/" }
       ] },
     { head: SECTIONS.find(function (section) { return section.en === "Research"; }), englishOnly: true, items: [
-        { en: "Substack", enHref: "https://japaninterface.substack.com/" },
-        { en: "Forecast models", enHref: "/en/models/" }
+        { en: "Substack", enHref: "https://japaninterface.substack.com/" }
       ] },
     { head: { ja: "調査・開示情報" }, japaneseOnly: true, items: [
         { ja: "企業調査レポート", jaHref: "/research/" },
@@ -154,7 +152,6 @@
   var path = location.pathname;
   var isEn = /^\/en(\/|$)/.test(path);
   SECTIONS = SECTIONS.filter(function (item) { return (!item.englishOnly || isEn) && (!item.japaneseOnly || !isEn); });
-  // The model library and personal portfolio are English-only resources.
   SUBTABS = SUBTABS.filter(function (item) { return (!item.englishOnly || isEn) && (!item.japaneseOnly || !isEn); });
   FOOTER = FOOTER.filter(function (column) {
     return (!column.englishOnly || isEn) && (!column.japaneseOnly || !isEn);
@@ -163,7 +160,6 @@
     column.items = column.items.filter(function (item) { return (!item.englishOnly || isEn) && (!item.japaneseOnly || !isEn); });
   });
   var inCompounders = /^\/(en\/)?compounders(\/|$)/.test(path);
-  var inModels = /^\/(en\/)?models(\/|$)/.test(path);
   var L = isEn ? "en" : "ja";
   var homeHref = isEn ? "/en/" : "/";
 
@@ -185,8 +181,7 @@
     if (document.querySelector('meta[name="robots"][content*="noindex"]')) {
       return isEn ? "/" : "/en/";
     }
-    /* An English-only model can return to the generic Japanese research page,
-       without claiming a translated counterpart. */
+    /* Use the page's language fallback when it has no translated counterpart. */
     var fallback = document.body.getAttribute("data-jii-language-fallback");
     if (fallback && fallback.charAt(0) === "/") return fallback;
     if (isEn) { return path.replace(/^\/en/, "") || "/"; }
@@ -405,7 +400,7 @@
   /* Compounder profile pages carry their own logo and breadcrumb inside the
      masthead. The bar above now provides the route home, so those stay
      hidden to avoid two logos stacked on top of each other. */
-  if (inCompounders || inModels) {
+  if (inCompounders) {
     css += ".hero-brand,.crumb,.masthead-inner .brand-home-link{display:none!important;}";
   }
 
@@ -460,7 +455,7 @@
   }
 
   for (var i = 0; i < SECTIONS.length; i++) {
-    var s = SECTIONS[i], h = href(s), on = isActive(h) || (inModels && s.en === "Research");
+    var s = SECTIONS[i], h = href(s), on = isActive(h);
     linksHtml += '<li><a href="' + esc(h) + '"' + (on ? ' class="jn-on" aria-current="page"' : '') + '>' + esc(label(s)) + '</a>' +
                  (s.panel ? panelFor(s) : '') + '</li>';
     menuHtml += '<a href="' + esc(h) + '">' + esc(label(s)) + '</a>';
@@ -474,7 +469,7 @@
     }
   }
 
-  if (!isEn && (inCompounders || inModels)) {
+  if (!isEn && inCompounders) {
     for (var j = 0; j < SUBTABS.length; j++) {
       var t = SUBTABS[j];
       menuHtml += '<a class="jn-menu-sub" href="' + esc(t.path ? (isEn ? "/en" : "") + t.path : href(t)) + '">' + esc(isEn ? t.en : t.ja) + '</a>';
@@ -490,7 +485,7 @@
   menuHtml += '<a class="jn-cta" href="' + esc(href(CONTACT)) + '">' + esc(label(CONTACT)) + '</a>';
 
   var subHtml = "";
-  if (inCompounders || inModels) {
+  if (inCompounders) {
     var P = isEn ? "/en" : "";
     subHtml += '<div class="jn-sub"><div class="jn-sub-in">';
     subHtml += '<a href="' + P + '/compounders/"' + (path.replace(/\/$/, "") === (P + "/compounders").replace(/\/$/, "") ? ' class="jn-on"' : '') + '>' +
@@ -628,7 +623,7 @@
     var renderedHeight = Math.ceil(nav.getBoundingClientRect().height);
     if (!hasSiteCss) {
       document.body.style.paddingTop = renderedHeight + "px";
-    } else if (inCompounders || inModels) {
+    } else if (inCompounders) {
       document.body.style.paddingTop = Math.max(0, renderedHeight - NAV_H) + "px";
     }
   }

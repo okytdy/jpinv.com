@@ -18,7 +18,7 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-NAV_TAG = '<script src="/assets/nav.js?v=192a1b15ab" defer></script>'
+NAV_TAG = '<script src="/assets/nav.js?v=d7b559bf4d" defer></script>'
 
 TITLE_RE = re.compile(r"<title>(.*?)</title>", re.S)
 REFRESH_RE = re.compile(r'http-equiv="refresh"', re.I)
@@ -99,11 +99,9 @@ def build(lang):
 
     if en:
         groups.append(("Research", "/en/research/", [
-            ("Sections", [
+            ("", [
                 ("https://japaninterface.substack.com/", "Substack"),
-                ("/en/models/", "Forecast models"),
             ]),
-            ("Company models", children("en/models")),
         ]))
     else:
         groups.append(("調査・開示情報", None, [("", [

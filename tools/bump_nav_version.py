@@ -5,7 +5,7 @@ that version into every file that loads it.
 
 WHY THIS EXISTS. Every page loads the navigation as
 
-    <script src="/assets/nav.js?v=192a1b15ab" defer></script>
+    <script src="/assets/nav.js?v=d7b559bf4d" defer></script>
 
 The browser caches that URL. If nav.js changes but the `?v=` does not, the
 browser keeps serving the copy it already has, and the site appears not to have
@@ -18,11 +18,9 @@ and every page points at a URL that has never been requested before.
 
     python3 tools/bump_nav_version.py
 
-Run it after ANY edit to assets/nav.js, before committing. A path-limited
-run also includes the published forecast overviews from the model catalog.
+Run it after ANY edit to assets/nav.js, before committing.
 """
 import hashlib
-import json
 import os
 import re
 import sys
@@ -63,16 +61,6 @@ def asset_version(name):
     return hashlib.sha256(stable.encode("utf-8")).hexdigest()[:10]
 
 
-def published_forecast_pages():
-    # The model catalog also covers live pages excluded from the sitemap.
-    catalog_path = os.path.join(ROOT, "en", "models", "model-index.json")
-    with open(catalog_path, encoding="utf-8") as catalog:
-        return {
-            os.path.join(ROOT, model["overview_url"].strip("/"), "index.html")
-            for model in json.load(catalog)["models"]
-        }
-
-
 def main():
     if not os.path.exists(NAV):
         sys.exit("assets/nav.js not found")
@@ -88,10 +76,8 @@ def main():
     scanned = 0
     paths = list(walk_site()) + EXTERNAL
     if roots:
-        forecasts = {os.path.normpath(path) for path in published_forecast_pages()}
         paths = [p for p in paths
-                 if os.path.normpath(p) in forecasts
-                 or any(os.path.relpath(p, ROOT).replace(os.sep, "/").startswith(r) for r in roots)]
+                 if any(os.path.relpath(p, ROOT).replace(os.sep, "/").startswith(r) for r in roots)]
     for path in paths:
         if os.path.abspath(path) == os.path.abspath(NAV):
             continue
