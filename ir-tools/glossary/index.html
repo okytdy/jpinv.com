@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&amp;family=Noto+Serif+JP:wght@400&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/ir-tools.css?v=d551c40774">
+  <link rel="stylesheet" href="/assets/ir-tools.css?v=060ede4f3f">
   <link rel="stylesheet" href="/assets/ir-workflow.css?v=2d1f5cfbe31c">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"IR用語集の無料作成","description":"同じIR資料の日英版から用語候補を抽出します。採用する訳語を確認し、用語集をCSVで保存できます。","url":"https://jpinv.com/ir-tools/glossary/","inLanguage":"ja","isAccessibleForFree":true}</script>
 </head>
@@ -103,25 +103,9 @@
         </div>
         <p class="ir-glossary-status" id="glossary-status" role="alert"></p>
       </section>
-      <details class="ir-glossary-paste">
-        <summary>日本語のテキストからJII用語集を検索</summary>
-        <form id="glossary-search">
-        <label for="glossary-source">日本語のIR資料</label>
-        <textarea id="glossary-source" maxlength="30000" required spellcheck="false"></textarea>
-        <div class="ir-glossary-actions">
-          <button class="ir-action ir-tool-action" id="glossary-find" type="submit" data-reference="/assets/ir-glossary-terms.json?v=45da7224dd48">英訳候補を探す</button>
-          <button id="glossary-example" type="button">テキストの例を表示</button>
-        </div>
-        <p class="ir-glossary-status" id="glossary-suggestion-status" role="status"></p>
-        <table id="glossary-suggestion-table" aria-label="英訳候補" hidden>
-          <thead><tr><th scope="col">日本語</th><th scope="col">英語</th><th scope="col"><span class="ir-sr-only">操作</span></th></tr></thead>
-          <tbody id="glossary-suggestions"></tbody>
-        </table>
-      </form>
-      </details>
     </div>
   </main>
   <script src="/assets/nav.js?v=d7b559bf4d" defer></script>
-  <script type="module" src="/assets/ir-glossary.js?v=4d2c2d19b248"></script>
+  <script type="module" src="/assets/ir-glossary.js?v=d7a3b3e30116"></script>
 </body>
 </html>

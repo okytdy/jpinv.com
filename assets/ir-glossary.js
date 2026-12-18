@@ -2,11 +2,7 @@ import {extractDeckGlossary} from './ir-glossary-engine.mjs?v=2015e2cc645a';
 
 const ja = document.documentElement.lang === 'ja';
 const copy = ja ? {
-  add: '追加', added: '追加済み', remove: '削除', japanese: '日本語', english: '英語',
-  example: '売上高と営業利益は前年同期を上回り、自己資本比率も改善しました。',
-  noMatches: '一致する用語がありません。下の「用語を追加」から登録できます。',
-  matches: count => `${count}件の候補が見つかりました。`,
-  unavailable: '候補を読み込めませんでした。再試行するか、用語を手入力してください。',
+  remove: '削除', japanese: '日本語', english: '英語',
   count: count => `${count}件`,
   incomplete: '各行の日本語と英語を入力してください。',
   duplicates: '同じ日本語の用語が複数あります。採用する訳語を1つに絞ってください。',
@@ -20,7 +16,7 @@ const copy = ja ? {
   capped: '上位200件を表示しています。',
   include: '採用',
   evidence: (jp, en) => `出典（日 ${jp}ページ・英 ${en}ページ）`,
-  criteria: {reference: '両資料でJII登録語と一致', figures: '同じ数値のある行', layout: '見出し・表の位置', name: '両資料で同じ表記'},
+  criteria: {figures: '同じ数値のある行', layout: '見出し・表の位置', name: '両資料で同じ表記'},
   conflict: '別の訳語候補あり',
   check: '要確認',
   selectedCount: (picked, total) => `${total}件中${picked}件を採用`,
@@ -37,11 +33,7 @@ const copy = ja ? {
     unreadable: 'ファイルを読み取れませんでした。別のPDFまたはPPTXをお試しください。'
   },
 } : {
-  add: 'Add', added: 'Added', remove: 'Remove', japanese: 'Japanese', english: 'English',
-  example: '売上高と営業利益は前年同期を上回り、自己資本比率も改善しました。',
-  noMatches: 'No matching terms. Use Add a term below to enter your own.',
-  matches: count => `${count} ${count === 1 ? 'suggestion' : 'suggestions'} found.`,
-  unavailable: 'Could not load suggestions. Try again or add terms manually.',
+  remove: 'Remove', japanese: 'Japanese', english: 'English',
   count: count => `${count} ${count === 1 ? 'term' : 'terms'}`,
   incomplete: 'Enter a Japanese term and an English equivalent on each row.',
   duplicates: 'A Japanese term appears more than once. Keep one English equivalent per term.',
@@ -55,7 +47,7 @@ const copy = ja ? {
   capped: 'Showing the first 200 candidates.',
   include: 'Include',
   evidence: (jp, en) => `Source (JA p. ${jp}, EN p. ${en})`,
-  criteria: {reference: 'JII reference term occurs in both files', figures: 'Rows with matching figures', layout: 'Heading or table position', name: 'Same spelling in both files'},
+  criteria: {figures: 'Rows with matching figures', layout: 'Heading or table position', name: 'Same spelling in both files'},
   conflict: 'Other translation found',
   check: 'Review',
   selectedCount: (picked, total) => `${picked} of ${total} selected`,
@@ -73,10 +65,6 @@ const copy = ja ? {
   },
 };
 
-const source = document.querySelector('#glossary-source');
-const find = document.querySelector('#glossary-find');
-const suggestions = document.querySelector('#glossary-suggestions');
-const suggestionStatus = document.querySelector('#glossary-suggestion-status');
 const entries = document.querySelector('#glossary-entries');
 const status = document.querySelector('#glossary-status');
 const count = document.querySelector('#glossary-count');
@@ -95,9 +83,6 @@ const filterLabel = document.querySelector('#glossary-filter-label');
 const termFilter = document.querySelector('#glossary-filter');
 const more = document.querySelector('#glossary-more');
 const ROW_BATCH = 12;
-let reference;
-let matches = [];
-let searchVersion = 0;
 let deckBusy = false;
 let rowLimit = ROW_BATCH;
 
@@ -111,7 +96,6 @@ function entryValues(onlySelected = false) {
 
 function refresh() {
   const rows = entryValues();
-  const selected = new Map(rows.map(([japanese, english]) => [normalize(japanese), english]));
   const picked = entryValues(true);
   count.textContent = rows.length ? copy.selectedCount(picked.length, rows.length) : copy.count(0);
   const query = normalize(termFilter.value).toLowerCase();
@@ -127,13 +111,6 @@ function refresh() {
   add.disabled = rows.length >= 200;
   download.disabled = picked.length === 0;
   review.hidden = !entries.querySelector('[data-deck]');
-  for (const [index, button] of [...suggestions.querySelectorAll('button')].entries()) {
-    const [japanese, english] = matches[index];
-    const key = normalize(japanese);
-    const added = selected.get(key) === english;
-    button.disabled = selected.has(key) || add.disabled;
-    button.textContent = added ? copy.added : copy.add;
-  }
 }
 
 function addEntry(japanese = '', english = '', focus = false, candidate = null) {
@@ -221,64 +198,6 @@ function updateEntries() {
   refresh();
 }
 
-function showMatches() {
-  const rows = matches.map(([japanese, english]) => {
-    const row = document.createElement('tr');
-    row.insertCell().textContent = japanese;
-    row.insertCell().textContent = english;
-    const button = document.createElement('button');
-    button.type = 'button';
-    button.setAttribute('aria-label', `${copy.add} ${japanese} / ${english}`);
-    button.addEventListener('click', () => addEntry(japanese, english, true));
-    row.insertCell().append(button);
-    return row;
-  });
-  suggestions.replaceChildren(...rows);
-  document.querySelector('#glossary-suggestion-table').hidden = rows.length === 0;
-  suggestionStatus.textContent = rows.length ? copy.matches(rows.length) : copy.noMatches;
-  refresh();
-}
-
-function clearMatches() {
-  searchVersion++;
-  find.disabled = false;
-  matches = [];
-  suggestionStatus.textContent = '';
-  suggestions.replaceChildren();
-  document.querySelector('#glossary-suggestion-table').hidden = true;
-}
-
-async function findMatches() {
-  clearMatches();
-  const version = searchVersion;
-  const text = normalize(source.value);
-  if (!text) return;
-  find.disabled = true;
-  try {
-    await getReference();
-    if (version !== searchVersion) return;
-    matches = reference
-      .map(pair => ({pair, offset: text.indexOf(normalize(pair[0]))}))
-      .filter(item => item.offset !== -1)
-      .sort((first, second) => first.offset - second.offset || second.pair[0].length - first.pair[0].length)
-      .map(item => item.pair);
-    showMatches();
-  } catch {
-    if (version === searchVersion) suggestionStatus.textContent = copy.unavailable;
-  } finally {
-    if (version === searchVersion) find.disabled = false;
-  }
-}
-
-async function getReference() {
-  if (!reference) {
-    const response = await fetch(find.dataset.reference);
-    if (!response.ok) throw new Error('Reference unavailable');
-    reference = await response.json();
-  }
-  return reference;
-}
-
 function deckControls(busy) {
   deckBusy = busy;
   japaneseFile.disabled = busy;
@@ -328,8 +247,7 @@ async function runDeckExtraction(example = false) {
       if (failed) throw failed.reason;
       decks = reads.map(result => result.value);
     }
-    const dictionary = await getReference().catch(() => []);
-    const result = extractDeckGlossary(...decks, dictionary);
+    const result = extractDeckGlossary(...decks, []);
     if (!result.candidates.length) {
       deckStatus.textContent = copy.noDeckResults;
       deckStatus.classList.add('is-error');
@@ -381,15 +299,6 @@ function exportCsv() {
   }
 }
 
-document.querySelector('#glossary-search').addEventListener('submit', event => {
-  event.preventDefault();
-  findMatches();
-});
-document.querySelector('#glossary-example').addEventListener('click', () => {
-  source.value = copy.example;
-  findMatches();
-});
-source.addEventListener('input', clearMatches);
 entries.addEventListener('input', updateEntries);
 termFilter.addEventListener('input', () => {
   rowLimit = ROW_BATCH;

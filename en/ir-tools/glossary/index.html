@@ -24,7 +24,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;600;700&amp;family=Noto+Serif+JP:wght@400&amp;display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/assets/ir-tools.css?v=d551c40774">
+  <link rel="stylesheet" href="/assets/ir-tools.css?v=060ede4f3f">
   <link rel="stylesheet" href="/assets/ir-workflow.css?v=2d1f5cfbe31c">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Free IR glossary builder","description":"Choose the Japanese and English versions of a published IR deck, review the terms and download a glossary CSV.","url":"https://jpinv.com/en/ir-tools/glossary/","inLanguage":"en","isAccessibleForFree":true}</script>
 </head>
@@ -104,25 +104,9 @@
         <p class="ir-glossary-status" id="glossary-status" role="alert"></p>
         <p class="ir-glossary-status">Select the saved CSV as a glossary under “Supplemental materials” when translating or checking earnings releases.</p>
       </section>
-      <details class="ir-glossary-paste">
-        <summary>Look up Japanese text in the JII glossary</summary>
-        <form id="glossary-search">
-        <label for="glossary-source">Japanese IR text</label>
-        <textarea id="glossary-source" maxlength="30000" required spellcheck="false"></textarea>
-        <div class="ir-glossary-actions">
-          <button class="ir-action ir-tool-action" id="glossary-find" type="submit" data-reference="/assets/ir-glossary-terms.json?v=45da7224dd48">Find suggested terms</button>
-          <button id="glossary-example" type="button">Show sample text</button>
-        </div>
-        <p class="ir-glossary-status" id="glossary-suggestion-status" role="status"></p>
-        <table id="glossary-suggestion-table" aria-label="Suggested terms" hidden>
-          <thead><tr><th scope="col">Japanese</th><th scope="col">English</th><th scope="col"><span class="ir-sr-only">Action</span></th></tr></thead>
-          <tbody id="glossary-suggestions"></tbody>
-        </table>
-      </form>
-      </details>
     </div>
   </main>
   <script src="/assets/nav.js?v=d7b559bf4d" defer></script>
-  <script type="module" src="/assets/ir-glossary.js?v=4d2c2d19b248"></script>
+  <script type="module" src="/assets/ir-glossary.js?v=d7a3b3e30116"></script>
 </body>
 </html>
