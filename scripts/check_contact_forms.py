@@ -23,7 +23,7 @@ class Form(HTMLParser):
                 self.seen = True
         if self.open_form and tag == "button":
             self.button |= values.get("type") == "submit"
-        if self.open_form and tag == "a":
+        if tag == "a":
             self.email |= values.get("href") == "mailto:contact@jpinv.com"
 
     def handle_endtag(self, tag):
