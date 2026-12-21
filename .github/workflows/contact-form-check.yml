@@ -1,10 +1,18 @@
-name: Contact form regression check
-on: [push, pull_request]
+name: Contact form checks
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 * * * *'
 permissions:
   contents: read
 jobs:
   check:
     runs-on: ubuntu-latest
+    timeout-minutes: 6
     steps:
       - uses: actions/checkout@v4
-      - run: python3 scripts/check_contact_forms.py
+      - run: python3 -B scripts/check_contact_forms.py
+      - if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+        run: python3 -B scripts/check_live_contact_forms.py
