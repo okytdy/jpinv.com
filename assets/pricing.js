@@ -19,9 +19,6 @@
   const estimateLink = document.getElementById('quote-cta');
   const contact = document.getElementById('contact');
   const attachedEstimate = document.getElementById('attached-estimate');
-  const submit = document.getElementById('form-submit-btn');
-  const status = document.getElementById('form-status');
-  const success = document.getElementById('form-success');
   const service = form.elements.service_type;
   const ctaSource = form.elements.cta_source;
   const ctaContext = form.elements.cta_context;
@@ -36,9 +33,6 @@
   );
   const baseSource = 'pricing';
   const estimateSource = 'pricing_instant_quote';
-  const initialSubmitLabel = submit.textContent;
-  let recaptchaReady;
-  let submitting = false;
 
   function chosenLabel(field) {
     return field.selectedOptions[0].textContent.trim();
@@ -138,104 +132,7 @@
     showForm();
   });
 
-  function loadRecaptcha(siteKey) {
-    if (window.grecaptcha?.ready) return Promise.resolve();
-    if (!recaptchaReady) {
-      recaptchaReady = new Promise((resolve, reject) => {
-        const script = document.createElement('script');
-        const timeout = setTimeout(() => {
-          script.remove();
-          reject(new Error('reCAPTCHA load timeout'));
-        }, 10000);
-        script.src = 'https://www.google.com/recaptcha/api.js?render=' + encodeURIComponent(siteKey);
-        script.async = true;
-        script.onload = () => {
-          clearTimeout(timeout);
-          resolve();
-        };
-        script.onerror = () => {
-          clearTimeout(timeout);
-          script.remove();
-          reject(new Error('reCAPTCHA unavailable'));
-        };
-        document.head.appendChild(script);
-      }).catch((error) => {
-        recaptchaReady = undefined;
-        throw error;
-      });
-    }
-    return recaptchaReady;
-  }
-
-  async function verificationToken() {
-    const siteKey = form.dataset.recaptchaSiteKey;
-    if (!siteKey) return '';
-    await loadRecaptcha(siteKey);
-    return new Promise((resolve, reject) => {
-      const timeout = setTimeout(() => reject(new Error('reCAPTCHA verification timeout')), 10000);
-      window.grecaptcha.ready(() => {
-        window.grecaptcha.execute(siteKey, { action: 'rfq_' + language }).then(resolve, reject)
-          .finally(() => clearTimeout(timeout));
-      });
-    });
-  }
-
-  function showError(message) {
-    status.hidden = false;
-    status.textContent = message;
-  }
-
-  form.addEventListener('submit', async (event) => {
-    event.preventDefault();
-    if (submitting) return;
-
-    for (const name of ['company_name', 'work_email', 'message']) {
-      form.elements[name].value = form.elements[name].value.trim();
-    }
-    if (!form.reportValidity()) return;
-
-    submitting = true;
-    submit.disabled = true;
-    submit.textContent = form.dataset.sending;
-    form.setAttribute('aria-busy', 'true');
-    status.hidden = true;
-    status.textContent = '';
-
-    try {
-      const data = new FormData(form);
-      try {
-        const token = await verificationToken();
-        if (token) data.set('g-recaptcha-response', token);
-      } catch {
-        showError(form.dataset.captchaError);
-        return;
-      }
-
-      if (!data.get('cta_context')) data.delete('cta_context');
-      const response = await fetch(form.action, {
-        method: 'POST',
-        body: data,
-        headers: { Accept: 'application/json' }
-      });
-      if (!response.ok) {
-        showError(form.dataset.error);
-        return;
-      }
-
-      form.reset();
-      setEstimate('');
-      form.hidden = true;
-      success.hidden = false;
-      success.focus();
-    } catch {
-      showError(form.dataset.error);
-    } finally {
-      submitting = false;
-      submit.disabled = false;
-      submit.textContent = initialSubmitLabel;
-      form.removeAttribute('aria-busy');
-    }
-  });
+  // Let the browser submit the form so Formspree can show its hosted verification.
 
   calculator.hidden = false;
   if (window.location.hash === '#instant-quote') calculator.open = true;

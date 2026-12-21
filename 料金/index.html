@@ -115,11 +115,7 @@
     <div class="wrap"><div class="price-contact-inner">
       <h2 class="offer-section-title" id="price-contact-title" tabindex="-1">お見積もりのご依頼</h2>
       <p class="price-fineprint">資料の分量や納期、面談日が未定でもご相談ください。通常1営業日以内にご連絡します。</p>
-      <div class="price-success" id="form-success" tabindex="-1" hidden>
-        <h3>お見積もり依頼を受け付けました</h3>
-        <p>内容を確認し、通常1営業日以内にご連絡します。</p>
-      </div>
-      <form class="price-form" id="inquiry-form" data-recaptcha-site-key="" action="https://formspree.io/f/mdayglyl" method="post" data-sending="送信中…" data-error="送信できませんでした。再度お試しいただくか、メールでご連絡ください。" data-captcha-error="認証に失敗しました。再度お試しください。">
+      <form class="price-form" id="inquiry-form" action="https://formspree.io/f/mdayglyl" method="post">
         <input name="form_type" type="hidden" value="rfq-ja">
         <input name="_subject" type="hidden" value="JP inquiry from jpinv.com">
         <input name="cta_source" type="hidden">
@@ -158,12 +154,12 @@
           <a href="mailto:contact@jpinv.com">メールで依頼：contact@jpinv.com</a>
         </div>
         <p class="price-fineprint price-privacy">入力情報はお見積もりとご連絡にのみ使用します。 <a href="/privacy/">プライバシーポリシー</a></p>
-        <p class="price-form-status" id="form-status" role="alert" hidden></p>
+        <p class="price-fineprint">送信後、Formspreeの確認画面が表示された場合は、画面の案内に従って送信を完了してください。</p>
       </form>
     </div></div>
   </section>
 </main>
-<script src="/assets/pricing.js?v=20261215-grouped" defer></script>
+<script src="/assets/pricing.js?v=20261221-native-submit" defer></script>
 <script src="/assets/nav.js?v=d7b559bf4d" defer></script>
 </body>
 </html>

@@ -59,13 +59,9 @@
 <div class="field"><label for="inq_msg">ご相談内容と希望納期 *</label><textarea id="inq_msg" name="message" required placeholder="資料の種類、分量、希望納期、面談予定など、決まっている範囲で構いません。"></textarea></div>
 <p class="note">送信いただいた情報は、お見積もりの作成とご連絡にのみ利用します（<a href="/privacy/">プライバシーポリシー</a>）。</p>
 <button class="btn btn-primary" id="inquiry-submit" type="submit">送信する</button>
-<p class="note" id="inquiry-status" role="status" aria-live="polite" aria-atomic="true"></p>
+<p class="note">送信後、Formspreeの確認画面が表示された場合は、画面の案内に従って送信を完了してください。</p>
 <p class="note">未公表情報は本フォームに記載せず、必要に応じてNDA締結後にお送りください。フォームから送信できない場合は、必要事項を記載のうえ、<a href="mailto:contact@jpinv.com">contact@jpinv.com</a> 宛てにメールをお送りください。</p>
-</form>
-<div class="inq-form" id="inquiry-success" hidden tabindex="-1" style="margin-top:14px">
-<h3 style="font-family:var(--serif);font-weight:400;color:var(--ink)">お問い合わせを受け付けました</h3>
-<p style="font-size:0.9rem">ありがとうございます。内容を確認し、通常1営業日以内にご連絡します。</p>
-</div></div><div class="id-card"><h3>運営会社</h3>
+</form></div><div class="id-card"><h3>運営会社</h3>
 <dl>
 <dt>社名</dt><dd>株式会社ジャパン・インベスター・インターフェース<br>Japan Investor Interface Co., Ltd.</dd>
 <dt>所在地</dt><dd>〒530-0001 大阪府大阪市北区梅田1丁目2番2号 大阪駅前第2ビル 12-12</dd>
@@ -94,50 +90,6 @@ document.addEventListener('click', (e) => {
   if (menu && menu.classList.contains('open') && !menu.contains(e.target) && hamburgerBtn && !hamburgerBtn.contains(e.target)) setMenuOpen(false);
 });
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenuOpen(false); });
-</script><script>
-(function () {
-  var form = document.getElementById('inquiry-form');
-  if (!form || !window.FormData || !window.fetch) return;
-  var submit = document.getElementById('inquiry-submit');
-  var status = document.getElementById('inquiry-status');
-  var success = document.getElementById('inquiry-success');
-  var isJa = document.documentElement.lang === 'ja';
-  var defaultLabel = submit ? submit.textContent : '';
-  var messages = isJa ? {
-    sending: '送信しています…',
-    success: '送信しました。通常1営業日以内にご連絡します。',
-    failed: '送信できませんでした。時間をおいて、もう一度お試しください。',
-    network: 'ネットワークエラーです。フォームが使えない場合は contact@jpinv.com へお送りください。'
-  } : {
-    sending: 'Sending…',
-    success: 'Sent. We usually reply within one business day.',
-    failed: 'Submission failed. Please try again in a moment.',
-    network: 'Network error. If the form does not work, please email contact@jpinv.com.'
-  };
-  function setStatus(message, state) {
-    if (!status) return;
-    status.textContent = message || '';
-    if (state) status.dataset.state = state; else delete status.dataset.state;
-  }
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    if (form.reportValidity && !form.reportValidity()) return;
-    if (submit) { submit.disabled = true; submit.textContent = messages.sending; }
-    setStatus(messages.sending);
-    fetch(form.action, { method: 'POST', body: new FormData(form), headers: { 'Accept': 'application/json' } })
-      .then(function (res) {
-        if (!res.ok) throw new Error('Form submission failed');
-        form.reset();
-        form.hidden = true;
-        if (success) { success.hidden = false; success.focus(); }
-        setStatus(messages.success, 'success');
-      })
-      .catch(function (err) {
-        setStatus(err && err.message ? messages.failed : messages.network, 'error');
-        if (submit) { submit.disabled = false; submit.textContent = defaultLabel; }
-      });
-  });
-})();
 </script>
 <script src="/assets/motion.js" defer></script>
 <script src="/assets/nav.js?v=d7b559bf4d" defer></script>
