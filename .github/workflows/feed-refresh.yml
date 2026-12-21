@@ -6,10 +6,6 @@ name: feed-refresh
 # Spec: compounders/feed/_SPEC.md, sections 3, 4, 8.
 
 on:
-  schedule:
-    # Every 30 minutes, outside the top-of-hour contention window.
-    # GitHub may delay scheduled runs. The refresh is safe to replay.
-    - cron: '19,49 * * * *'
   workflow_dispatch:
     # Manual trigger -- exposed as a "Run workflow" button in the Actions tab.
 
@@ -25,7 +21,8 @@ concurrency:
 
 jobs:
   refresh:
-    if: github.ref == 'refs/heads/main'
+    # Paused 2026-12-21: do not run the free TDnet viewer scraper.
+    if: false
     name: Poll disclosures and append new matches
     runs-on: ubuntu-latest
     # The bounded steps below can legitimately use up to 21 minutes in total
