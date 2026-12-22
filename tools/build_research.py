@@ -31,7 +31,13 @@ def report_card(report, index):
     display_date = f"{date.year}年{date.month}月{date.day}日"
     path = ROOT / report["href_jp"].lstrip("/")
     mb = path.stat().st_size / 1_000_000
-    return f"""    <article class="research-report" aria-labelledby="{title_id}">
+    cover = path.with_name(path.stem + "-cover.webp")
+    cover_class, cover_html = "", ""
+    if cover.is_file():
+        cover_class = " research-report--cover"
+        cover_url = "/" + cover.relative_to(ROOT).as_posix()
+        cover_html = f'\n      <img class="research-report-cover" src="{escape(cover_url)}" width="410" height="580" alt="" decoding="async">'
+    return f"""    <article class="research-report{cover_class}" aria-labelledby="{title_id}">{cover_html}
       <div>
         <div class="research-meta"><strong>{escape(report["label_jp"])}</strong><span>{escape(report["market"])} · <time datetime="{date}">{display_date}</time></span></div>
         <p class="research-company">{escape(report["name_jp"])} <span>（{escape(report["ticker"])}）</span></p>
@@ -47,10 +53,10 @@ def report_card(report, index):
 
 def shell(lang, route, title, description, body):
     url = f"https://jpinv.com{route}"
-    nav = re.search(r'/assets/nav\.js\?v=[a-zA-Z0-9]+', (ROOT / "index.html").read_text(encoding="utf-8")).group()
+    nav = re.search(r'/assets/nav\.js\?v=[\w-]+', (ROOT / "index.html").read_text(encoding="utf-8")).group()
     fallback = "/en/" if lang == "ja" else "/"
     return f"""<!DOCTYPE html>
-<html lang="{lang}">
+<html lang="{lang}" class="jii-cohesion">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -68,6 +74,7 @@ def shell(lang, route, title, description, body):
 <link rel="stylesheet" href="/assets/site.css?v=20260831c">
 <link rel="stylesheet" href="/assets/research-library.css?v=20261203b">
 <script src="{nav}" defer></script>
+<link rel="stylesheet" href="/assets/site-cohesion.css?v=20261222-1">
 </head>
 <body data-jii-language-fallback="{fallback}">
 <main id="main-content" tabindex="-1">

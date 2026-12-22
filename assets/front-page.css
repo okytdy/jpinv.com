@@ -1,0 +1,169 @@
+.front-page {
+  --front-ink: #172842;
+  --front-muted: #47556a;
+  --front-line: #d9e1eb;
+  --front-soft: #f0f4f8;
+  --front-gutter: clamp(16px, 3.4vw, 44px);
+}
+.front-width {
+  width: min(1180px, calc(100% - 2 * var(--front-gutter)));
+  margin-inline: auto;
+}
+.front-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  overflow: hidden;
+}
+.front-opening {
+  padding: calc(var(--nav-h) + clamp(20px, 3vw, 38px)) 0 0;
+}
+.front-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr);
+  grid-template-rows: minmax(300px, 1fr) auto;
+  gap: 18px 24px;
+  min-height: clamp(430px, 36vw, 484px);
+}
+.front-service {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  color: var(--front-ink);
+  text-decoration: none;
+}
+.front-disclosure { grid-row: span 2; }
+.front-interpreting { margin-top: 24px; }
+.front-photo { flex: 1; min-height: 0; position: relative; overflow: hidden; background: var(--front-soft); }
+.front-photo img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.front-disclosure img { object-position: center 65%; }
+.front-interpreting img { object-position: center top; }
+.front-caption,
+.front-trial {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 14px;
+}
+.front-caption { border-bottom: 1px solid var(--front-line); padding: 15px 0 13px; }
+.front-disclosure .front-caption { padding-block: 19px 16px; }
+.front-label {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--front-muted);
+  font-size: 12px;
+  line-height: 1.4;
+  font-weight: 500;
+}
+.front-grid h2 {
+  margin: 0;
+  font: 650 clamp(19px, 2.1vw, 29px)/1.3 var(--sans);
+  color: inherit;
+}
+.front-disclosure h2 { font-size: clamp(23px, 2.55vw, 36px); }
+.front-arrow { color: var(--front-ink); font: 400 20px/1.35 var(--sans); }
+.front-trial {
+  align-items: center;
+  padding: 18px 20px;
+  min-height: 112px;
+  background: var(--front-soft);
+  border: 1px solid var(--front-line);
+  color: var(--front-ink);
+  text-decoration: none;
+}
+.front-trial h2 { font-size: 20px; }
+.front-trial p { color: var(--front-muted); font-size: 13px; line-height: 1.62; margin-top: 6px; }
+.front-grid a:focus-visible { outline: 2px solid #315781; outline-offset: 4px; }
+.front-grid a:focus-visible h2 { text-decoration: underline; text-underline-offset: .16em; }
+@media (hover: hover) and (pointer: fine) {
+  .front-grid a:hover h2 { text-decoration: underline; text-underline-offset: .16em; }
+}
+.front-process {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  margin-top: 20px;
+  padding-block: 10px 0;
+  color: var(--front-muted);
+  font-size: 13px;
+  border-top: 1px solid var(--front-line);
+}
+.front-process a, .front-inline { font-weight: 500; text-underline-offset: .22em; }
+.front-trial .front-arrow, .front-caption .front-arrow { padding-inline-end: 3px; }
+
+.front-page .svr { margin-top: clamp(12px, 1.8vw, 24px); }
+.front-page .svr .wrap, .front-page .jb-in, .front-page .nw-in, .front-page .voices .wrap {
+  max-width: calc(1180px + 2 * var(--front-gutter));
+  padding-inline: var(--front-gutter);
+}
+.front-page .svr-head { background: transparent; }
+.front-service-context { color: var(--front-muted); }
+.front-support { margin-bottom: 24px; }
+.front-task-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 14px; }
+.front-task {
+  position: relative;
+  display: block;
+  min-width: 0;
+  min-height: 124px;
+  padding: 16px 40px 18px 16px;
+  border: 1px solid var(--front-line);
+  color: var(--front-ink);
+  text-decoration: none;
+}
+.front-task:is(:hover,:focus-visible) { background: var(--front-soft); }
+.front-task h3 { margin: 0; font: 600 16px/1.45 var(--sans); }
+.front-task p { margin-top: 8px; font-size: 13px; line-height: 1.65; color: var(--front-muted); }
+.front-task .front-arrow { position: absolute; inset: 15px 13px auto auto; }
+.front-inline { display: inline-flex; align-items: center; gap: .55em; margin-top: 12px; color: var(--front-ink); }
+.front-page .svr .home-offer-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.front-page .svr .home-offer-card { padding: 14px 0; border: 0; border-bottom: 1px solid var(--front-line); background: transparent; box-shadow: none; }
+.front-page .svr .home-offer-card p strong { color: var(--front-ink); font-weight: 500; }
+.front-page .jb-card { box-shadow: none; }
+.front-page .jb-fig { background: var(--front-soft); }
+
+.front-research {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 350px), 1fr));
+  align-items: start;
+  gap: 25px;
+  padding: clamp(23px, 4vw, 48px) 0;
+  border-top: 1px solid var(--front-line);
+}
+.front-research h2 { font: 600 clamp(21px, 2.2vw, 29px)/1.4 var(--sans); color: var(--front-ink); }
+.front-research-lead, .front-research-note { margin-top: 8px; color: var(--front-muted); }
+.front-research-note { max-width: 44em; font-size: 12px; }
+.front-research .jh-panel { --hero-edge: var(--front-line); border: 1px solid var(--front-line); background: var(--front-soft); }
+.front-research .jh-plabel { color: var(--front-ink); }
+.front-research .jh-tag, .front-page .nw-tag { background: var(--front-soft); color: var(--front-ink); }
+.front-page .nw { background: var(--front-soft); }
+
+@media (max-width: 700px) {
+  .front-opening { padding-block-start: calc(var(--nav-h) + 16px); }
+  .front-grid, .front-task-grid, .front-page .svr .home-offer-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto;
+    gap: 14px;
+  }
+  .front-disclosure { grid-row: auto; }
+  .front-interpreting { margin-top: 0; }
+  .front-photo { flex: none; aspect-ratio: 2.38; }
+  .front-interpreting .front-photo { aspect-ratio: 2.55; }
+  .front-caption, .front-disclosure .front-caption { padding-block: 10px 11px; }
+  .front-grid h2 { font-size: 19px; }
+  .front-trial { min-height: 0; padding: 12px 14px; }
+  .front-trial h2 { font-size: 17px; }
+  .front-trial p { font-size: 12px; }
+  .front-process { margin-top: 16px; }
+  .front-task { min-height: 0; }
+}

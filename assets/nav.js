@@ -26,20 +26,19 @@
   "use strict";
   if (document.getElementById("jii-nav")) return;
 
-  var theme = document.createElement("link");
-  theme.rel = "stylesheet";
-  theme.href = "/assets/site-cohesion.css?v=20261210layout";
-  document.head.appendChild(theme);
+  if (!document.querySelector('link[href^="/assets/site-cohesion.css"]')) {
+    var theme = document.createElement("link");
+    theme.rel = "stylesheet";
+    theme.href = "/assets/site-cohesion.css?v=20261222-1";
+    document.head.appendChild(theme);
+  }
   document.documentElement.classList.add("jii-cohesion");
 
   /* ---------- 1. THE NAVIGATION. Edit here and nowhere else. ---------- */
 
   /* Japanese company reports and English research have separate entry points. */
-  /* `panel` controls whether a section opens a dropdown under the bar,
-     Nikkato-style. About JII is the only single-page section. */
-  /* Every section opens a panel. `img` is the tile photo; sections without
-     their own FOOTER column carry an explicit `items` list of the pages
-     that belong with them. */
+  /* Sections with subpages open a link panel. Where a matching footer column
+     exists, the panel reads its links from there. */
   var SECTIONS = [
     /* Leftmost on purpose. This is the page a cold-pitch recipient lands on,
        and it is the only one that answers "what is this company" before the
@@ -48,9 +47,9 @@
     { ja: "JIIの特徴", en: "About JII", jaHref: "/%E3%81%99%E3%81%90%E3%82%8F%E3%81%8B%E3%82%8BJII/", enHref: "/en/about-jii/",
       panel: false },
     { ja: "サービス",     en: "Services", jaHref: "/%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9/", enHref: "/en/services/",
-      panel: true, img: "slot02_mendan_card" },
+      panel: true },
     { ja: "料金",         en: "Pricing",  jaHref: "/%E6%96%99%E9%87%91/",                   enHref: "/en/pricing/",
-      panel: true, img: "slot01_kaiji_card",
+      panel: true,
       items: [
         { ja: "料金表",       en: "Pricing",            jaHref: "/%E6%96%99%E9%87%91/",                   enHref: "/en/pricing/" },
         { ja: "特急翻訳",     en: "Express translation", jaHref: "/%E7%89%B9%E6%80%A5%E7%BF%BB%E8%A8%B3/", enHref: "/en/services/express-translation/" },
@@ -58,14 +57,14 @@
         { ja: "お問い合わせ", en: "Contact",            jaHref: "/%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B/", enHref: "/en/contact/" }
       ] },
     { ja: "会社情報",     en: "Company",  jaHref: "/%E4%BC%9A%E7%A4%BE%E6%A6%82%E8%A6%81/", enHref: "/en/company/",
-      panel: true, img: "slot07_company_card",
+      panel: true,
       items: [
         { ja: "代表メッセージ", en: "Our Story", jaHref: "/%E4%BB%A3%E8%A1%A8%E3%83%A1%E3%83%83%E3%82%BB%E3%83%BC%E3%82%B8/", enHref: "/en/founder-message/" },
         { ja: "会社概要",       en: "Company Profile",          jaHref: "/%E4%BC%9A%E7%A4%BE%E6%A6%82%E8%A6%81/", enHref: "/en/company/" },
         { ja: "沿革",           en: "History",                  jaHref: "/%E6%B2%BF%E9%9D%A9/", enHref: "/en/history/" }
       ] },
     { ja: "調査レポート", jaHref: "/research/", panel: false, japaneseOnly: true },
-    { en: "Research", enHref: "/en/research/", panel: true, img: "free05_shoshu_card", englishOnly: true }
+    { en: "Research", enHref: "/en/research/", panel: true, englishOnly: true }
   ];
 
   /* Look a section up by its Japanese name.
@@ -88,6 +87,7 @@
 
   var CONTACT = { ja: "お問い合わせ", en: "Contact",
                   jaHref: "/%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B/", enHref: "/en/contact/" };
+  var QUOTE = { ja: "納期と費用を相談する", en: "Discuss timing and cost" };
 
   /* The Compounders section keeps its own row of tabs, shown only inside
      /compounders/. These are the tabs the old compounders-nav.js drew. */
@@ -210,13 +210,12 @@
     ".jii-no-break-word{white-space:nowrap;}",
     "#jii-nav{position:fixed;top:0;left:0;right:0;z-index:1000;background:rgba(255,255,255,.97);",
     "backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--rule,#d6dee8);}",
-    /* Full-bleed like Nikkato: logo hard left, sections centered in the
-       space that is left, language and the contact block hard right. */
-    "#jii-nav .jn-bar{height:" + NAV_H + "px;display:flex;align-items:center;padding:0 0 0 40px;}",
+    "#jii-nav .jn-bar{width:min(1180px,calc(100% - 2 * clamp(16px,3.4vw,44px)));margin-inline:auto;height:" + NAV_H + "px;display:flex;align-items:center;gap:clamp(8px,1.7vw,22px);}",
     "#jii-nav a{text-decoration:none;color:inherit;}",
-    "#jii-nav .jn-logo{flex:0 0 auto;display:flex;align-items:center;}",
-    "#jii-nav .jn-logo img{display:block;height:32px;width:auto;}",
-    "#jii-nav .jn-logo .jn-logo-sm{display:none;height:30px;}",
+    "#jii-nav .jn-logo{flex:0 1 auto;min-width:0;display:flex;align-items:center;}",
+    "#jii-nav .jn-logo .jn-wordmark{display:block;height:auto;width:min(390px,31vw);}",
+    "#jii-nav:lang(en) .jn-logo .jn-wordmark{width:min(306px,27vw);}",
+    "#jii-nav .jn-logo-compact{display:none;}",
     /* Links sit against the right group, not centered. Centering leaves a
        gap on both sides of them; Nikkato has one gap, after the logo. */
     /* `align-self:stretch` + `align-items:stretch` make the <ul> and every <li>
@@ -225,7 +224,7 @@
        the top edge of the panel, with nothing in between. Do not change either
        one back to `center` — the label stays vertically centered because each
        <li> is itself a centering flex box. */
-    "#jii-nav .jn-links{flex:0 0 auto;align-self:stretch;display:flex;align-items:stretch;gap:44px;list-style:none;padding:0;margin:0 0 0 auto;}",
+    "#jii-nav .jn-links{flex:0 0 auto;align-self:stretch;display:flex;align-items:stretch;gap:clamp(12px,1.8vw,26px);list-style:none;padding:0;margin:0 0 0 auto;}",
     /* `> li > a`, not a bare `a`. A bare descendant selector also matched every
        link INSIDE the dropdown panel, since the panel lives in the <li>, and it
        was putting the bar's 8px vertical padding on the panel's photo tile. */
@@ -241,12 +240,12 @@
     "#jii-nav .jn-links > li > a.jn-on{color:var(--ink,#1a2a4a);border-bottom-color:var(--accent,#9a7838);font-weight:500;}",
     "#jii-nav .jn-right{display:flex;align-items:stretch;flex:0 0 auto;height:100%;}",
     "#jii-nav .jn-lang{font-family:var(--mono,'DM Mono',monospace);font-size:11.5px;letter-spacing:.1em;color:var(--text-dim,#5f6875);",
-    "display:flex;align-items:center;gap:7px;padding:0 32px 0 48px;}",
+    "display:flex;align-items:center;gap:7px;padding:0 14px 0 0;}",
     "#jii-nav .jn-lang a:hover{color:var(--ink,#1a2a4a);}",
     "#jii-nav .jn-lang .jn-cur{color:var(--ink,#1a2a4a);font-weight:600;}",
     "#jii-nav .jn-cta{font-family:var(--sans,'Noto Sans JP',system-ui,sans-serif);font-size:13px;letter-spacing:.06em;",
-    "background:#f7f6f2;color:var(--ink,#1a2a4a);display:flex;align-items:center;align-self:center;min-height:42px;margin-right:20px;padding:0 16px;border:1px solid #b7bfca;border-radius:4px;white-space:nowrap;transition:background .15s;}",
-    "#jii-nav .jn-cta:hover{background:#f0ebe0;border-color:#806129;}",
+    "background:#172842;color:#fff;display:flex;align-items:center;align-self:center;min-height:42px;padding:0 13px;border:1px solid transparent;white-space:nowrap;}",
+    "#jii-nav .jn-cta:hover{background:#304466;}",
     "#jii-nav .jn-burger{display:none;background:none;border:none;cursor:pointer;padding:8px;margin-left:auto;margin-right:22px;}",
     "#jii-nav .jn-burger span{display:block;width:22px;height:1.5px;background:var(--ink,#1a2a4a);margin:5px 0;transition:transform .2s,opacity .2s;}",
     /* section sub-tabs */
@@ -263,27 +262,24 @@
     "#jii-nav .jn-menu a{font-family:var(--sans,'Noto Sans JP',system-ui,sans-serif);font-size:15px;color:var(--ink,#1a2a4a);padding:14px 40px;}",
     "#jii-nav .jn-menu .jn-menu-sub{font-size:13px;color:var(--text-mid,#4a5566);padding-left:58px;}",
     "#jii-nav .jn-menu .jn-menu-rule{border-top:1px solid var(--rule,#d6dee8);margin:8px 40px;}",
-    "#jii-nav .jn-menu a.jn-cta{align-self:stretch;margin:12px 40px 0;justify-content:center;padding:10px 12px;}",
-    "@media(max-width:1000px){#jii-nav .jn-links,#jii-nav .jn-right .jn-cta{display:none;}#jii-nav .jn-burger{display:block;}",
+    "#jii-nav .jn-menu a.jn-cta{align-self:stretch;margin:12px 40px 0;justify-content:center;padding:10px 12px;color:#fff;}",
+    "@media(max-width:1000px){#jii-nav .jn-links{display:none;}#jii-nav .jn-burger{display:block;}",
     "#jii-nav .jn-right{margin-left:auto;order:2;}#jii-nav .jn-burger{order:3;margin-left:0;}",
     "#jii-nav .jn-lang{padding:0 4px 0 0;}}",
     /* The full Japanese legal name makes the wordmark about 347px wide.
        Collapse the Japanese menu sooner so the brand, links, and right-side
        controls keep at least 30px of breathing room instead of overlapping. */
-    "@media(max-width:1205px){html[lang='ja'] #jii-nav .jn-links,html[lang='ja'] #jii-nav .jn-right .jn-cta{display:none;}",
+    "@media(max-width:1205px){html[lang='ja'] #jii-nav .jn-links{display:none;}",
     "html[lang='ja'] #jii-nav .jn-burger{display:block;}html[lang='ja'] #jii-nav .jn-right{margin-left:auto;order:2;}",
     "html[lang='ja'] #jii-nav .jn-burger{order:3;margin-left:0;}html[lang='ja'] #jii-nav .jn-lang{padding:0 4px 0 0;}}",
     "@media(min-width:1001px){html[lang='en'] #jii-nav .jn-menu{display:none!important;}}",
     "@media(min-width:1206px){html[lang='ja'] #jii-nav .jn-menu{display:none!important;}}",
-    "@media(max-width:760px){#jii-nav .jn-bar{padding-left:22px;}#jii-nav .jn-sub-in{height:auto;min-height:" + SUB_H + "px;padding:6px 12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 4px;overflow:visible;}#jii-nav .jn-sub a{min-width:0;padding:5px 0;text-align:center;white-space:normal;font-size:12px;line-height:1.35;}#jii-nav .jn-burger{margin-right:12px;}}",
-    "@media(max-width:560px){#jii-nav .jn-logo img{display:none;}#jii-nav .jn-logo .jn-logo-sm{display:block;}}",
+    "@media(max-width:760px){#jii-nav .jn-sub-in{height:auto;min-height:" + SUB_H + "px;padding:6px 12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 4px;overflow:visible;}#jii-nav .jn-sub a{min-width:0;padding:5px 0;text-align:center;white-space:normal;font-size:12px;line-height:1.35;}#jii-nav .jn-burger{margin-right:0;}}",
+    "@media(max-width:680px){#jii-nav .jn-logo{flex:1 1 0;}#jii-nav .jn-logo .jn-wordmark{display:none;}#jii-nav .jn-logo-compact{display:flex;align-items:center;gap:5px;min-width:0;}",
+    "#jii-nav .jn-logo .jn-logo-sm{display:block;width:21px;height:21px;flex:none;}#jii-nav .jn-logo-name{font:400 clamp(10px,2.8vw,12px)/1.2 var(--serif,'Yu Mincho',serif);color:#1a2a4a;word-break:keep-all;}",
+    "#jii-nav .jn-right .jn-lang{display:none;}#jii-nav .jn-right .jn-cta{font-size:11px;letter-spacing:0;min-height:38px;padding-inline:8px;}#jii-nav .jn-burger{padding-inline:4px;}}",
     "@media(max-width:420px){html[lang='ja'] .jp-keep{display:inline;white-space:normal;}}",
-    /* ---- dropdown panels (desktop only) ----
-       Nikkato's pattern: hover a section, a full-width white panel opens
-       with the page list on the left and a visual tile on the right.
-       White with a hairline top rule and a soft shadow — the panel is a
-       sheet of paper under the bar. The image tile uses a cream caption and
-       a gold accent. */
+    /* A full-width link panel keeps the links reachable from the tab. */
     /* `position:static` on purpose, so the panel below measures itself against
        #jii-nav and spans the full width of the window rather than the width of
        one label. `display:flex;align-items:center` makes the <li> fill the whole
@@ -330,8 +326,9 @@
     "#jii-nav .jn-links > li:focus-within .jn-pw,",
     "#jii-nav .jn-links > li.jn-open .jn-pw{display:block;}",
     "}",
-    "#jii-nav .jn-pin{max-width:1100px;margin:0 auto;padding:38px 48px 42px;",
-    "display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:52px;}",
+    "#jii-nav .jn-pin{width:min(1180px,calc(100% - 2 * clamp(16px,3.4vw,44px)));margin-inline:auto;padding:20px 0 24px;}",
+    "#jii-nav .jn-panel-head{display:inline-block;padding:0 0 9px;color:#172842;font-size:14px;font-weight:600;}",
+    "#jii-nav .jn-panel-head:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:.2em;}",
     "#jii-nav .jn-pcols{display:grid;grid-template-columns:1fr 1fr;gap:0 44px;align-content:start;}",
     "#jii-nav .jn-pcols a{display:block;font-family:var(--sans,'Noto Sans JP',system-ui,sans-serif);",
     "font-size:13.5px;color:var(--text,#1f2937);padding:11px 2px;border-bottom:1px solid var(--rule,#d6dee8);",
@@ -340,19 +337,6 @@
     "opacity:0;transition:opacity .15s;}",
     "#jii-nav .jn-pcols a:hover{color:var(--ink,#1a2a4a);}",
     "#jii-nav .jn-pcols a:hover::after{opacity:1;}",
-    /* The tile: a photograph with a light caption bar, Nikkato's own tile
-       pattern. The photo zooms slightly on hover; the caption never moves. */
-    "#jii-nav .jn-tile{display:block;text-decoration:none;border:1px solid var(--rule,#d6dee8);}",
-    "#jii-nav .jn-timg{display:block;overflow:hidden;aspect-ratio:3/2;background:#f5f7fa;}",
-    "#jii-nav .jn-timg img{width:100%;height:100%;object-fit:cover;display:block;",
-    "transition:transform .6s ease;}",
-    "#jii-nav .jn-tile:hover .jn-timg img{transform:scale(1.06);}",
-    "#jii-nav .jn-tcap{display:flex;align-items:center;justify-content:space-between;gap:10px;",
-    "background:#f7f6f2;padding:11px 14px;border-top:1px solid #dce1e7;}",
-    "#jii-nav .jn-tcap b{font-family:var(--sans,'Noto Sans JP',system-ui,sans-serif);font-size:13.5px;",
-    "font-weight:500;color:var(--ink,#1a2a4a);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}",
-    "#jii-nav .jn-tcap em{font-style:normal;font-family:var(--sans,'Noto Sans JP',system-ui,sans-serif);",
-    "font-size:11.5px;color:#806129;white-space:nowrap;}",
     /* footer sitemap */
     /* flex rules because Compounder profile pages set body{display:flex} to
        center their column — without these the footer rendered as a
@@ -435,22 +419,8 @@
       links += '<a href="' + esc(href(items[g])) + '">' + esc(label(items[g])) + '</a>';
     }
     return '<div class="jn-pw"><div class="jn-pin">' +
+      '<a class="jn-panel-head" href="' + esc(href(section)) + '">' + esc(label(section)) + ' <span aria-hidden="true">→</span></a>' +
       '<div class="jn-pcols">' + links + '</div>' +
-      '<a class="jn-tile" href="' + esc(href(section)) + '">' +
-        /* `section.img` needs BOTH /assets/photos/{img}.webp AND {img}@2x.webp to
-           exist. From August 3 to August 4, 2026 サービス pointed at
-           slot02_mendan_card, which had never been generated, and the panel showed
-           the browser's broken-image icon to every visitor who hovered it. The
-           onerror below hides the picture area so a missing file degrades to a
-           caption-only tile instead of a broken icon — but that is a safety net,
-           not permission to ship a missing image. Check the file exists. */
-        '<span class="jn-timg"><img src="/assets/photos/' + section.img + '.webp" ' +
-          'srcset="/assets/photos/' + section.img + '.webp 1x, /assets/photos/' + section.img + '@2x.webp 2x" ' +
-          'alt="" loading="lazy" decoding="async" ' +
-          'onerror="this.parentNode.style.display=\'none\'"></span>' +
-        '<span class="jn-tcap"><b>' + esc(label(section)) + '</b>' +
-        '<em>' + (isEn ? "Open →" : "詳しく見る →") + '</em></span>' +
-      '</a>' +
     '</div></div>';
   }
 
@@ -481,7 +451,7 @@
     menuHtml += '<a href="' + esc(href(SECONDARY[m])) + '">' + esc(label(SECONDARY[m])) + '</a>';
   }
 
-  menuHtml += '<a href="' + esc(isEn ? "/" : "/en/") + '" lang="' + (isEn ? "ja" : "en") + '">' + (isEn ? "日本語" : "English") + '</a>';
+  menuHtml += '<a href="' + esc(other) + '" lang="' + (isEn ? "ja" : "en") + '">' + (isEn ? "日本語" : "English") + '</a>';
   menuHtml += '<a class="jn-cta" href="' + esc(href(CONTACT)) + '">' + esc(label(CONTACT)) + '</a>';
 
   var subHtml = "";
@@ -502,11 +472,11 @@
   var html =
     '<div class="jn-bar">' +
       '<a class="jn-logo" href="' + homeHref + '" aria-label="' + (isEn ? "JII home" : "JII トップページへ") + '">' +
-        '<img src="' + (isEn ? "/assets/logo-jii-wordmark.svg" : "/assets/logo-jii-wordmark-ja.svg") + '" alt="' +
+        '<img class="jn-wordmark" src="' + (isEn ? "/assets/logo-jii-wordmark.svg" : "/assets/logo-jii-wordmark-ja.svg") + '" alt="' +
           (isEn ? "Japan Investor Interface" : "株式会社ジャパン・インベスター・インターフェース") + '" width="' +
           (isEn ? "328" : "434") + '" height="40" decoding="async" fetchpriority="high">' +
-        '<img class="jn-logo-sm" src="/assets/logo-jii-monogram.svg" alt="' +
-          (isEn ? "Japan Investor Interface" : "株式会社ジャパン・インベスター・インターフェース") + '" width="32" height="32" decoding="async">' +
+        '<span class="jn-logo-compact" aria-hidden="true"><img class="jn-logo-sm" src="/assets/logo-jii-monogram.svg" alt="" width="21" height="21" decoding="async">' +
+          '<span class="jn-logo-name">' + (isEn ? "Japan Investor<wbr> Interface" : "株式会社ジャパン・<wbr>インベスター・<wbr>インターフェース") + '</span></span>' +
       '</a>' +
       '<ul class="jn-links" role="list">' + linksHtml + '</ul>' +
       '<div class="jn-right">' +
@@ -515,7 +485,7 @@
           '<span aria-hidden="true">·</span>' +
           '<a' + (isEn ? ' class="jn-cur" aria-current="page"' : '') + ' href="' + esc(isEn ? path : other) + '" lang="en">EN</a>' +
         '</span>' +
-        '<a class="jn-cta" href="' + esc(href(CONTACT)) + '">' + esc(label(CONTACT)) + '</a>' +
+        '<a class="jn-cta" href="' + esc(href(CONTACT)) + '">' + esc(label(QUOTE)) + '</a>' +
       '</div>' +
       '<button class="jn-burger" aria-label="Menu" aria-expanded="false" aria-controls="jii-nav-menu"><span></span><span></span><span></span></button>' +
     '</div>' +

@@ -38,6 +38,12 @@ for(const locale of ['ja','en']){
  const h=key=>escape(home[key]),s=key=>escape(service[key]);
  const homeBlock=`<section class="jii-trial" id="free-sample" aria-labelledby="free-sample-title"><div class="wrap"><div class="jii-trial-main"><div><h2 class="mincho-lg" id="free-sample-title">${h('見出し')}</h2><p>${h('導入')}</p></div><a class="btn btn-primary jii-trial-cta" href="${encodeURI(route)}#free-trial">${h('主ボタン')}</a></div><div class="jii-trial-ai"><a href="${tool('home')}">${h('AIリンク')}</a><p>${h('AI注記')}</p></div></div></section>`;
  const homePath=path.join(root,directory,'index.html');let homeHtml=fs.readFileSync(homePath,'utf8');
+ if(homeHtml.includes('<!-- jii-front-trial:start -->')){
+  const tile=`    <a class="front-trial" href="${encodeURI(route)}#free-trial">
+      <div><h2>${h('見出し')}</h2><p>${h('導入')}</p></div><span class="front-arrow" aria-hidden="true">→</span>
+    </a>`;
+  homeHtml=insert(homeHtml,'front-trial',tile,/<\/head>/);
+ }
  homeHtml=insert(homeHtml,'free-sample',homeBlock,/<section\b[^>]*class="voices"|<section\b[^>]*class="voices /);
  homeHtml=asset(homeHtml,'free-trial.css','link');fs.writeFileSync(homePath,homeHtml);
  const servicePath=path.join(root,decodeURI(route).slice(1),'index.html');let serviceHtml=fs.readFileSync(servicePath,'utf8');

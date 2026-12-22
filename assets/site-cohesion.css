@@ -1,11 +1,12 @@
 .jii-cohesion {
-  --jii-paper: #f7f6f2;
-  --jii-line: #dce1e7;
-  --jii-navy: #1a2a4a;
+  --jii-paper: #f0f4f8;
+  --jii-line: #d9e1eb;
+  --jii-navy: #172842;
   --jii-gold: #806129;
   --jii-title: clamp(24px, 2.4vw, 33px);
   --jii-section-title: clamp(19px, 2.1vw, 23px);
-  --jii-width: 1100px;
+  --jii-width: 1180px;
+  --offer-paper: var(--jii-paper);
 }
 
 .jii-cohesion main :is(h1, h2, h3) {
@@ -238,7 +239,7 @@ html.jii-cohesion[lang="ja"] main :is(h1, h2, h3, .qj-strength p, .offer-intro, 
 }
 
 .jii-cohesion .jfc-btn:is(:hover, :focus-visible) {
-  background: #f0ebe0;
+  background: var(--jii-paper);
   color: var(--jii-navy);
 }
 
@@ -330,4 +331,77 @@ html.jii-cohesion[lang="ja"] main :is(h1, h2, h3, .qj-strength p, .offer-intro, 
 .jii-cohesion .wrap .cta-band {
   gap: 12px 22px;
   padding: clamp(15px, 2.1vw, 24px);
+}
+
+/* Service selection, quote pages and reading pages share the same surfaces.
+   Each retains its own document and form structure. */
+.jii-cohesion .svc-page[data-svc-family="directory"] .svc-directory-catalog {
+  background: #fff;
+  padding-block: clamp(20px, 3.5vw, 38px);
+}
+.jii-cohesion .svc-page .svc-directory-list {
+  gap: 16px;
+  border: 0;
+}
+.jii-cohesion .svc-page .svc-directory-row,
+.jii-cohesion .svc-page .svc-directory-row + .svc-directory-row {
+  position: relative;
+  display: block;
+  padding: clamp(16px, 2.2vw, 26px);
+  background: var(--jii-paper);
+  border: 1px solid var(--jii-line);
+}
+.jii-cohesion .svc-page .svc-directory-row:nth-child(even) { background: #fff; }
+.jii-cohesion .svc-directory-row h2 a { color: var(--jii-navy); }
+.jii-cohesion .svc-directory-row h2 a::after { content: ""; position: absolute; inset: 0; }
+.jii-cohesion .svc-directory-related a { position: relative; z-index: 1; }
+.jii-cohesion .svc-directory-row:focus-within { outline: 2px solid #315781; outline-offset: 2px; }
+.jii-cohesion .svc-directory-row:hover h2 a { text-decoration: underline; text-underline-offset: .18em; }
+.jii-cohesion .svc-directory-row .svc-directory-summary { padding-inline-start: 0; }
+.jii-cohesion .pricing-page .price-card { border: 1px solid var(--jii-line); box-shadow: none; }
+.jii-cohesion .price-contact { background: var(--jii-paper); }
+.jii-cohesion .svc-intro-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+  margin-top: 14px;
+}
+.jii-cohesion .svc-intro-actions .policy-nav { margin-top: 0; }
+.jii-cohesion .svc-intro-actions .btn { padding: 11px 16px; margin: 0; }
+.jii-cohesion .inq-form label {
+  font: 500 14px/1.45 var(--sans, 'Noto Sans JP', system-ui, sans-serif);
+  letter-spacing: normal;
+  color: var(--jii-navy);
+  margin-bottom: 7px;
+}
+.jii-cohesion :is(.inq-form, #urgent-form) :is(input:not([type="checkbox"]):not([type="radio"]), select, textarea) {
+  background-color: #fff;
+  border-color: #aebdce;
+}
+.jii-cohesion :is(.inq-form, #urgent-form) :is(input, select, textarea):focus-visible {
+  outline: 2px solid #315781;
+  outline-offset: 2px;
+}
+.jii-cohesion .ci-page .ci-experience { background: var(--jii-paper); color: var(--jii-navy); }
+.jii-cohesion .ci-page .ci-experience :is(h2,b,span) { color: var(--jii-navy); }
+.jii-cohesion .ci-page .ci-experience .ci-proof { border-color: var(--jii-line); }
+.jii-cohesion .ci-page .ci-experience .ci-proof > div { border-color: var(--jii-line); }
+.jii-cohesion .ci-image-band { background: var(--jii-paper); }
+.jii-cohesion .research-library { background: var(--jii-paper); }
+.jii-cohesion .research-meta strong { background: var(--jii-paper); color: var(--jii-navy); }
+.jii-cohesion .research-report--cover { grid-template-columns: minmax(74px, 150px) minmax(0, 1fr) auto; }
+.jii-cohesion .research-report-cover { display: block; align-self: start; width: 100%; height: auto; border: 1px solid var(--jii-line); }
+.jii-cohesion .ir-dashboard .ir-app { border-radius: 0; box-shadow: none; }
+.jii-cohesion .ir-dashboard .ir-app:hover { background: var(--jii-paper); }
+.jii-cohesion :is(.research-resource-list a, .faq-item, details.acc, .rc-header) { border-color: var(--jii-line); }
+
+/* Reserve space for the fixed navigation and disclosure tables before scripts load. */
+.jii-feed-page body { padding-top: 110px; }
+.jii-feed-page :is(.hero-brand, .crumb) { display: none; }
+.jii-feed-page :is(.ai-root, #feed) { min-height: min(46rem, 90vh); }
+
+@media (max-width: 760px) {
+  .jii-cohesion .research-report--cover { grid-template-columns: 68px minmax(0, 1fr); gap: 14px; }
+  .jii-cohesion .research-report--cover .research-download { grid-column: 2; }
 }
