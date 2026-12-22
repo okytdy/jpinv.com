@@ -402,6 +402,15 @@
   }
 
   var other = counterpart();
+  var sectionNavigation = document.body.classList.contains("front-single");
+  var topSections = sectionNavigation ? [
+    { ja: "サービス", en: "Services", jaHref: "#services", enHref: "#services" },
+    { ja: "料金表", en: "Pricing", jaHref: "#rates", enHref: "#rates" },
+    { ja: "IRツール", en: "IR tools", jaHref: "#free-tools", enHref: "#free-tools" },
+    { ja: "調査レポート", en: "Research", jaHref: "#news", enHref: "#news" },
+    { ja: "会社情報", en: "Company", jaHref: "#company", enHref: "#company" }
+  ] : SECTIONS;
+  var topContact = sectionNavigation ? "#contact" : href(CONTACT);
   var linksHtml = "", menuHtml = "";
 
   function panelFor(section) {
@@ -425,8 +434,8 @@
     '</div></div>';
   }
 
-  for (var i = 0; i < SECTIONS.length; i++) {
-    var s = SECTIONS[i], h = href(s), on = isActive(h);
+  for (var i = 0; i < topSections.length; i++) {
+    var s = topSections[i], h = href(s), on = isActive(h);
     linksHtml += '<li><a href="' + esc(h) + '"' + (on ? ' class="jn-on" aria-current="page"' : '') + '>' + esc(label(s)) + '</a>' +
                  (s.panel ? panelFor(s) : '') + '</li>';
     menuHtml += '<a href="' + esc(h) + '">' + esc(label(s)) + '</a>';
@@ -448,12 +457,12 @@
   }
 
   menuHtml += '<div class="jn-menu-rule"></div>';
-  for (var m = 0; m < SECONDARY.length; m++) {
+  for (var m = 0; !sectionNavigation && m < SECONDARY.length; m++) {
     menuHtml += '<a href="' + esc(href(SECONDARY[m])) + '">' + esc(label(SECONDARY[m])) + '</a>';
   }
 
   menuHtml += '<a href="' + esc(other) + '" lang="' + (isEn ? "ja" : "en") + '">' + (isEn ? "日本語" : "English") + '</a>';
-  menuHtml += '<a class="jn-cta" href="' + esc(href(CONTACT)) + '">' + esc(label(CONTACT)) + '</a>';
+  menuHtml += '<a class="jn-cta" href="' + esc(topContact) + '">' + esc(label(CONTACT)) + '</a>';
 
   var subHtml = "";
   if (inCompounders) {
@@ -472,7 +481,7 @@
 
   var html =
     '<div class="jn-bar">' +
-      '<a class="jn-logo" href="' + homeHref + '" aria-label="' + (isEn ? "JII home" : "JII トップページへ") + '">' +
+      '<a class="jn-logo" href="' + (sectionNavigation ? '#home' : homeHref) + '" aria-label="' + (isEn ? "JII home" : "JII トップページへ") + '">' +
         '<img class="jn-wordmark" src="' + (isEn ? "/assets/logo-jii-wordmark.svg" : "/assets/logo-jii-wordmark-ja.svg") + '" alt="' +
           (isEn ? "Japan Investor Interface" : "株式会社ジャパン・インベスター・インターフェース") + '" width="' +
           (isEn ? "328" : "434") + '" height="40" decoding="async" fetchpriority="high">' +
@@ -486,7 +495,7 @@
           '<span aria-hidden="true">·</span>' +
           '<a' + (isEn ? ' class="jn-cur" aria-current="page"' : '') + ' href="' + esc(isEn ? path : other) + '" lang="en">EN</a>' +
         '</span>' +
-        '<a class="jn-cta" href="' + esc(href(CONTACT)) + '">' + '<span class="jn-cta-long">' + esc(label(QUOTE)) + '</span><span class="jn-cta-short">' + esc(label(CONTACT)) + '</span></a>' +
+        '<a class="jn-cta" href="' + esc(topContact) + '">' + '<span class="jn-cta-long">' + esc(label(QUOTE)) + '</span><span class="jn-cta-short">' + esc(label(CONTACT)) + '</span></a>' +
       '</div>' +
       '<button class="jn-burger" aria-label="Menu" aria-expanded="false" aria-controls="jii-nav-menu"><span></span><span></span><span></span></button>' +
     '</div>' +
@@ -506,6 +515,34 @@
   nav.setAttribute("aria-label", isEn ? "Main navigation" : "メインナビゲーション");
   nav.innerHTML = html;
   document.body.insertBefore(nav, document.body.firstChild);
+
+  if (sectionNavigation) {
+    var topLinks = Array.from(nav.querySelectorAll(".jn-links a, .jn-menu a, .jn-right .jn-cta")).filter(function (link) { return link.hash && link.getAttribute("href")[0] === "#"; });
+    var destinations = topSections.map(function (entry) { return document.querySelector(href(entry)); }).concat(document.querySelector("#contact"));
+    var frameQueued = false;
+    function updateCurrentSection() {
+      frameQueued = false;
+      var border = nav.getBoundingClientRect().height + 44;
+      var activeId = "";
+      destinations.forEach(function (target) {
+        if (target && target.getBoundingClientRect().top <= border) activeId = "#" + target.id;
+      });
+      topLinks.forEach(function (link) {
+        var active = link.hash === activeId;
+        link.classList.toggle("jn-on", active);
+        if (active) link.setAttribute("aria-current", "location");
+        else link.removeAttribute("aria-current");
+      });
+    }
+    function updateOnFrame() {
+      if (frameQueued) return;
+      frameQueued = true;
+      window.requestAnimationFrame(updateCurrentSection);
+    }
+    window.addEventListener("scroll", updateOnFrame, {passive:true});
+    window.addEventListener("resize", updateOnFrame);
+    updateOnFrame();
+  }
 
   /* ---------- 4b. The footer sitemap ---------- */
 

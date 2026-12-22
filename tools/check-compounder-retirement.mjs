@@ -24,7 +24,8 @@ for (const prefix of ['', 'en/']) {
     check(page.includes('noindex,follow') && !/<table\b|data-sec=|UNIVERSE ·/.test(page), `${prefix}${route}: obsolete active content remains.`);
   }
   const home = read(`${prefix}index.html`);
-  const opening = home.match(/<section class="front-opening front-width"[^>]*>[\s\S]*?<\/section>/)?.[0] || '';
+  const firstSection = home.match(/<main\b[^>]*>\s*(<section\b[^>]*>[\s\S]*?<\/section>)/)?.[1] || '';
+  const opening = /^<section\b[^>]*\bclass="front-opening front-width"/.test(firstSection) ? firstSection : '';
   check((opening.match(/class="front-service /g)||[]).length===2 && home.includes('id="free-sample"') &&
         !home.includes('class="jh-slide') && !home.includes('class="jh-panel"'),
         `${prefix}: the two service tiles must lead and the retired disclosure snapshot must stay off the homepage.`);

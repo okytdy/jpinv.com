@@ -47,6 +47,7 @@ const fileSet = new Set(publicFiles.map(relative));
 const tdnetPage = /^https:\/\/www2\.jpx\.co\.jp\/disc\/[0-9A-Z]{5}\/\d{18}\.pdf#page=[1-9]\d*$/;
 const irToolCollections = new Map(Object.entries(toolsHub).map(([locale, route]) =>
   [route, irTools.map(tool => tool[locale])]));
+const homepageCollections = new Map([["/", toolsHub.ja], ["/en/", toolsHub.en]]);
 const reviewRoutes = new Set(["/サービス/disclosure-review/", "/en/services/disclosure-review/"]);
 const casebookContextLinks = [irTools.find(tool => tool.key === "check").ja, "/サービス/disclosure-review/"];
 const glossary = irTools.find(tool => tool.key === "glossary");
@@ -82,6 +83,18 @@ for (const file of htmlFiles) {
   const serviceToolsSection = /^\/(?:サービス\/|特急翻訳\/$|en\/services\/)/.test(sourceRoute)
     ? body.match(/<section\b[^>]*\bdata-svc-section="tools"[^>]*>[\s\S]*?<\/section>/i)
     : null;
+  const homepageCollection = homepageCollections.get(sourceRoute);
+  const homepageToolsSection = homepageCollection
+    ? body.match(/<section\b[^>]*\bid="free-tools"[^>]*>[\s\S]*?<\/section>/i)
+    : null;
+  if (homepageCollection) {
+    const expected = [homepageCollection, ...irToolCollections.get(homepageCollection)];
+    const links = [...(homepageToolsSection?.[0] ?? "").matchAll(/<a\b[^>]*\bhref="([^"]+)"/gi)]
+      .map(match => match[1].replaceAll("&amp;", "&"));
+    if (JSON.stringify(links) !== JSON.stringify(expected)) {
+      report("Homepage IR tools must link to the collection and its six tools in dashboard order", source, links.join(", "));
+    }
+  }
   const targets = [
     ...body.matchAll(/<a\b[^>]*\bhref\s*=\s*["']([^"']+)["'][^>]*>/gi),
     ...body.matchAll(/\bdata-share-url\s*=\s*["']([^"']+)["']/gi),
@@ -135,13 +148,15 @@ for (const file of htmlFiles) {
       match.index < serviceToolsSection.index + serviceToolsSection[0].length
       ? toolsHub[sourceRoute.startsWith("/en/") ? "en" : "ja"]
       : null;
+    const homepageToolsHub = homepageToolsSection && match.index >= homepageToolsSection.index &&
+      match.index < homepageToolsSection.index + homepageToolsSection[0].length ? homepageCollection : null;
     if (irToolCollections.has(targetRoute) && !casebookParent && !legacyRedirect && !glossaryParent &&
-        targetRoute !== serviceToolsHub) {
+        targetRoute !== serviceToolsHub && targetRoute !== homepageToolsHub) {
       report("IR tools discovery link outside the approved routes", source, raw);
     }
     if (glossaryParents.has(targetRoute) && glossaryParents.get(targetRoute) !== sourceRoute &&
-        glossaryParents.get(targetRoute) !== serviceToolsHub) {
-      report("Glossary discovery link outside its tools collection", source, raw);
+        glossaryParents.get(targetRoute) !== serviceToolsHub && glossaryParents.get(targetRoute) !== homepageToolsHub) {
+      report("Glossary discovery link outside the approved routes", source, raw);
     }
     if (targetRoute === casebook && !irToolCollections.has(sourceRoute) && !reviewRoutes.has(sourceRoute)) {
       report("Casebook discovery link outside the tools collection or review service", source, raw);
