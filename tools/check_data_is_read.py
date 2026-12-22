@@ -52,6 +52,8 @@ EXEMPT = {
         "LLM response cache for tools/pdf_enricher.py, build-time only",
     "tools/.alert_state.json":
         "alert de-duplication state for the feed refresh, build-time only",
+    "compounders/feed/data/hero.json":
+        "archived homepage snapshot kept with the pre-overhaul release for rollback",
 }
 
 # Orphans that already existed when this check was written. They are printed on

@@ -1,13 +1,8 @@
 #!/usr/bin/env python3
 """
-Write compounders/feed/data/news.json — the three lists behind the homepage
-news tabs — and bake the same rows into the Japanese homepage as the no-JavaScript
-fallback.
-
-THE TAB DECISION (August 3, 2026). There is no すべて tab. In the last 30
-days the sources ran 297 capital-policy disclosures, 85 new 5% filings, and
-11 JII reports; a merged tab would be 97% machine rows and would drown the
-one list that is actually JII's own news. The default tab is 新着レポート.
+Write the report, capital-action and ownership data in news.json. The Japanese
+homepage uses the report entries and bakes them as a no-JavaScript fallback.
+Capital actions and ownership reports have separate destination pages.
 
 NO YEN FIGURES — same rule as the hero, see build_hero_data.py. Percentages
 on the 5% tab are allowed: current_holding_ratio is parsed structurally from
@@ -156,11 +151,10 @@ def bake(payload):
         if not os.path.exists(full):
             continue
         html = open(full, encoding="utf-8").read()
-        for which in ("reports", "capital", "holdings"):
-            html = re.sub(
-                r"(<!--news-%s-->).*?(<!--/news-%s-->)" % (which, which),
-                lambda m: m.group(1) + rows_html(payload, which, lang) + m.group(2),
-                html, count=1, flags=re.S)
+        html = re.sub(
+            r"(<!--news-reports-->).*?(<!--/news-reports-->)",
+            lambda m: m.group(1) + rows_html(payload, "reports", lang) + m.group(2),
+            html, count=1, flags=re.S)
         open(full, "w", encoding="utf-8", newline="").write(html)
         print("  baked into", path)
 

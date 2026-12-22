@@ -18,6 +18,7 @@ function insert(html,name,content,before){
  const expression=new RegExp(`<!-- jii-${name}:start -->[\\s\\S]*?<!-- jii-${name}:end -->`);
  const block=markers(name,content);
  if(expression.test(html))return html.replace(expression,()=>block);
+ if(!before)throw Error('Missing marker pair: '+name);
  const at=html.search(before);if(at<0)throw Error('Missing insertion point: '+name);
  return html.slice(0,at)+block+'\n'+html.slice(at);
 }
@@ -36,16 +37,11 @@ for(const locale of ['ja','en']){
  const contact=locale==='ja'?'/お問い合わせ/':'/en/contact/';
  const tool=place=>'https://tools.jpinv.com/ir-english-check/?source=website-'+locale+'-'+place;
  const h=key=>escape(home[key]),s=key=>escape(service[key]);
- const homeBlock=`<section class="jii-trial" id="free-sample" aria-labelledby="free-sample-title"><div class="wrap"><div class="jii-trial-main"><div><h2 class="mincho-lg" id="free-sample-title">${h('見出し')}</h2><p>${h('導入')}</p></div><a class="btn btn-primary jii-trial-cta" href="${encodeURI(route)}#free-trial">${h('主ボタン')}</a></div><div class="jii-trial-ai"><a href="${tool('home')}">${h('AIリンク')}</a><p>${h('AI注記')}</p></div></div></section>`;
  const homePath=path.join(root,directory,'index.html');let homeHtml=fs.readFileSync(homePath,'utf8');
- if(homeHtml.includes('<!-- jii-front-trial:start -->')){
-  const tile=`    <a class="front-trial" href="${encodeURI(route)}#free-trial">
-      <div><h2>${h('見出し')}</h2><p>${h('導入')}</p></div><span class="front-arrow" aria-hidden="true">→</span>
-    </a>`;
-  homeHtml=insert(homeHtml,'front-trial',tile,/<\/head>/);
- }
- homeHtml=insert(homeHtml,'free-sample',homeBlock,/<section\b[^>]*class="voices"|<section\b[^>]*class="voices /);
- homeHtml=asset(homeHtml,'free-trial.css','link');fs.writeFileSync(homePath,homeHtml);
+ const homeTrial='home-trial-link';
+ if(!homeHtml.includes('<!-- jii-'+homeTrial+':start -->'))throw Error('Missing homepage trial link: '+homePath);
+ homeHtml=insert(homeHtml,homeTrial,`      <a id="free-sample" href="${encodeURI(route)}#free-trial">${h('見出し')}</a>`);
+ fs.writeFileSync(homePath,homeHtml);
  const servicePath=path.join(root,decodeURI(route).slice(1),'index.html');let serviceHtml=fs.readFileSync(servicePath,'utf8');
  const toolsRoute=locale==='ja'?'/ir-tools/':'/en/ir-tools/';
  const serviceBlock=`<section id="free-trial" class="sd-section sd-disclosure-section svc-order-section" aria-labelledby="free-trial-title" data-svc-section="tools">
@@ -60,7 +56,7 @@ for(const locale of ['ja','en']){
       </div>
       <div class="sd-disclosure-ai svc-choice svc-choice--ai">
         <h3 id="disclosure-ai-title"><span class="svc-icon" data-icon="screen" aria-hidden="true"><i></i></span>${s('AI見出し')}</h3>
-        <p>${s('AI説明')}</p>
+        <p>${s('AI説明')}</p>${locale==='ja'?`\n        <p>${h('AI注記')}</p>`:''}
         <a class="svc-choice-action" href="${tool('service')}">${s('AIリンク')}<span aria-hidden="true">→</span></a>
       </div>
     </div>

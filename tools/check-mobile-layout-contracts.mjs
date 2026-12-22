@@ -39,11 +39,11 @@ for (const url of urls) {
   );
 }
 
-const heroCss = read("assets/hero.css");
+const frontCss = read("assets/front-page.css");
 requireMatch(
-  heroCss,
-  /@media\s*\(max-width:760px\)[\s\S]*?html\[lang=["']ja["']\]\s+\.nw-in\s*\{[^}]*grid-template-columns\s*:\s*minmax\(0,1fr\)/,
-  "assets/hero.css: the Japanese news grid lacks its mobile single-column override",
+  frontCss,
+  /@media\s*\(max-width:\s*700px\)[\s\S]*?\.front-directory-grid\s*\{[^}]*grid-template-columns\s*:\s*minmax\(0,\s*1fr\)/,
+  "assets/front-page.css: the service directory must stack on mobile",
 );
 
 const navJs = read("assets/nav.js");

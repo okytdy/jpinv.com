@@ -74,7 +74,7 @@ def shell(lang, route, title, description, body):
 <link rel="stylesheet" href="/assets/site.css?v=20260831c">
 <link rel="stylesheet" href="/assets/research-library.css?v=20261203b">
 <script src="{nav}" defer></script>
-<link rel="stylesheet" href="/assets/site-cohesion.css?v=20261222-1">
+<link rel="stylesheet" href="/assets/site-cohesion.css?v=20261222b">
 </head>
 <body data-jii-language-fallback="{fallback}">
 <main id="main-content" tabindex="-1">
@@ -91,16 +91,35 @@ def build():
   <header class="research-library-head">
     <h1 class="mincho-xl">企業調査レポート</h1>
     <div class="rule-accent" aria-hidden="true"></div>
+    <div class="research-editorial">
+      <h2>日本企業を、投資家の視点から。</h2>
+      <p>事業の変化と、1株当たりの価値の拡大に着目した企業分析を行います。</p>
+      <p class="research-editorial-note">当社は、情報提供を目的として企業調査レポートを公開しており、投資助言は行っていません。</p>
+    </div>
   </header>
 {articles}
-</div></div>"""
+</div></div>
+<section class="research-resources" aria-label="海外投資家向けニュースレター"><div class="wrap">
+  <h2 class="mincho-lg">海外投資家向けニュースレター</h2>
+  <p>日本の中小型株を、英語で。</p>
+  <ul class="research-resource-list" role="list">
+    <li><a href="https://japaninterface.substack.com/" rel="noopener" target="_blank">Substack<span aria-hidden="true">↗</span></a></li>
+  </ul>
+</div></section>"""
     english = """<header class="research-mast"><div class="wrap">
   <h1 class="mincho-xl">Research</h1>
   <div class="rule-accent" aria-hidden="true"></div>
+  <div class="research-editorial">
+    <h2>Japanese small and mid-caps, seen through an investor's eyes.</h2>
+    <p>Company research on Substack.</p>
+    <p class="research-editorial-note">JII publishes company research for informational purposes. JII does not provide investment advice.</p>
+  </div>
 </div></header>
-<section class="research-resources" aria-label="Research resources"><div class="wrap">
-  <ul class="research-resource-list">
-    <li><a href="https://japaninterface.substack.com/">Substack<span aria-hidden="true">↗</span></a></li>
+<section class="research-resources" aria-label="Substack"><div class="wrap">
+  <h2 class="mincho-lg">Substack</h2>
+  <p>Japanese small and mid-caps, in English.</p>
+  <ul class="research-resource-list" role="list">
+    <li><a href="https://japaninterface.substack.com/" rel="noopener" target="_blank">Substack<span aria-hidden="true">↗</span></a></li>
   </ul>
 </div></section>"""
     for lang, route, title, description, body in [
