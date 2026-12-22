@@ -3,10 +3,21 @@
   --jii-line: #d9e1eb;
   --jii-navy: #172842;
   --jii-gold: #806129;
-  --jii-title: clamp(24px, 2.4vw, 33px);
-  --jii-section-title: clamp(19px, 2.1vw, 23px);
+  --jii-title: 1.875rem;
+  --jii-feature-title: 1.75rem;
+  --jii-section-title: 1.5rem;
+  --jii-item-title: 1.125rem;
+  --jii-body: 1rem;
+  --jii-control: .875rem;
+  --jii-action: .9375rem;
+  --jii-meta: .8125rem;
+  --jii-legal: .75rem;
+  --jii-input: 1rem;
+  --jii-rate: 1.25rem;
+  --jii-table: .9375rem;
   --jii-width: 1180px;
   --offer-paper: var(--jii-paper);
+  font-size: 100%;
 }
 
 .jii-cohesion main :is(h1, h2, h3) {
@@ -75,10 +86,7 @@ html.jii-cohesion[lang="ja"] main :is(h1, h2, h3, .qj-strength p, .offer-intro, 
   text-wrap: balance;
 }
 
-.jii-cohesion h1 .sd-ln {
-  max-inline-size: 100%;
-  white-space: nowrap;
-}
+.jii-cohesion h1 .sd-ln { max-inline-size: 100%; }
 
 .jii-cohesion #top :is(.sd-crumbs, .sd-crumbs a, .qj-crumbs, .qj-crumbs a),
 .jii-cohesion #top :is(.sd-hero-copy p, .qj-hero-copy p) {
@@ -219,7 +227,7 @@ html.jii-cohesion[lang="ja"] main :is(h1, h2, h3, .qj-strength p, .offer-intro, 
   margin: 5px 0 0;
   max-width: 56ch;
   color: var(--text-mid, #4a5566);
-  font-size: .88rem;
+  font-size: var(--jii-body);
   line-height: 1.65;
 }
 
@@ -235,7 +243,7 @@ html.jii-cohesion[lang="ja"] main :is(h1, h2, h3, .qj-strength p, .offer-intro, 
   background: #fff;
   color: var(--jii-navy);
   text-decoration: none;
-  font-size: .9rem;
+  font-size: var(--jii-action);
 }
 
 .jii-cohesion .jfc-btn:is(:hover, :focus-visible) {
@@ -340,24 +348,18 @@ html.jii-cohesion[lang="ja"] main :is(h1, h2, h3, .qj-strength p, .offer-intro, 
   padding-block: clamp(20px, 3.5vw, 38px);
 }
 .jii-cohesion .svc-page .svc-directory-list {
-  gap: 16px;
-  border: 0;
+  column-gap: clamp(24px, 4vw, 58px);
+  row-gap: 0;
 }
-.jii-cohesion .svc-page .svc-directory-row,
-.jii-cohesion .svc-page .svc-directory-row + .svc-directory-row {
+.jii-cohesion .svc-page .svc-directory-row {
   position: relative;
-  display: block;
-  padding: clamp(16px, 2.2vw, 26px);
-  background: var(--jii-paper);
-  border: 1px solid var(--jii-line);
+  padding-block: clamp(12px, 1.7vw, 22px);
 }
-.jii-cohesion .svc-page .svc-directory-row:nth-child(even) { background: #fff; }
 .jii-cohesion .svc-directory-row h2 a { color: var(--jii-navy); }
 .jii-cohesion .svc-directory-row h2 a::after { content: ""; position: absolute; inset: 0; }
 .jii-cohesion .svc-directory-related a { position: relative; z-index: 1; }
 .jii-cohesion .svc-directory-row:focus-within { outline: 2px solid #315781; outline-offset: 2px; }
 .jii-cohesion .svc-directory-row:hover h2 a { text-decoration: underline; text-underline-offset: .18em; }
-.jii-cohesion .svc-directory-row .svc-directory-summary { padding-inline-start: 0; }
 .jii-cohesion .pricing-page .price-card { border: 1px solid var(--jii-line); box-shadow: none; }
 .jii-cohesion .price-contact { background: var(--jii-paper); }
 .jii-cohesion .svc-intro-actions {
@@ -370,7 +372,7 @@ html.jii-cohesion[lang="ja"] main :is(h1, h2, h3, .qj-strength p, .offer-intro, 
 .jii-cohesion .svc-intro-actions .policy-nav { margin-top: 0; }
 .jii-cohesion .svc-intro-actions .btn { padding: 11px 16px; margin: 0; }
 .jii-cohesion .inq-form label {
-  font: 500 14px/1.45 var(--sans, 'Noto Sans JP', system-ui, sans-serif);
+  font: 500 var(--jii-control)/1.45 var(--sans, 'Noto Sans JP', system-ui, sans-serif);
   letter-spacing: normal;
   color: var(--jii-navy);
   margin-bottom: 7px;
@@ -404,16 +406,125 @@ html.jii-cohesion[lang="ja"] main :is(h1, h2, h3, .qj-strength p, .offer-intro, 
 .jii-cohesion .qj-voices { padding-block: clamp(28px, 4vw, 54px); border-top: 1px solid var(--jii-line); }
 .jii-cohesion .qj-voices .voice-grid { grid-template-columns: minmax(0, 1fr); gap: 0; margin-top: 14px; }
 .jii-cohesion .qj-voices .voice-card2 { padding: 17px 0; border: 0; border-top: 1px solid var(--jii-line); }
-.jii-cohesion .qj-voices .voice-pull { margin: 6px 0; color: var(--jii-navy); font-size: 16px; font-weight: 600; }
-.jii-cohesion .qj-voices :is(blockquote,figcaption) { font-size: 14px; }
-.jii-cohesion .qj-voices .tag { color: var(--text-mid, #4a5566); font-size: 12px; }
+.jii-cohesion .qj-voices .voice-pull { margin: 6px 0; color: var(--jii-navy); font-size: var(--jii-body); font-weight: 600; }
+.jii-cohesion .qj-voices blockquote { font-size: var(--jii-body); }
+.jii-cohesion .qj-voices figcaption { font-size: var(--jii-control); }
+.jii-cohesion .qj-voices .tag { color: var(--text-mid, #4a5566); font-size: var(--jii-meta); }
 .jii-cohesion .research-editorial { margin-top: 14px; max-width: 65ch; color: var(--text-mid, #4a5566); }
-.jii-cohesion .research-editorial h2 { color: var(--jii-navy); font-size: 17px; }
+.jii-cohesion .research-editorial h2 { color: var(--jii-navy); font-size: var(--jii-item-title); }
 .jii-cohesion .research-editorial p { margin-top: 5px; }
-.jii-cohesion .research-editorial-note { font-size: 12px; }
+.jii-cohesion .research-editorial-note { font-size: var(--jii-meta); }
 .jii-cohesion .research-resources p { margin-top: 6px; color: var(--text-mid, #4a5566); }
 
 @media (max-width: 760px) {
-  .jii-cohesion .research-report--cover { grid-template-columns: 68px minmax(0, 1fr); gap: 14px; }
-  .jii-cohesion .research-report--cover .research-download { grid-column: 2; }
+  .jii-cohesion .research-report--cover { grid-template-columns: 68px minmax(0, 1fr); gap: 8px 14px; }
+  .jii-cohesion .research-report--cover > div:has(> .research-meta) { display: contents; }
+  .jii-cohesion .research-report--cover .research-report-cover { grid-row: 1 / span 3; }
+  .jii-cohesion .research-report--cover :is(.research-meta, .research-company, h2) { grid-column: 2; }
+  .jii-cohesion .research-report--cover .research-company { margin: 0; }
+  .jii-cohesion .research-report--cover :is(.research-subtitle, .research-download) { grid-column: 1 / -1; }
+}
+/* Shared scale for the roles used by the corporate page templates. */
+@media (max-width: 700px) {
+  .jii-cohesion {
+    --jii-title: 1.5625rem;
+    --jii-feature-title: 1.375rem;
+    --jii-section-title: 1.3125rem;
+    --jii-item-title: 1.0625rem;
+    --jii-body: .9375rem;
+    --jii-action: .875rem;
+    --jii-rate: 1.125rem;
+    --jii-table: .875rem;
+  }
+}
+
+.jii-cohesion body { font-size: var(--jii-body); }
+.jii-cohesion main h1:not(.front-sr-only),
+.jii-cohesion.jii-feed-page .hero h1 { font-size: var(--jii-title); line-height: 1.4; }
+.jii-cohesion :is(main.ci-page, main .section-head, main .qj-intro, main .price-contact, main .ir-glossary) h2,
+.jii-cohesion .ir-dashboard :is(.ir-dash-main, .ir-dash-band) h2 {
+  font-size: var(--jii-section-title);
+  line-height: 1.45;
+}
+
+.jii-cohesion main :is(.ci-page h3, .faq-q, details.acc summary, .irc-faq summary, .qj-step h3,
+  .qj-strength h2, .id-card h3, .scope-card h4, .related-card h4, .fam-card h3, .plan-card h4,
+  .step h3, .cta-band h3, .ir-app-title, .price-card h3, .sd-related b) {
+  font-size: var(--jii-item-title);
+  line-height: 1.5;
+}
+
+.jii-cohesion main :is(.lead, .svc-section .body-copy, .section-head p, .sd-hero-copy > p,
+  .sd-head-copy, .sd-photo-copy p, .sd-doc p, .sd-step p, .sd-answer, .sd-final p,
+  .qj-hero-copy > p, .qj-intro-copy p, .qj-strength p, .qj-step p, .qj-method-panel p,
+  .ci-founder-copy > p, .ci-longform p, .ci-timeline p, .ci-policy p, .ci-policy-blocks p,
+  .ci-feature p, .ci-editorial-note p, .scope-card p, .step p, .fam-card p, .plan-card p,
+  .related-card p, .cta-band p, .id-card, .faq-a, .acc-a, .voice-card2 blockquote,
+  .ir-app-cue, .research-subtitle) {
+  font-size: var(--jii-body);
+  line-height: 1.7;
+}
+
+.jii-cohesion main :is(.btn, .sd-local a, .price-form-actions button, .contact-band a.btn) {
+  font-size: var(--jii-action);
+  line-height: 1.45;
+}
+.jii-cohesion :is(.crumbs, #top .sd-crumbs, #top .qj-crumbs, main .label, main .tag, .sd-kicker,
+  .ci-founder-role, .ci-feature-meta, .ci-policy-date, .ci-sitemap .sm-sub, .research-meta,
+  .research-download, .ir-app-time, .ir-note, .voice-firm, .price-fineprint, .sd-table-note,
+  .refresh-meta, .row-ts, .row-class, .row-signal, .ai-updated, .ai-count, .ai-feed-date,
+  .sd-disclosure-example-note) {
+  font-size: var(--jii-meta);
+}
+.jii-cohesion :is(.ci-sitemap .sm-list li, .ci-policy-index a, .ci-feature-more, .ci-proof span,
+  .ci-experience .ci-proof span, .id-card dt, .id-card dd, .voice-card2 figcaption,
+  .inq-form .note, .sd-form-note, .sd-field label, #urgent-form label, .quote-fields label,
+  .price-form-field label, .price-form-status, .price-privacy, .price-attached-estimate, .price-success,
+  .ai-chip, .controls :is(.chip, .signal-toggle), .disclaimer-body, .ai-feed-filer) {
+  font-size: var(--jii-control);
+}
+.jii-cohesion main :is(.inq-form, .sd-form, #urgent-form, .price-form, .quote-fields, .ir-glossary)
+  :is(input:not([type=radio]):not([type=checkbox]), select, textarea),
+.jii-cohesion.jii-feed-page input:is(.ai-search, .search-input) {
+  font-size: var(--jii-input);
+}
+.jii-cohesion main :is(.sd-table :is(th, td), .ci-table :is(th, td), .price-rates dt, .price-rate-layout) {
+  font-size: var(--jii-table);
+}
+.jii-cohesion main :is(.plan-card .price, .price-rates dd, .sd-price-row b) {
+  font-size: var(--jii-rate);
+}
+.jii-cohesion .research-report :is(.research-company, h2) {
+  font-size: var(--jii-item-title);
+  line-height: 1.5;
+}
+
+.jii-cohesion .svc-directory-hero .svc-hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.04fr) minmax(0, 1fr);
+  gap: clamp(20px, 4vw, 56px);
+  align-items: center;
+}
+.jii-cohesion .svc-directory-photo {
+  aspect-ratio: 2.1;
+  overflow: hidden;
+  background: #e2e9f1;
+}
+.jii-cohesion .svc-directory-photo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 62%;
+}
+@media (max-width: 700px) {
+  .jii-cohesion .svc-directory-hero .svc-hero-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+.jii-cohesion.jii-feed-page :is(.refresh-meta, .row-ts, .row-class, .row-signal, .ai-count, .ai-feed-date) {
+  letter-spacing: .025em;
+}
+
+@media (min-width: 761px) {
+  .jii-cohesion.jii-feed-page .controls-row > .chips { flex: 1 1 calc(100% - 276px); }
 }

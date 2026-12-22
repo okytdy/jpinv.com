@@ -6,7 +6,7 @@
   --svc-muted: var(--text-mid, #4a5566);
   color: var(--svc-ink);
   background: var(--bg, #fff);
-  font: 400 16px/1.7 var(--sans, sans-serif);
+  font: 400 var(--jii-body, 1rem)/1.7 var(--sans, sans-serif);
 }
 html[lang="ja"] .svc-page { line-height: 1.78; }
 html[lang="ja"] .svc-page :is(h1, h2, h3, p, dt) {
@@ -81,7 +81,7 @@ html body .svc-page[data-svc-family="directory"] #top { padding: 0; border: 0; b
   padding: 12px 0;
 }
 .svc-directory-row + .svc-directory-row { border-top: 1px solid var(--svc-rule); }
-.svc-directory-row :is(h2, h3) { margin: 0; font: 500 19px/1.45 var(--sans, sans-serif); }
+.svc-directory-row :is(h2, h3) { margin: 0; font: 600 var(--jii-item-title, 1.125rem)/1.5 var(--sans, sans-serif); }
 .svc-directory-row :is(h2, h3) a {
   display: inline-flex;
   align-items: center;
@@ -109,14 +109,14 @@ html.jii-cohesion body .svc-page > :is(.svc-section, .sd-section)[data-svc-surfa
 html.jii-cohesion body .svc-page :is(.sd-section, .svc-section, .sd-final) h2 {
   margin: 0 0 8px;
   color: var(--svc-ink);
-  font: 500 clamp(21px, 1.9vw, 23px)/1.45 var(--sans, sans-serif);
+  font: 500 var(--jii-section-title, 1.5rem)/1.45 var(--sans, sans-serif);
   text-wrap: pretty;
 }
-html.jii-cohesion body .svc-page :is(.sd-section, .svc-section) h3 { font: 500 17px/1.5 var(--sans, sans-serif); }
+html.jii-cohesion body .svc-page :is(.sd-section, .svc-section) h3 { font: 600 var(--jii-item-title, 1.125rem)/1.5 var(--sans, sans-serif); }
 .svc-page :is(.sd-head-copy, .sd-disclosure-prose, .sd-answer, .sd-final p, .sd-form-intro p, .sd-row p) { font: inherit; }
 .svc-page .sd-disclosure-prose { max-width: 64ch; }
 html[lang="ja"] .svc-page .sd-disclosure-prose { max-width: 43ic; }
-.svc-page .sd-faq summary { padding-block: 12px; font: inherit; }
+.svc-page .sd-faq summary { padding-block: 12px; font-size: var(--jii-item-title, 1.125rem); line-height: 1.5; }
 .svc-page .sd-faq summary::after { top: 12px; }
 .svc-page .sd-table th { background: var(--bg-mid); }
 .svc-page :is(.sd-table, .sd-disclosure-rates) { font-variant-numeric: tabular-nums; }
@@ -129,7 +129,7 @@ html[lang="ja"] .svc-page .sd-disclosure-prose { max-width: 43ic; }
   gap: 4px 18px;
   padding: 9px 0;
 }
-.svc-page .sd-disclosure-rate { font: 500 clamp(19px, 2vw, 24px)/1.45 var(--sans, sans-serif); }
+.svc-page .sd-disclosure-rate { font: 600 var(--jii-rate, 1.25rem)/1.45 var(--sans, sans-serif); }
 .svc-page .sd-disclosure-layout-rate { font-size: .9rem; }
 .svc-page .sd-lines { display: block; padding-inline-start: 1.2em; border: 0; }
 .svc-page .sd-lines li { padding: 2px 0; border: 0; list-style: disc; font: inherit; }
@@ -196,9 +196,7 @@ html.jii-cohesion .svc-page.sd-page .svc-express-grid .sd-section {
 }
 @media (max-width: 760px) {
   .svc-page .wrap { padding-inline: 20px; }
-  html body .svc-page #top .svc-copy h1 { font-size: 25px; }
   .svc-directory-row { grid-template-columns: minmax(0, 1fr); gap: 2px 0; padding: 8px 0 12px; }
-  .svc-directory-row h2 { font-size: 18px; }
   .svc-directory-summary > p { margin: 0; }
   .svc-page[data-svc-family="ongoing"] #scope .sd-row p { grid-column: auto; }
 }

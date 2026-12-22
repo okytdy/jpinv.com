@@ -74,7 +74,7 @@ def shell(lang, route, title, description, body):
 <link rel="stylesheet" href="/assets/site.css?v=20260831c">
 <link rel="stylesheet" href="/assets/research-library.css?v=20261203b">
 <script src="{nav}" defer></script>
-<link rel="stylesheet" href="/assets/site-cohesion.css?v=20261222b">
+<link rel="stylesheet" href="/assets/site-cohesion.css?v=20261222c">
 </head>
 <body data-jii-language-fallback="{fallback}">
 <main id="main-content" tabindex="-1">

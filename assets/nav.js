@@ -29,7 +29,7 @@
   if (!document.querySelector('link[href^="/assets/site-cohesion.css"]')) {
     var theme = document.createElement("link");
     theme.rel = "stylesheet";
-    theme.href = "/assets/site-cohesion.css?v=20261222-1";
+    theme.href = "/assets/site-cohesion.css?v=20261222c";
     document.head.appendChild(theme);
   }
   document.documentElement.classList.add("jii-cohesion");
@@ -234,17 +234,18 @@
        its 8px padding toward its own height where an inline box did not. Left
        alone the label drifted about a pixel up and the gold underline a pixel
        down. 20px is the height the line box had before, so nothing moves. */
-    "#jii-nav .jn-links > li > a{font-family:var(--sans,'Noto Sans JP',system-ui,sans-serif);font-size:14px;letter-spacing:.05em;",
+    "#jii-nav .jn-links > li > a{font-family:var(--sans,'Noto Sans JP',system-ui,sans-serif);font-size:var(--jii-control,.875rem);letter-spacing:.05em;",
     "line-height:20px;color:var(--text,#1f2937);padding:8px 0;border-bottom:2px solid transparent;white-space:nowrap;transition:color .15s,border-color .15s;}",
     "#jii-nav .jn-links > li > a:hover{color:var(--ink,#1a2a4a);}",
     "#jii-nav .jn-links > li > a.jn-on{color:var(--ink,#1a2a4a);border-bottom-color:var(--accent,#9a7838);font-weight:500;}",
     "#jii-nav .jn-right{display:flex;align-items:stretch;flex:0 0 auto;height:100%;}",
-    "#jii-nav .jn-lang{font-family:var(--mono,'DM Mono',monospace);font-size:11.5px;letter-spacing:.1em;color:var(--text-dim,#5f6875);",
+    "#jii-nav .jn-lang{font-family:var(--mono,'DM Mono',monospace);font-size:var(--jii-meta,.8125rem);letter-spacing:.06em;color:var(--text-dim,#5f6875);",
     "display:flex;align-items:center;gap:7px;padding:0 14px 0 0;}",
     "#jii-nav .jn-lang a:hover{color:var(--ink,#1a2a4a);}",
     "#jii-nav .jn-lang .jn-cur{color:var(--ink,#1a2a4a);font-weight:600;}",
-    "#jii-nav .jn-cta{font-family:var(--sans,'Noto Sans JP',system-ui,sans-serif);font-size:13px;letter-spacing:.06em;",
-    "background:#172842;color:#fff;display:flex;align-items:center;align-self:center;min-height:42px;padding:0 13px;border:1px solid transparent;white-space:nowrap;}",
+    "#jii-nav .jn-cta{font-family:var(--sans,'Noto Sans JP',system-ui,sans-serif);font-size:var(--jii-action,.9375rem);letter-spacing:.02em;",
+    "background:#172842;color:#fff;display:flex;align-items:center;align-self:center;min-height:44px;padding:0 13px;border:1px solid transparent;white-space:nowrap;}",
+    "#jii-nav .jn-cta-short{display:none;}",
     "#jii-nav .jn-cta:hover{background:#304466;}",
     "#jii-nav .jn-burger{display:none;background:none;border:none;cursor:pointer;padding:8px;margin-left:auto;margin-right:22px;}",
     "#jii-nav .jn-burger span{display:block;width:22px;height:1.5px;background:var(--ink,#1a2a4a);margin:5px 0;transition:transform .2s,opacity .2s;}",
@@ -259,8 +260,8 @@
     "#jii-nav .jn-menu{display:none;flex-direction:column;background:#fff;border-top:1px solid var(--rule,#d6dee8);padding:8px 0 18px;",
     "box-shadow:0 14px 28px rgba(15,31,58,.08);max-height:calc(100vh - " + NAV_H + "px);overflow-y:auto;}",
     "#jii-nav .jn-menu.jn-open{display:flex;}",
-    "#jii-nav .jn-menu a{font-family:var(--sans,'Noto Sans JP',system-ui,sans-serif);font-size:15px;color:var(--ink,#1a2a4a);padding:14px 40px;}",
-    "#jii-nav .jn-menu .jn-menu-sub{font-size:13px;color:var(--text-mid,#4a5566);padding-left:58px;}",
+    "#jii-nav .jn-menu a{font-family:var(--sans,'Noto Sans JP',system-ui,sans-serif);font-size:var(--jii-control,.875rem);color:var(--ink,#1a2a4a);padding:14px 40px;}",
+    "#jii-nav .jn-menu .jn-menu-sub{font-size:var(--jii-control,.875rem);color:var(--text-mid,#4a5566);padding-left:58px;}",
     "#jii-nav .jn-menu .jn-menu-rule{border-top:1px solid var(--rule,#d6dee8);margin:8px 40px;}",
     "#jii-nav .jn-menu a.jn-cta{align-self:stretch;margin:12px 40px 0;justify-content:center;padding:10px 12px;color:#fff;}",
     "@media(max-width:1000px){#jii-nav .jn-links{display:none;}#jii-nav .jn-burger{display:block;}",
@@ -276,8 +277,8 @@
     "@media(min-width:1206px){html[lang='ja'] #jii-nav .jn-menu{display:none!important;}}",
     "@media(max-width:760px){#jii-nav .jn-sub-in{height:auto;min-height:" + SUB_H + "px;padding:6px 12px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 4px;overflow:visible;}#jii-nav .jn-sub a{min-width:0;padding:5px 0;text-align:center;white-space:normal;font-size:12px;line-height:1.35;}#jii-nav .jn-burger{margin-right:0;}}",
     "@media(max-width:680px){#jii-nav .jn-logo{flex:1 1 0;}#jii-nav .jn-logo .jn-wordmark{display:none;}#jii-nav .jn-logo-compact{display:flex;align-items:center;gap:5px;min-width:0;}",
-    "#jii-nav .jn-logo .jn-logo-sm{display:block;width:21px;height:21px;flex:none;}#jii-nav .jn-logo-name{font:400 clamp(10px,2.8vw,12px)/1.2 var(--serif,'Yu Mincho',serif);color:#1a2a4a;word-break:keep-all;}",
-    "#jii-nav .jn-right .jn-lang{display:none;}#jii-nav .jn-right .jn-cta{font-size:11px;letter-spacing:0;min-height:38px;padding-inline:8px;}#jii-nav .jn-burger{padding-inline:4px;}}",
+    "#jii-nav .jn-logo .jn-logo-sm{display:block;width:21px;height:21px;flex:none;}#jii-nav .jn-logo-name{font:400 .75rem/1.25 var(--serif,'Yu Mincho',serif);color:#1a2a4a;word-break:keep-all;overflow-wrap:anywhere;}",
+    "#jii-nav .jn-right .jn-lang{display:none;}#jii-nav .jn-right .jn-cta{font-size:var(--jii-control,.875rem);letter-spacing:0;padding-inline:8px;}#jii-nav .jn-burger{padding-inline:6px;}#jii-nav .jn-cta-long{display:none;}#jii-nav .jn-cta-short{display:inline;}}",
     "@media(max-width:420px){html[lang='ja'] .jp-keep{display:inline;white-space:normal;}}",
     /* A full-width link panel keeps the links reachable from the tab. */
     /* `position:static` on purpose, so the panel below measures itself against
@@ -331,7 +332,7 @@
     "#jii-nav .jn-panel-head:is(:hover,:focus-visible){text-decoration:underline;text-underline-offset:.2em;}",
     "#jii-nav .jn-pcols{display:grid;grid-template-columns:1fr 1fr;gap:0 44px;align-content:start;}",
     "#jii-nav .jn-pcols a{display:block;font-family:var(--sans,'Noto Sans JP',system-ui,sans-serif);",
-    "font-size:13.5px;color:var(--text,#1f2937);padding:11px 2px;border-bottom:1px solid var(--rule,#d6dee8);",
+    "font-size:var(--jii-control,.875rem);color:var(--text,#1f2937);padding:11px 2px;border-bottom:1px solid var(--rule,#d6dee8);",
     "transition:color .15s;position:relative;}",
     "#jii-nav .jn-pcols a::after{content:'→';position:absolute;right:4px;color:var(--accent,#9a7838);",
     "opacity:0;transition:opacity .15s;}",
@@ -348,15 +349,15 @@
     "#jii-foot a:hover{color:var(--ink,#1a2a4a);text-decoration:underline;}",
     "#jii-foot .jf-in{max-width:1100px;margin:0 auto;padding:34px 48px 22px;}",
     "#jii-foot .jf-cols{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px;}",
-    "#jii-foot .jf-head{display:block;color:var(--ink,#1a2a4a);font-size:13.5px;font-weight:500;letter-spacing:.05em;",
+    "#jii-foot .jf-head{display:block;color:var(--ink,#1a2a4a);font-size:var(--jii-control,.875rem);font-weight:500;letter-spacing:.05em;",
     "padding-bottom:8px;margin:0 0 8px;border-bottom:1px solid #dce1e7;}",
     "#jii-foot ul{list-style:none;margin:0;padding:0;}",
-    "#jii-foot li{margin-bottom:7px;font-size:12.5px;line-height:1.6;}",
+    "#jii-foot li{margin-bottom:7px;font-size:var(--jii-control,.875rem);line-height:1.6;}",
     "#jii-foot .jf-mark{margin-top:22px;padding-top:17px;border-top:1px solid #dce1e7;",
     "display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:18px;}",
     "#jii-foot .jf-mark img{height:26px;width:auto;display:block;}",
-    "#jii-foot .jf-policy{display:flex;gap:22px;flex-wrap:wrap;font-size:12px;}",
-    "#jii-foot .jf-legal{margin-top:12px;font-family:var(--mono,'DM Mono',monospace);font-size:11px;",
+    "#jii-foot .jf-policy{display:flex;gap:22px;flex-wrap:wrap;font-size:var(--jii-control,.875rem);}",
+    "#jii-foot .jf-legal{margin-top:12px;font-family:var(--mono,'DM Mono',monospace);font-size:var(--jii-legal,.75rem);",
     "letter-spacing:.035em;color:#5f6875;line-height:1.65;}",
     /* Floating top control. The text link remains available as an aria-label,
        while the visible control is the same quiet circular gesture on every
@@ -485,7 +486,7 @@
           '<span aria-hidden="true">·</span>' +
           '<a' + (isEn ? ' class="jn-cur" aria-current="page"' : '') + ' href="' + esc(isEn ? path : other) + '" lang="en">EN</a>' +
         '</span>' +
-        '<a class="jn-cta" href="' + esc(href(CONTACT)) + '">' + esc(label(QUOTE)) + '</a>' +
+        '<a class="jn-cta" href="' + esc(href(CONTACT)) + '">' + '<span class="jn-cta-long">' + esc(label(QUOTE)) + '</span><span class="jn-cta-short">' + esc(label(CONTACT)) + '</span></a>' +
       '</div>' +
       '<button class="jn-burger" aria-label="Menu" aria-expanded="false" aria-controls="jii-nav-menu"><span></span><span></span><span></span></button>' +
     '</div>' +
