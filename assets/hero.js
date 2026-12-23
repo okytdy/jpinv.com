@@ -24,7 +24,7 @@
   var controller = new AbortController();
   var timeout = setTimeout(function () { controller.abort(); }, 4000);
 
-  fetch("/compounders/feed/data/news.json", { signal: controller.signal, cache: "no-cache" })
+  fetch("/research/homepage-reports.json", { signal: controller.signal, cache: "no-cache" })
     .then(function (response) {
       if (!response.ok) throw new Error(response.status);
       return response.json();

@@ -79,17 +79,6 @@ for (const relativePath of [
   );
 }
 
-for (const relativePath of [
-  "compounders/feed/index.html",
-]) {
-  const html = read(relativePath);
-  requireMatch(
-    html,
-    /\.row-class\s*\{[^}]*white-space:normal[^}]*overflow-wrap:anywhere/s,
-    `${relativePath}: long disclosure labels cannot wrap on mobile`,
-  );
-}
-
 if (failures.length) {
   console.error(`Mobile layout contract check failed (${failures.length}):`);
   for (const failure of failures) console.error(`- ${failure}`);

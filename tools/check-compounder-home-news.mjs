@@ -6,7 +6,7 @@ import { reportRows, renderReportRows, homepageReportBlock } from './lib/compoun
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const data = JSON.parse(fs.readFileSync(path.join(root, 'content/compounders/profile-data.json'), 'utf8'));
-const news = JSON.parse(fs.readFileSync(path.join(root, 'compounders/feed/data/news.json'), 'utf8'));
+const news = JSON.parse(fs.readFileSync(path.join(root, 'research/homepage-reports.json'), 'utf8'));
 if (data.retirement?.archiveWithdrawnOn) {
   const japanese = fs.readFileSync(path.join(root, 'research/index.html'), 'utf8');
   const english = fs.readFileSync(path.join(root, 'en/research/index.html'), 'utf8');
@@ -29,7 +29,7 @@ const errors = [];
 const fields = ['ticker', 'date', 'name_jp', 'href_jp', 'name_en', 'href_en'];
 if (JSON.stringify((news.reports || []).map((row) => fields.map((key) => row[key]))) !==
     JSON.stringify(expected.map((row) => fields.map((key) => row[key])))) {
-  errors.push('news.json reports differ from the current publication registry.');
+  errors.push('homepage-reports.json reports differ from the current publication registry.');
 }
 for (const [relative, language] of [['index.html', 'ja']]) {
   const html = fs.readFileSync(path.join(root, relative), 'utf8');
@@ -47,4 +47,4 @@ if (errors.length) {
   console.error(`HOMEPAGE COMPOUNDER FEED: FAIL\n${errors.map((error) => `- ${error}`).join('\n')}`);
   process.exit(1);
 }
-console.log(`HOMEPAGE COMPOUNDER FEED: PASS — ${expected.map((row) => row.ticker).join(', ')} in the Japanese homepage and news.json.`);
+console.log(`HOMEPAGE COMPOUNDER FEED: PASS — ${expected.map((row) => row.ticker).join(', ')} in the Japanese homepage and homepage-reports.json.`);

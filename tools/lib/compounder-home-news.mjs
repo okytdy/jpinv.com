@@ -44,7 +44,7 @@ function atomicWrite(file, content) {
 
 export function buildHomepageReports(root, data) {
   const rows = reportRows(data);
-  const newsFile = path.join(root, 'compounders/feed/data/news.json');
+  const newsFile = path.join(root, 'research/homepage-reports.json');
   const payload = JSON.parse(fs.readFileSync(newsFile, 'utf8'));
   const pages = [['index.html', 'ja']].map(([relative, language]) => {
     const file = path.join(root, relative);
@@ -53,9 +53,9 @@ export function buildHomepageReports(root, data) {
     return [file, html.replace(/<!--news-reports-->[\s\S]*?<!--\/news-reports-->/,
       `<!--news-reports-->${renderReportRows(rows, language)}<!--/news-reports-->`)];
   });
-  // The publication build refreshes its report list while retaining the other news tabs.
+  // Refresh the homepage report list and its JSON copy together.
   payload.reports = rows;
   atomicWrite(newsFile, `${JSON.stringify(payload, null, 1)}\n`);
   for (const [file, html] of pages) atomicWrite(file, html);
-  console.log(`Homepage report feed built: ${rows.map((row) => row.ticker).join(', ')} (JA + news.json).`);
+  console.log(`Homepage report feed built: ${rows.map((row) => row.ticker).join(', ')} (JA + homepage-reports.json).`);
 }

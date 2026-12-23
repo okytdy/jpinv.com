@@ -92,9 +92,7 @@
   /* The Compounders section keeps its own row of tabs, shown only inside
      /compounders/. These are the tabs the old compounders-nav.js drew. */
   var SUBTABS = [
-    { k: "research", en: "Research", enHref: "/en/research/", englishOnly: true },
-    { k: "signals",     ja: "資本政策開示",       en: "Capital Actions", path: "/compounders/feed/", japaneseOnly: true },
-    { k: "disclosures", ja: "大量保有報告",       en: "5% Filings",   path: "/compounders/active-investors/", japaneseOnly: true }
+    { k: "research", en: "Research", enHref: "/en/research/", englishOnly: true }
   ];
 
   /* ---------- 1b. THE FOOTER SITEMAP. Same idea: edit here only. ----------
