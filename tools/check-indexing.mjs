@@ -227,6 +227,23 @@ function checkSitemapTarget(location, kind) {
   }
 }
 
+const sitemapLanguageGroups = new Map(Array.from(sitemap.matchAll(/<url>([\s\S]*?)<\/url>/g), ([, entry]) => {
+  const location = entry.match(/<loc>([^<]+)<\/loc>/)?.[1];
+  const links = Array.from(entry.matchAll(/<xhtml:link\b(?=[^>]*\bhreflang="([^"]+)")(?=[^>]*\bhref="([^"]+)")[^>]*>/g),
+    ([, language, href]) => [language, href]).sort(([a], [b]) => a.localeCompare(b));
+  return [location, links];
+}));
+for (const [location, links] of sitemapLanguageGroups) {
+  if (links.length && !links.some(([, href]) => href === location)) {
+    report("missing sitemap self-reference", "sitemap.xml", location);
+  }
+  for (const [, href] of links) {
+    if (JSON.stringify(sitemapLanguageGroups.get(href)) !== JSON.stringify(links)) {
+      report("nonreciprocal sitemap hreflang", "sitemap.xml", `${location} -> ${href}`);
+    }
+  }
+}
+
 const locationSet = new Set(locations);
 for (const location of locationSet) checkSitemapTarget(location, "sitemap");
 for (const alternate of alternates) {
