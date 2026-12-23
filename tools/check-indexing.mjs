@@ -88,11 +88,11 @@ for (const file of htmlFiles) {
     ? body.match(/<section\b[^>]*\bid="free-tools"[^>]*>[\s\S]*?<\/section>/i)
     : null;
   if (homepageCollection) {
-    const expected = [homepageCollection, ...irToolCollections.get(homepageCollection)];
+    const expected = irToolCollections.get(homepageCollection);
     const links = [...(homepageToolsSection?.[0] ?? "").matchAll(/<a\b[^>]*\bhref="([^"]+)"/gi)]
       .map(match => match[1].replaceAll("&amp;", "&"));
     if (JSON.stringify(links) !== JSON.stringify(expected)) {
-      report("Homepage IR tools must link to the collection and its six tools in dashboard order", source, links.join(", "));
+      report("Homepage IR tools must link directly to its six tools in dashboard order", source, links.join(", "));
     }
   }
   const targets = [

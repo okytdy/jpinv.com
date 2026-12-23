@@ -5,7 +5,7 @@ import {fileURLToPath} from 'node:url';
 const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
 const load=p=>JSON.parse(fs.readFileSync(path.join(root,p),'utf8'));
 const ja=load('content/free-trial/ja.json'),english=load('content/free-trial/en.json');
-const fields={ホーム:['見出し','導入','主ボタン','AIリンク','AI注記'],開示翻訳:['見出し','条件','主ボタン','AIリンク','AI説明','AI見出し','試訳見出し','担当者の確認','全ツールリンク'],問い合わせ:['選択項目','案内']};
+const fields={ホーム:['見出し','導入','主ボタン','AIリンク','AI注記'],開示翻訳:['見出し','条件','主ボタン','AIリンク','AI説明','AI見出し','試訳見出し','担当者の確認'],問い合わせ:['選択項目','案内']};
 for(const copy of [ja,english.copy])for(const [section,keys] of Object.entries(fields))for(const key of keys){
  const value=copy?.[section]?.[key];
  if(typeof value!=='string'||!value.trim())throw Error(`Missing copy: ${section}.${key}`);
@@ -43,7 +43,6 @@ for(const locale of ['ja','en']){
  homeHtml=insert(homeHtml,homeTrial,`      <a id="free-sample" href="${encodeURI(route)}#free-trial">${h('見出し')}</a>`);
  fs.writeFileSync(homePath,homeHtml);
  const servicePath=path.join(root,decodeURI(route).slice(1),'index.html');let serviceHtml=fs.readFileSync(servicePath,'utf8');
- const toolsRoute=locale==='ja'?'/ir-tools/':'/en/ir-tools/';
  const serviceBlock=`<section id="free-trial" class="sd-section sd-disclosure-section svc-order-section" aria-labelledby="free-trial-title" data-svc-section="tools">
   <div class="wrap">
     <h2 class="mincho-lg" id="free-trial-title">${s('見出し')}</h2>
@@ -60,7 +59,6 @@ for(const locale of ['ja','en']){
         <a class="svc-choice-action" href="${tool('service')}">${s('AIリンク')}<span aria-hidden="true">→</span></a>
       </div>
     </div>
-    <ul class="sd-related-links svc-tool-links policy-related-links" role="list"><li><a href="${toolsRoute}">${s('全ツールリンク')}</a></li></ul>
   </div>
 </section>`;
  serviceHtml=insert(serviceHtml,'trial-details',serviceBlock,/<section\b[^>]*aria-labelledby="related-title"/);
