@@ -18,7 +18,7 @@ import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-NAV_TAG = '<script src="/assets/nav.js?v=9855eb7a2c" defer></script>'
+NAV_TAG = '<script src="/assets/nav.js?v=e918495bcc" defer></script>'
 
 TITLE_RE = re.compile(r"<title>(.*?)</title>", re.S)
 REFRESH_RE = re.compile(r'http-equiv="refresh"', re.I)
@@ -95,6 +95,9 @@ def build(lang):
         t = page_title("特急翻訳")
         if t:
             items.append(("/特急翻訳/", t))
+    core_services = ("/en/services/disclosure-translation/", "/en/services/ir-interpretation/") if en else ("/サービス/開示翻訳/", "/サービス/IR通訳/")
+    order = {href: index for index, href in enumerate(core_services)}
+    items.sort(key=lambda item: order.get(item[0], len(order)))
     groups.append((L("サービス", "Services"), f"{P}/services/" if en else "/サービス/", [("", items)]))
 
     if en:

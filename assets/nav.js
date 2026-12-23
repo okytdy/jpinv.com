@@ -105,7 +105,7 @@
 
   var FOOTER = [
     { head: S("サービス"), items: [
-        { ja: "IR翻訳",   en: "Disclosure translation",  jaHref: "/%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9/%E9%96%8B%E7%A4%BA%E7%BF%BB%E8%A8%B3/", enHref: "/en/services/disclosure-translation/" },
+        { ja: "IR翻訳",     en: "IR translation",  jaHref: "/%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9/%E9%96%8B%E7%A4%BA%E7%BF%BB%E8%A8%B3/", enHref: "/en/services/disclosure-translation/" },
         { ja: "英文レビュー", en: "English Disclosure Review", jaHref: "/%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9/disclosure-review/", enHref: "/en/services/disclosure-review/", mobileMenu: true },
         { ja: "IR通訳",     en: "IR interpretation",       jaHref: "/%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9/IR%E9%80%9A%E8%A8%B3/",                 enHref: "/en/services/ir-interpretation/" },
         { ja: "継続翻訳・IR相談", en: "Ongoing translation and IR consultation", jaHref: "/%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9/%E7%B6%99%E7%B6%9AIR%E6%94%AF%E6%8F%B4/", enHref: "/en/services/ongoing-ir-support/" },

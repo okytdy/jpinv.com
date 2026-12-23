@@ -55,7 +55,7 @@
 <link rel="stylesheet" href="/assets/front-page.css?v=20261222c">
 <link rel="stylesheet" href="/assets/site-cohesion.css?v=20261222c">
 <link rel="stylesheet" href="/assets/offer.css?v=20261210layout">
-<link rel="stylesheet" href="/assets/pricing.css?v=817dac1ba580">
+<link rel="stylesheet" href="/assets/pricing.css?v=022efefe1562">
 <link rel="stylesheet" href="/assets/service-showcase.css?v=ea6dbc44e018">
 <link rel="stylesheet" href="/assets/homepage-one-page.css?v=b4e0d11c91">
 </head>
@@ -136,7 +136,7 @@
 
 <section class="single-rates" id="rates" tabindex="-1" aria-labelledby="price-page-title"><div class="front-width">
 <header class="offer-heading">
-        <h2 id="price-page-title">IR翻訳・通訳の料金</h2>
+        <h2 id="price-page-title">IR翻訳・IR通訳の料金</h2>
         <p class="price-fineprint">表示価格は税別です。作業範囲・納期・納品形式に応じて正式にお見積もりします。</p>
       </header>
       <div class="price-grid">
@@ -145,7 +145,7 @@
           <dl class="price-rates">
           <div data-quote-rate="earnings-release" data-rate="10"><dt>英訳：決算短信・適時開示資料</dt><dd><span class="price-rate-amount">10円</span><span class="price-rate-unit">／日本語1文字</span></dd></div>
           <div data-quote-rate="presentation-plan" data-rate="12" data-layout-rate="1000"><dt>英訳：決算説明資料・中期経営計画・統合報告書</dt><dd><span class="price-rate-amount">12円</span><span class="price-rate-unit">／日本語1文字</span><span class="price-rate-layout">＋体裁調整料1,000円／ページ</span></dd></div>
-          <div data-quote-rate="en-ja" data-rate="15"><dt>和訳：IR関連資料</dt><dd><span class="price-rate-amount">15円</span><span class="price-rate-unit">／英語1語</span></dd></div>
+          <div data-quote-rate="en-ja" data-rate="15"><dt>和訳：IR関連資料</dt><dd><span class="price-rate-amount">15円</span><span class="price-rate-unit">／英語1ワード</span></dd></div>
           </dl>
           <p class="price-fineprint price-rush">特急料金：通常の翻訳料金＋20％</p>
           <a class="offer-link" href="#contact" data-rfq-service="translation" data-rfq-source="pricing_translation">見積もりを依頼する</a>
@@ -161,14 +161,14 @@
                 <select id="quote-document"><option value="earnings-release">決算短信・適時開示資料</option><option value="presentation-plan">決算説明資料・中期経営計画・統合報告書</option></select>
               </div>
               <div class="quote-field">
-                <label for="quote-count">原文の分量</label>
+                <label for="quote-count">原文の文字数（英訳）・ワード数（和訳）</label>
                 <div class="quote-unit-wrap">
                   <input id="quote-count" type="number" inputmode="numeric" min="1" max="1000000" step="1" autocomplete="off" aria-describedby="quote-unit">
-                  <span class="quote-unit" id="quote-unit" data-characters="文字" data-words="語">文字</span>
+                  <span class="quote-unit" id="quote-unit" data-characters="文字" data-words="ワード">文字</span>
                 </div>
               </div>
               <div class="quote-field" hidden>
-                <label for="quote-pages">体裁調整のページ数</label>
+                <label for="quote-pages">体裁調整が必要なページ数</label>
                 <input id="quote-pages" type="number" inputmode="numeric" min="1" max="1000000" step="1" autocomplete="off" data-singular="ページ" data-plural="ページ" disabled>
               </div>
             </div>
@@ -182,14 +182,14 @@
           </details>
         </article>
         <article class="offer-card price-card" id="interpretation-rate" aria-labelledby="interpretation-title">
-          <h3 id="interpretation-title">投資家面談の通訳</h3>
+          <h3 id="interpretation-title">IR通訳（投資家面談）</h3>
           <dl class="price-rates">
           <div class="price-booking"><dt><a href="#contact" data-rfq-service="interpretation" data-rfq-source="pricing_interpretation" data-rfq-context="オンライン（90分以内） · 30,000円" aria-describedby="interpreting-rate-online">オンライン（90分以内）</a></dt><dd id="interpreting-rate-online">30,000円</dd></div>
           <div class="price-booking"><dt><a href="#contact" data-rfq-service="interpretation" data-rfq-source="pricing_interpretation" data-rfq-context="半日（3時間以内） · 50,000円〜" aria-describedby="interpreting-rate-0">半日（3時間以内）</a></dt><dd id="interpreting-rate-0">50,000円〜</dd></div>
           <div class="price-booking"><dt><a href="#contact" data-rfq-service="interpretation" data-rfq-source="pricing_interpretation" data-rfq-context="1日（8時間以内） · 80,000円〜" aria-describedby="interpreting-rate-1">1日（8時間以内）</a></dt><dd id="interpreting-rate-1">80,000円〜</dd></div>
           </dl>
-          <p class="price-fineprint">オンライン90分のプランは1社の面談が対象です。直近の決算資料と事前にいただいた質問を確認します。</p>
-          <p class="price-fineprint">通訳者1名による逐次通訳の料金です。資料・想定問答の事前確認を含み、国内交通費・延長料金は別途お見積もりします。</p>
+          <p class="price-fineprint">オンラインは1社との面談が対象。直近の決算資料と事前にいただく質問の確認を含みます。</p>
+          <p class="price-fineprint">逐次通訳（1名）と資料・想定問答の事前確認込み。国内交通費・延長料金は別途見積もり。</p>
         </article>
       </div>
       <div class="price-plans" id="plans">
@@ -266,7 +266,7 @@
 </section>
 
 <section class="single-company" id="company" tabindex="-1" aria-labelledby="front-company-title"><div class="front-width single-company-inner"><div><h2 id="front-company-title">会社概要</h2><p>株式会社ジャパン・インベスター・インターフェース（JII）は、日本企業の海外IRを専門としています。</p>
-<p>IR・開示資料の英訳、<span class="jp-term">投資家面談の通訳のほか、</span>海外投資家向け英文開示の内容や構成も検討段階からご相談いただけます。</p><div class="single-company-links"><a href="/会社概要/">会社概要 <span aria-hidden="true">→</span></a><a href="/すぐわかるJII/">JIIの特徴 <span aria-hidden="true">→</span></a></div></div><div class="single-company-image"><img loading="lazy" decoding="async" src="/assets/photos/slot07_company.webp" srcset="/assets/photos/slot07_company.webp 600w, /assets/photos/slot07_company@2x.webp 1200w" width="1200" height="514" alt="大阪駅周辺の高層ビル群"></div></div></section>
+<p>IR・開示資料の英訳や<span class="jp-term">投資家面談の通訳のほか、</span>海外投資家向けの英文開示について、内容や構成を検討する段階からご相談いただけます。</p><div class="single-company-links"><a href="/会社概要/">会社概要 <span aria-hidden="true">→</span></a><a href="/すぐわかるJII/">JIIの特徴 <span aria-hidden="true">→</span></a></div></div><div class="single-company-image"><img loading="lazy" decoding="async" src="/assets/photos/slot07_company.webp" srcset="/assets/photos/slot07_company.webp 600w, /assets/photos/slot07_company@2x.webp 1200w" width="1200" height="514" alt="大阪駅周辺の高層ビル群"></div></div></section>
 <section class="price-contact" id="contact" tabindex="-1" aria-labelledby="price-contact-title">
     <div class="front-width"><div class="price-contact-inner">
       <h2 class="offer-section-title" id="price-contact-title" tabindex="-1">お見積もりのご依頼</h2>
@@ -290,9 +290,9 @@
             <label for="service_type">ご希望のサービス</label>
             <select id="service_type" name="service_type" required>
               <option value="">選択してください</option>
-              <option value="translation">開示資料の翻訳</option>
+              <option value="translation">IR翻訳</option>
               <option value="editing_review">英文レビュー・編集</option>
-              <option value="interpretation">投資家面談の通訳</option>
+              <option value="interpretation">IR通訳（投資家面談）</option>
               <option value="ongoing">継続翻訳</option>
               <option value="consultation">IR相談</option>
               <option value="other">その他・未定</option>
@@ -310,7 +310,7 @@
           <a href="mailto:contact@jpinv.com">メールで依頼：contact@jpinv.com</a>
         </div>
         <p class="price-fineprint price-privacy">入力情報はお見積もりとご連絡にのみ使用します。 <a href="/privacy/">プライバシーポリシー</a></p>
-        <p class="price-fineprint">送信後、Formspreeの確認画面が表示された場合は、画面の案内に従って送信を完了してください。</p>
+        <p class="price-fineprint">「見積もりを依頼する」を押してFormspreeの確認画面が表示された場合は、画面の案内に従って送信を完了してください。</p>
       </form>
     </div></div>
   </section>
@@ -339,7 +339,7 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenuOpe
 </script>
 <script defer="" src="/assets/motion.js">
 </script>
-<script defer="" src="/assets/nav.js?v=9855eb7a2c">
+<script defer="" src="/assets/nav.js?v=e918495bcc">
 </script>
 <script src="/assets/hero.js?v=11d3419921" defer></script>
 <script src="/assets/pricing.js?v=20261221-native-submit" defer></script>
