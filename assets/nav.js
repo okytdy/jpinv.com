@@ -117,6 +117,7 @@
         { ja: "品質管理と機密保持", en: "Quality Control and Confidentiality", jaHref: "/%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9/AI%E3%81%A8%E6%A9%9F%E5%AF%86%E4%BF%9D%E6%8C%81/", enHref: "/en/services/ai-confidentiality/" }
       ] },
     { head: { ja: "会社情報・調査", en: "Company and Research" }, items: [
+        { ja: "沿革", en: "History", jaHref: "/%E6%B2%BF%E9%9D%A9/", enHref: "/en/history/" },
         { ja: "会社概要", en: "Company Profile", jaHref: "/%E4%BC%9A%E7%A4%BE%E6%A6%82%E8%A6%81/", enHref: "/en/company/" },
         { ja: "代表メッセージ", en: "Message from the Founder", jaHref: "/%E4%BB%A3%E8%A1%A8%E3%83%A1%E3%83%83%E3%82%BB%E3%83%BC%E3%82%B8/", enHref: "/en/founder-message/" },
         { ja: "企業調査レポート", en: "Company Research", jaHref: "/research/", enHref: "/en/research/" }
