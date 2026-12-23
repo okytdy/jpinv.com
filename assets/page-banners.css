@@ -1,0 +1,63 @@
+/* Compact mastheads for the bilingual service, company and research pages. */
+#main-content > #top:is(.sd-hero, .svc-hero),
+#main-content > .research-mast,
+#main-content > #top > .svc-directory-hero {
+  --banner-space: clamp(22px, 3vw, 35px);
+  padding-block: calc(var(--nav-h, 64px) + var(--banner-space)) var(--banner-space);
+  background: #f9f8f3;
+  border-bottom: 1px solid #d6dee8;
+  color: #182846;
+}
+
+#main-content > #top .sd-hero-copy {
+  padding-bottom: 0;
+}
+
+#main-content :is(.page-banner-grid, .history-banner-grid, #top .svc-hero-grid) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 340px);
+  gap: clamp(18px, 4vw, 56px);
+  align-items: center;
+}
+
+#main-content :is(.page-banner-photo, .history-banner-photo, #top .svc-hero-photo, #top .svc-directory-photo) {
+  width: 100%;
+  max-inline-size: 340px;
+  height: auto;
+  aspect-ratio: 2.05;
+  object-fit: cover;
+  margin: 0;
+  justify-self: end;
+}
+
+#main-content .page-banner-portrait {
+  object-fit: contain;
+  object-position: right;
+}
+
+#main-content > .research-mast .mincho-xl {
+  color: #182846;
+}
+
+#main-content > .research-mast .research-editorial {
+  margin-top: 8px;
+}
+
+#main-content > .research-library {
+  padding-top: clamp(28px, 4vw, 48px);
+}
+
+@media (max-width: 700px) {
+  #main-content :is(.page-banner-grid, .history-banner-grid, #top .svc-hero-grid) {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 15px;
+  }
+
+  #main-content :is(.page-banner-photo, .history-banner-photo, #top .svc-hero-photo, #top .svc-directory-photo) {
+    justify-self: start;
+  }
+
+  #main-content .page-banner-portrait {
+    object-position: left;
+  }
+}
