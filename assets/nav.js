@@ -105,27 +105,21 @@
 
   var FOOTER = [
     { head: S("サービス"), items: [
-        { ja: "IR翻訳",     en: "IR translation",  jaHref: "/%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9/%E9%96%8B%E7%A4%BA%E7%BF%BB%E8%A8%B3/", enHref: "/en/services/disclosure-translation/" },
-        { ja: "英文レビュー", en: "English Disclosure Review", jaHref: "/%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9/disclosure-review/", enHref: "/en/services/disclosure-review/", mobileMenu: true },
-        { ja: "IR通訳",     en: "IR interpretation",       jaHref: "/%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9/IR%E9%80%9A%E8%A8%B3/",                 enHref: "/en/services/ir-interpretation/" },
-        { ja: "継続翻訳・IR相談", en: "Ongoing translation and IR consultation", jaHref: "/%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9/%E7%B6%99%E7%B6%9AIR%E6%94%AF%E6%8F%B4/", enHref: "/en/services/ongoing-ir-support/" },
-        { ja: "招集通知・有報・統合報告書翻訳", en: "AGM notice and annual report", jaHref: "/%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9/%E6%8B%9B%E9%9B%86%E9%80%9A%E7%9F%A5%E3%83%BB%E6%9C%89%E5%A0%B1%E3%83%BB%E7%B5%B1%E5%90%88%E5%A0%B1%E5%91%8A%E6%9B%B8%E7%BF%BB%E8%A8%B3/", enHref: "/en/services/annual-agm-translation/" },
-        { ja: "特急翻訳",   en: "Express translation", jaHref: "/%E7%89%B9%E6%80%A5%E7%BF%BB%E8%A8%B3/",                                     enHref: "/en/services/express-translation/" },
+        { ja: "IR翻訳", en: "IR Translation", jaHref: "/%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9/%E9%96%8B%E7%A4%BA%E7%BF%BB%E8%A8%B3/", enHref: "/en/services/disclosure-translation/" },
+        { ja: "IR通訳", en: "IR Interpretation", jaHref: "/%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9/IR%E9%80%9A%E8%A8%B3/", enHref: "/en/services/ir-interpretation/" },
+        { ja: "特急翻訳", en: "Express Translation", jaHref: "/%E7%89%B9%E6%80%A5%E7%BF%BB%E8%A8%B3/", enHref: "/en/services/express-translation/" },
+        { ja: "英文レビュー", en: "English Disclosure Review", jaHref: "/%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9/disclosure-review/", enHref: "/en/services/disclosure-review/", mobileMenu: true }
+      ] },
+    { head: { ja: "料金・ご相談", en: "Pricing and Support" }, items: [
+        { ja: "料金表", en: "Pricing", jaHref: "/%E6%96%99%E9%87%91/", enHref: "/en/pricing/" },
+        { ja: "お問い合わせ", en: "Contact", jaHref: "/%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B/", enHref: "/en/contact/" },
+        { ja: "継続翻訳・IR相談", en: "Ongoing Translation and IR Consultation", jaHref: "/%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9/%E7%B6%99%E7%B6%9AIR%E6%94%AF%E6%8F%B4/", enHref: "/en/services/ongoing-ir-support/" },
         { ja: "品質管理と機密保持", en: "Quality Control and Confidentiality", jaHref: "/%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9/AI%E3%81%A8%E6%A9%9F%E5%AF%86%E4%BF%9D%E6%8C%81/", enHref: "/en/services/ai-confidentiality/" }
       ] },
-    { head: SECTIONS.find(function (section) { return section.en === "Research"; }), englishOnly: true, items: [
-        { en: "Substack", enHref: "https://japaninterface.substack.com/" }
-      ] },
-    { head: { ja: "調査・開示情報" }, japaneseOnly: true, items: [
-        { ja: "企業調査レポート", jaHref: "/research/" },
-        { ja: "資本政策開示", jaHref: "/compounders/feed/" },
-        { ja: "大量保有報告", jaHref: "/compounders/active-investors/" }
-      ] },
-    { head: S("会社情報"), items: [
-        { ja: "代表メッセージ", en: "Our Story", jaHref: "/%E4%BB%A3%E8%A1%A8%E3%83%A1%E3%83%83%E3%82%BB%E3%83%BC%E3%82%B8/", enHref: "/en/founder-message/" },
-        { ja: "会社概要",       en: "Company Profile",          jaHref: "/%E4%BC%9A%E7%A4%BE%E6%A6%82%E8%A6%81/", enHref: "/en/company/" },
-        { ja: "沿革",           en: "History",                  jaHref: "/%E6%B2%BF%E9%9D%A9/", enHref: "/en/history/" },
-        { ja: "お問い合わせ",   en: "Contact",                  jaHref: CONTACT.jaHref, enHref: CONTACT.enHref }
+    { head: { ja: "会社情報・調査", en: "Company and Research" }, items: [
+        { ja: "会社概要", en: "Company Profile", jaHref: "/%E4%BC%9A%E7%A4%BE%E6%A6%82%E8%A6%81/", enHref: "/en/company/" },
+        { ja: "代表メッセージ", en: "Message from the Founder", jaHref: "/%E4%BB%A3%E8%A1%A8%E3%83%A1%E3%83%83%E3%82%BB%E3%83%BC%E3%82%B8/", enHref: "/en/founder-message/" },
+        { ja: "企業調査レポート", en: "Company Research", jaHref: "/research/", enHref: "/en/research/" }
       ] },
   /* IR-TOOLS-FOOTER-START */
     { head: { ja: "海外IRツール集", en: "IR Tools", jaHref: "/ir-tools/", enHref: "/en/ir-tools/" }, items: [
@@ -440,6 +434,9 @@
                  (s.panel ? panelFor(s) : '') + '</li>';
     menuHtml += '<a href="' + esc(h) + '">' + esc(label(s)) + '</a>';
     var mobileColumn = FOOTER.find(function (column) { return column.head === s; });
+    if (isEn && s.en === "Research") {
+      menuHtml += '<a class="jn-menu-sub" href="https://japaninterface.substack.com/">Substack</a>';
+    }
     if (mobileColumn) {
       mobileColumn.items.forEach(function (item) {
         if (s.en === "Research" || item.mobileMenu) {
