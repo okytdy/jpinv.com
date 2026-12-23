@@ -523,3 +523,57 @@
 
 .front-single:lang(ja) .single-company-inner p { max-width: none; }
 .front-single:lang(ja) .jp-term { white-space: nowrap; }
+
+/* Type-first homepage service banner. */
+.front-single .front-opening {
+  position: relative;
+  isolation: isolate;
+  padding-top: calc(var(--nav-h) + clamp(32px, 4vw, 66px));
+  padding-bottom: clamp(34px, 5vw, 74px);
+}
+
+.front-single .front-opening::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: #f9f8f3;
+  box-shadow: 0 0 0 100vmax #f9f8f3;
+  clip-path: inset(0 -100vmax);
+  pointer-events: none;
+}
+
+.front-single .front-opening .front-grid { gap: clamp(18px, 3vw, 44px); }
+.front-single .front-opening .front-service {
+  display: flex;
+  flex-direction: column;
+  border-top: 2px solid #182846;
+}
+
+.front-single .front-opening .front-caption {
+  min-height: clamp(130px, 13vw, 197px);
+  padding-top: 20px;
+}
+
+.front-single .front-opening .front-label {
+  font-weight: 650;
+  letter-spacing: .13em;
+}
+
+.front-single .front-opening .front-caption h2 {
+  font-family: "Noto Serif JP", "Yu Mincho", serif;
+  font-size: clamp(23px, 2.6vw, 42px);
+  font-weight: 650;
+  letter-spacing: .015em;
+}
+
+.front-single .front-opening .front-caption-detail { max-inline-size: 32em; }
+.front-single .front-opening .front-photo {
+  margin-top: auto;
+  aspect-ratio: 2.12;
+}
+
+@media (max-width: 700px) {
+  .front-single .front-opening .front-grid { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  .front-single .front-opening .front-caption { min-height: 0; }
+}
