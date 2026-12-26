@@ -134,6 +134,7 @@
 
   var FOOTER_LINKS = [
     { ja: "プライバシーポリシー", en: "Privacy policy", jaHref: "/privacy/", enHref: "/en/privacy/" },
+    { ja: "よくある質問", jaHref: "/faq/", japaneseOnly: true },
     { ja: "サイトマップ",         en: "Sitemap",        jaHref: "/sitemap/", enHref: "/en/sitemap/" }
   ];
 
@@ -559,6 +560,7 @@
 
   var footerLinksHtml = "";
   for (var c3 = 0; c3 < FOOTER_LINKS.length; c3++) {
+    if (FOOTER_LINKS[c3].japaneseOnly && isEn) continue;
     footerLinksHtml += '<a href="' + esc(href(FOOTER_LINKS[c3])) + '">' + esc(label(FOOTER_LINKS[c3])) + '</a>';
   }
 
