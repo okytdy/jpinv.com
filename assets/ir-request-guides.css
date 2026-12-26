@@ -1,0 +1,157 @@
+.faq-archive { padding-bottom: clamp(28px, 5vw, 60px); }
+.faq-archive-index ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 20px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.faq-archive-index a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  text-decoration: underline;
+  text-underline-offset: .21em;
+}
+.faq-archive .faq-archive-group {
+  padding: 32px 0 0;
+  scroll-margin-top: calc(var(--nav-h, 64px) + 18px);
+}
+.faq-archive-group h2 { margin-bottom: 12px; }
+.faq-archive-group .faq-guide-links a {
+  display: inline-block;
+  margin-top: 8px;
+  text-decoration: underline;
+  text-underline-offset: .21em;
+}
+.irg {
+  --guide-ink: #172a46;
+  --guide-muted: #46566b;
+  --guide-route: #23466c;
+  --guide-action-bg: #1a2a4a;
+  --guide-action-hover: #26466d;
+  --guide-focus: #765419;
+  --guide-wash: #eff4f9;
+  --guide-border: #cdd8e5;
+  --guide-yellow: #f7e4a8;
+  padding-top: var(--nav-h, 64px);
+  color: var(--guide-ink);
+  background: #fcfdfc;
+  font-family: "Noto Sans JP", sans-serif;
+}
+.irg .guide-wide { width: min(1110px, calc(100% - 48px)); margin-inline: auto; }
+.irg .guide-measure { width: min(758px, calc(100% - 48px)); margin-inline: auto; }
+.irg .guide-crumb { padding-block: 10px 13px; font-size: .8rem; line-height: 1.6; }
+.irg .skip-link {
+  position: fixed; inset: 72px auto auto 16px; z-index: 10001; transform: translateY(-160px);
+  color: var(--guide-route); background: white; padding: 8px 12px; border: 1px solid var(--guide-route);
+}
+.irg .skip-link:focus { transform: none; }
+.irg :is(.guide-crumb,.guide-minilinks,.guide-faqs,.guide-main,.guide-jump) a { color: var(--guide-route); text-underline-offset: .19em; }
+.irg .guide-hero { padding: clamp(30px,4vw,44px) 0; background: var(--guide-wash); border-block: 1px solid var(--guide-border); }
+.irg h1 { max-width: 24em; font: 500 clamp(2rem,4.5vw,3.75rem)/1.27 "Noto Serif JP", serif; letter-spacing: 0; overflow-wrap: anywhere; text-wrap: pretty; }
+.irg .guide-reader h1 { font-size: clamp(1.82rem,3.9vw,2.62rem); }
+.irg .guide-hero p { max-width: 43em; margin-top: 17px; color: var(--guide-muted); font-size: 1.02rem; line-height: 1.92; }
+.irg .guide-hub { padding: 30px 0 62px; }
+.irg .guide-jump { display: flex; flex-wrap: wrap; align-items: stretch; gap: 10px; margin: 24px 0 6px; }
+.irg .guide-jump a {
+  display: inline-flex; align-items: center; min-height: 46px; max-width: 100%;
+  padding: 9px 13px; border: 1px solid #bdcad9; background: #fff; border-radius: 6px;
+  text-decoration: none; font-size: .9rem; line-height: 1.5; overflow-wrap: anywhere;
+}
+.irg :is(.guide-directory,.guide-faqs) { padding: 24px 0 0; scroll-margin-top: 77px; }
+.irg :is(.guide-directory,.guide-faqs,.guide-related) h2 { margin: 0 0 14px; font-size: 1.25rem; line-height: 1.55; font-weight: 650; }
+.irg .guide-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 12px; list-style: none; }
+.irg .guide-grid a {
+  display: block; height: 100%; min-height: 98px; padding: 14px 32px 15px 15px; position: relative;
+  color: var(--guide-ink); border: 1px solid var(--guide-border); background: #fff; border-radius: 6px; text-decoration: none;
+}
+.irg .guide-grid a:hover, .irg .guide-jump a:hover { border-color: var(--guide-route); background: #f4f7fb; }
+.irg .guide-grid a::after { content: "→"; position: absolute; right: 11px; top: 14px; color: var(--guide-route); }
+.irg .guide-grid strong { display: block; margin-bottom: 5px; font-size: .98rem; line-height: 1.55; }
+.irg .guide-grid small { display: block; color: var(--guide-muted); font-size: .83rem; line-height: 1.7; }
+.irg .guide-quick { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 23px; }
+.irg .guide-action, .irg .guide-main .guide-action {
+  display: inline-flex; align-items: center; justify-content: space-between; gap: 18px; min-height: 52px; max-width: 100%;
+  padding: 12px 18px; background: var(--guide-action-bg); color: #fff; border: 1px solid var(--guide-action-bg);
+  border-radius: 6px; text-decoration: none; font-weight: 650; line-height: 1.6; overflow-wrap: anywhere;
+}
+.irg .guide-action > span { flex: none; }
+.irg .guide-action:hover, .irg .guide-main .guide-action:hover { background: var(--guide-action-hover); }
+.irg #jii-nav .jn-cta { min-height: 44px; display: inline-flex; align-items: center; }
+.irg #jii-nav .jn-burger { min-width: 44px; min-height: 44px; }
+.irg .guide-main { padding-bottom: 40px; }
+.irg .guide-contents { margin-top: 20px; }
+.irg .guide-contents ol { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; list-style: none; padding: 0; font-size: .86rem; }
+.irg .guide-contents a {
+  display: flex; min-height: 44px; height: 100%; align-items: center; padding: 8px 11px;
+  background: #fff; border: 1px solid var(--guide-border); border-radius: 6px; line-height: 1.5; overflow-wrap: anywhere;
+}
+.irg .guide-contents a:hover { background: var(--guide-wash); border-color: var(--guide-route); }
+.irg .guide-step { padding: 32px 0 30px; border-bottom: 1px solid var(--guide-border); scroll-margin-top: 77px; }
+.irg .guide-step h2 { display: flex; gap: .64em; align-items: first baseline; font-size: clamp(1.25rem,2.8vw,1.61rem); line-height: 1.49; font-weight: 670; margin: 0 0 13px; }
+.irg .guide-step .guide-step-number { flex: 0 0 1.9em; height: 1.9em; line-height: 1.9; border-radius: 100%; text-align: center; background: var(--guide-route); color: #fff; font-size: .71em; font-variant-numeric: tabular-nums; }
+.irg .guide-substep .guide-step-number { flex-basis: 2.6em; border-radius: 1em; }
+.irg .guide-optional h2 { font-size: clamp(1.06rem,2.4vw,1.26rem); }
+.irg .guide-step p, .irg .guide-related p, .irg .guide-faqs p { margin: 0 0 13px; line-height: 1.88; overflow-wrap: anywhere; }
+.irg .guide-step strong { font-weight: 700; color: var(--guide-ink); }
+.irg mark { color: inherit; font-weight: 650; background: linear-gradient(transparent 65%,var(--guide-yellow) 65%); padding-inline: .05em; }
+.irg figure { margin: 16px 0 18px; }
+.irg figure figcaption { font-size: .84rem; line-height: 1.72; color: var(--guide-muted); }
+.irg .guide-screen { margin: 20px 0 22px; }
+.irg .guide-screen a {
+  box-sizing: border-box; display: inline-flex; align-items: center; min-height: 44px; max-width: 100%; padding: 8px; cursor: zoom-in;
+  border: 1px solid var(--guide-border); border-radius: 7px; background: #fff;
+}
+.irg .guide-screen a:hover { border-color: var(--guide-route); }
+.irg .guide-screen img { display: block; width: auto; height: auto; max-width: 100%; background: #fff; }
+.irg .guide-screen figcaption { margin-top: 8px; }
+.irg .guide-visual {
+  position: relative; padding: 14px 16px; border: 1px solid var(--guide-border); border-top: 3px solid var(--guide-route);
+  border-radius: 6px; background: #fff; overflow-wrap: anywhere;
+}
+.irg .guide-visual-title { display: block; margin-bottom: 6px; font-size: 1rem; }
+.irg .guide-visual dl { margin: 3px 0 5px; }
+.irg .guide-visual dl > div { display: grid; grid-template-columns: minmax(95px, .85fr) minmax(0, 2.5fr); gap: 13px; padding: 9px 0; border-bottom: 1px solid var(--guide-border); }
+.irg .guide-visual dl > div:last-child { border: 0; }
+.irg .guide-visual dt { color: var(--guide-route); font-weight: 670; line-height: 1.54; font-size: .88rem; }
+.irg .guide-visual dd { margin: 0; white-space: pre-wrap; line-height: 1.66; font-size: .94rem; }
+.irg .guide-timeline dl { border-left: 2px solid #b9ccdf; padding-inline-start: 15px; }
+.irg .guide-comparison dl { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: stretch; gap: 8px; }
+.irg .guide-comparison dl > div { grid-template-columns: 1fr; padding: 10px; gap: 5px; border: 1px solid var(--guide-border); border-radius: 4px; background: #f5f8fc; }
+.irg .guide-comparison dl > div:last-child { border: 1px solid var(--guide-border); }
+.irg .guide-comparison-three dl { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.irg .guide-slides { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 9px; margin: 9px 0; }
+.irg .guide-sample-slide { background: #f6f9fc; padding: 10px; border: 1px solid var(--guide-border); border-radius: 5px; }
+.irg .guide-sample-slide strong { white-space: pre-wrap; display: block; min-height: 3em; font-size: .9rem; line-height: 1.43; }
+.irg .guide-sample-slide small { color: var(--guide-muted); line-height: 1.26; font-size: .74rem; }
+.irg .guide-chart { height: 50px; display: flex; align-items: end; justify-content: center; gap: 6px; border-block-end: 1px solid #b9c6d8; margin: 3px 0 5px; }
+.irg .guide-chart i { width: 16%; height: 60%; background: #2a5481; }
+.irg .guide-chart i:nth-child(2n) { background: #95acc5; height: 38%; }
+.irg .guide-chart i:nth-child(3) { height: 85%; margin-left: 12px; }
+.irg .guide-chart i:nth-child(4) { height: 58%; }
+.irg .guide-document { border-color: #d1d7df; border-top-color: #576a87; box-shadow: 0 2px 5px #172a4610; }
+.irg .guide-document dt { color: #324862; }
+.irg .guide-handoff dl > div { background: #f4f8f9; margin: 4px 0; border: 0; padding-inline: 8px; border-radius: 3px; }
+.irg .guide-related { margin-top: 22px; }
+.irg .guide-related h2 { margin-top: 23px; }
+.irg .guide-minilinks { display: flex; flex-wrap: wrap; list-style: none; gap: 5px 16px; margin-bottom: 6px; }
+.irg .guide-faqs summary { min-height: 44px; padding: 11px 0; cursor: pointer; }
+.irg .guide-faqs details { border-bottom: 1px solid var(--guide-border); }
+.irg .guide-faqs p { scroll-margin-top: 117px; }
+.irg .guide-faqs ul { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); list-style: none; gap: 8px 17px; }
+.irg a:focus-visible,.irg summary:focus-visible { outline: 3px solid var(--guide-focus); outline-offset: 3px; }
+@media (max-width: 800px) {
+  .irg .guide-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media (max-width: 535px) {
+  .irg :is(.guide-wide,.guide-measure) { width: calc(100% - 32px); }
+  .irg :is(.guide-grid,.guide-faqs ul,.guide-comparison dl,.guide-comparison-three dl,.guide-contents ol) { grid-template-columns: 1fr; }
+  .irg .guide-quick > a { flex: 1 1 100%; }
+  .irg .guide-jump a { width: 100%; }
+  .irg .guide-grid a { min-height: 0; }
+  .irg .guide-visual dl > div { grid-template-columns: minmax(0,1fr); gap: 4px; }
+  .irg .guide-step { padding-block: 24px; }
+  .irg .guide-hero { padding-block: 32px; }
+}

@@ -53,7 +53,7 @@
       items: [
         { ja: "料金表",       en: "Pricing",            jaHref: "/%E6%96%99%E9%87%91/",                   enHref: "/en/pricing/" },
         { ja: "特急翻訳",     en: "Express translation", jaHref: "/%E7%89%B9%E6%80%A5%E7%BF%BB%E8%A8%B3/", enHref: "/en/services/express-translation/" },
-        { ja: "よくある質問", en: "FAQ",                jaHref: "/faq/",                                  enHref: "/en/faq/" },
+        { en: "FAQ", enHref: "/en/faq/", englishOnly: true },
         { ja: "お問い合わせ", en: "Contact",            jaHref: "/%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B/", enHref: "/en/contact/" }
       ] },
     { ja: "会社情報",     en: "Company",  jaHref: "/%E4%BC%9A%E7%A4%BE%E6%A6%82%E8%A6%81/", enHref: "/en/company/",
@@ -82,7 +82,7 @@
 
   /* Additional links in the mobile menu. */
   var SECONDARY = [
-    { ja: "FAQ",    en: "FAQ",         jaHref: "/faq/",        enHref: "/en/faq/" }
+    { en: "FAQ", enHref: "/en/faq/", englishOnly: true }
   ];
 
   var CONTACT = { ja: "お問い合わせ", en: "Contact",
@@ -417,6 +417,7 @@
       }
     }
     if (!items) return "";
+    items = items.filter(function (item) { return !item.englishOnly || isEn; });
     var links = "";
     for (var g = 0; g < items.length; g++) {
       links += '<a href="' + esc(href(items[g])) + '">' + esc(label(items[g])) + '</a>';
@@ -454,6 +455,7 @@
 
   menuHtml += '<div class="jn-menu-rule"></div>';
   for (var m = 0; !sectionNavigation && m < SECONDARY.length; m++) {
+    if (SECONDARY[m].englishOnly && !isEn) continue;
     menuHtml += '<a href="' + esc(href(SECONDARY[m])) + '">' + esc(label(SECONDARY[m])) + '</a>';
   }
 

@@ -34,7 +34,9 @@ for(const filename of fs.readdirSync(sourceFolder).filter(x=>x.endsWith('.json')
    return value.slice(0,value.indexOf(key))+esc(en)+value.slice(value.indexOf(key)+key.length);
  };
  const placeholders=[];
- let html=source.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>|<!--[\s\S]*?-->/gi,chunk=>{
+ // The Japanese FAQ links lead to guides that have no English edition.
+ const localizedSource=source.replace(/<br><span class="faq-guide-links" data-faq-guide="[A-Z]\d{2}">[\s\S]*?<\/span>/g,'');
+ let html=localizedSource.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>|<!--[\s\S]*?-->/gi,chunk=>{
    if(/^<script type="application\/ld\+json">/.test(chunk)){
      const json=JSON.parse(chunk.replace(/^<script[^>]*>/,'').replace(/<\/script>$/,''));
      const walk=value=>{
