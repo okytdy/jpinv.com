@@ -67,3 +67,22 @@
   .client-faq-page { width: calc(100% - 32px); }
   .client-slide-pair { grid-template-columns: 1fr; }
 }
+
+.client-faq-heading mark.faq-answer-key,
+.faq-answer-content mark.faq-answer-key {
+  background: linear-gradient(transparent 73%, #ffe47c 73% 93%, transparent 93%);
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+  color: inherit;
+  font-weight: 650;
+}
+
+@media (forced-colors: active) {
+  .client-faq-heading mark.faq-answer-key,
+  .faq-answer-content mark.faq-answer-key {
+    background: transparent;
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: .17em;
+  }
+}
