@@ -35,7 +35,7 @@ for(const filename of fs.readdirSync(sourceFolder).filter(x=>x.endsWith('.json')
  };
  const placeholders=[];
  // The Japanese FAQ links lead to guides that have no English edition.
- const localizedSource=sourceForEnglish(source,record.source);
+ const localizedSource=sourceForEnglish(source,record.source,record.expressFaqSource);
  let html=localizedSource.replace(/<(script|style)\b[^>]*>[\s\S]*?<\/\1>|<!--[\s\S]*?-->/gi,chunk=>{
    if(/^<script type="application\/ld\+json">/.test(chunk)){
      const json=JSON.parse(chunk.replace(/^<script[^>]*>/,'').replace(/<\/script>$/,''));

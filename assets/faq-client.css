@@ -1,0 +1,69 @@
+.client-faq-page {
+  --client-ink: #172f49;
+  --client-muted: #445c73;
+  --client-rule: #d7e1ea;
+  width: min(760px,calc(100% - 40px));
+  margin: 0 auto;
+  padding: clamp(23px,4vw,50px) 0 50px;
+  color: var(--client-ink);
+}
+.client-faq-heading h1 {
+  margin: 0;
+  max-width: 43rem;
+  font: 700 clamp(1.62rem,4.05vw,2.58rem)/1.36 var(--sans,"Noto Sans JP","Yu Gothic",sans-serif);
+  letter-spacing: -.017em;
+  overflow-wrap: anywhere;
+}
+.client-faq-heading > p {
+  margin: 13px 0 0;
+  max-width: 35em;
+  font-size: clamp(1.07rem,1.65vw,1.21rem);
+  line-height: 1.72;
+  font-weight: 500;
+  color: var(--client-ink);
+  overflow-wrap: anywhere;
+}
+.client-faq-page mark,.faq-browser mark {
+  background: linear-gradient(transparent 66%,#ffe47c 66%,#ffe47c 94%,transparent 94%);
+  color: inherit;
+  font-weight: 700;
+}
+.client-faq-page strong,.faq-browser strong { font-weight: 700; color: var(--client-ink,#162f49); }
+.client-faq-body { margin-top: 20px; }
+.client-proof {
+  margin: 0 0 16px;
+  max-width: 730px;
+}
+.client-proof img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--client-rule);
+  border-radius: 7px;
+  background: #fff;
+}
+.client-slide-pair { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); align-items: start; gap: 12px; }
+.client-slide-label {
+  display: block;
+  margin-bottom: 5px;
+  color: var(--client-muted);
+  font-size: .85rem;
+  font-weight: 700;
+}
+.client-proof figcaption {
+  margin-top: 6px;
+  color: var(--client-muted);
+  font-size: .815rem;
+  line-height: 1.55;
+}
+.client-example-label { font-weight: 650; }
+.client-faq-detail p,.client-price-link { margin: 0 0 12px; max-width: 38em; font-size: 1rem; line-height: 1.78; overflow-wrap: anywhere; }
+.client-price-link a { color: var(--client-ink); text-decoration: underline; text-underline-offset: .2em; }
+.client-faq-body .guide-related { margin-top: 23px; padding-top: 18px; border-top: 1px solid var(--client-rule); }
+.client-faq-body .guide-action { margin: 0 0 24px; }
+.faq-browser .client-faq-links { margin-top: 6px; font-size: .86rem; }
+:is(.client-faq-body,.faq-browser) a:focus-visible { outline: 2px solid #2b6490; outline-offset: 3px; }
+@media(max-width:570px){
+  .client-faq-page { width: calc(100% - 32px); }
+  .client-slide-pair { grid-template-columns: 1fr; }
+}
