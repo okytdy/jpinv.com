@@ -26,10 +26,53 @@
 <link rel="stylesheet" href="/assets/faq-client.css">
 <link rel="stylesheet" href="/assets/faq-figures.css?v=4df453c8bc27">
 <link rel="stylesheet" href="/assets/faq-worked-examples.css?v=e76f3c3e465b">
+<style>
+.pe-figure .pe-row + .pe-row { margin-top: .8rem; padding-top: .77rem; border-top: 1px solid var(--fv-rule); }
+.pe-figure .pe-row h2 { margin: 0; font-size: 1.08rem; line-height: 1.4; font-weight: 750; }
+.pe-figure .pe-row p { margin: .22rem 0 .52rem; font-size: .94rem; }
+.pe-pair { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .62rem; }
+.pe-language { display: block; color: var(--fv-muted); font-size: .78rem; font-weight: 650; }
+.pe-excerpt { min-height: 3.7rem; align-content: center; padding: .54rem .62rem; background: #f5f8fb; border: 1px solid var(--fv-rule); border-radius: .26rem; }
+.pe-excerpt[lang="en"] { background: #f0f6fb; }
+.pe-row:first-of-type .pe-excerpt { min-height: 4.1rem; }
+.pe-row:first-of-type .pe-excerpt[lang="en"] { font-size: .91rem; line-height: 1.2; }
+.pe-row:nth-of-type(2) .pe-excerpt { font-size: 1.25rem; font-variant-numeric: tabular-nums; }
+.pe-row:last-of-type .pe-excerpt strong { font-weight: 800; }
+@media(max-width:490px) {
+  .pe-pair { gap: .38rem; }
+  .pe-excerpt { min-height: 4.1rem; padding: .41rem; font-size: .83rem; }
+  .pe-row:first-of-type .pe-excerpt { min-height: 4.65rem; }
+  .pe-row:first-of-type .pe-excerpt[lang="en"] { font-size: .77rem; }
+  .pe-row:nth-of-type(2) .pe-excerpt { font-size: 1rem; }
+}
+</style>
 </head>
-<body class="irg" data-jii-language-fallback="/en/faq/"><a class="skip-link" href="#main-content">本文へ移動</a><nav class="guide-crumb guide-measure" aria-label="パンくず"><a href="/">ホーム</a> <span aria-hidden="true">/</span> <a href="/faq/">よくある質問</a> <span aria-hidden="true">/</span> <span aria-current="page">IR翻訳</span></nav><main id="main-content" tabindex="-1"><div class="client-faq-page"><header class="client-faq-heading"><h1>PowerPointのレイアウトも整えてもらえますか？</h1><p>英訳した文章の長さに合わせて<mark class="faq-answer-key">改行や配置を整えたPowerPointファイル</mark>を納品します。元のファイルを拝見し、体裁調整が必要なページも含めてお見積もりします。</p></header><article class="client-faq-body"><figure class="faq-figure wx-example wx-media-figure" data-visual-id="T04" data-visual-series="answers" aria-labelledby="worked-example-T04">
-<figcaption class="wx-figcaption"><span class="wx-title" id="worked-example-T04">改行位置の調整で英文を読みやすく</span><span class="fv-example-tag">見本</span></figcaption>
-<div class="wx-slide-pair"><div class="wx-sample-pane"><span class="wx-label">調整前</span><div class="wx-sample-image"><img src="/faq/client-figures/t04-before.png" alt="2行目の文字が線に重なる" decoding="async"></div><strong>2行目の文字が線に重なる</strong></div><div class="wx-sample-pane"><span class="wx-label">調整後</span><div class="wx-sample-image"><img src="/faq/client-figures/t04-after.png" alt="文字と線の間隔を確保" decoding="async"></div><strong>文字と線の間隔を確保</strong></div></div>
+<body class="irg" data-jii-language-fallback="/en/faq/"><a class="skip-link" href="#main-content">本文へ移動</a><nav class="guide-crumb guide-measure" aria-label="パンくず"><a href="/">ホーム</a> <span aria-hidden="true">/</span> <a href="/faq/">よくある質問</a> <span aria-hidden="true">/</span> <span aria-current="page">IR翻訳</span></nav><main id="main-content" tabindex="-1"><div class="client-faq-page"><header class="client-faq-heading"><h1>PowerPointのレイアウトも整えてもらえますか？</h1><p>英訳した文章の長さに合わせて<mark class="faq-answer-key">改行や配置を整えたPowerPointファイル</mark>を納品します。元のファイルを拝見し、体裁調整が必要なページも含めてお見積もりします。</p></header><article class="client-faq-body"><figure class="faq-figure pe-figure" data-visual-id="T04" data-visual-series="answers">
+  <figcaption class="fv-inside-label"><span class="fv-example-tag">見本</span></figcaption>
+  <div class="pe-row">
+  <h2>英文を元の枠に収める</h2>
+  <p>文字サイズや行間を調整し、長くなりやすい英文を元の枠内に読みやすく収めます。</p>
+  <div class="pe-pair">
+    <div><span class="pe-language">日本語版</span><div class="pe-excerpt">主力製品の生産能力を増強</div></div>
+    <div><span class="pe-language">英語版</span><div class="pe-excerpt" lang="en">Expanding production capacity for our core products</div></div>
+  </div>
+</div>
+<div class="pe-row">
+  <h2>金額の単位を換算する</h2>
+  <p>「億円」から「billion yen」に表記を変えるときは、単位に合わせて数値も換算します。</p>
+  <div class="pe-pair">
+    <div><span class="pe-language">日本語版</span><div class="pe-excerpt">128億円</div></div>
+    <div><span class="pe-language">英語版</span><div class="pe-excerpt" lang="en">¥12.8 billion</div></div>
+  </div>
+</div>
+<div class="pe-row">
+  <h2>日本語版の強調を引き継ぐ</h2>
+  <p>太字や大きな文字で示した内容は、英語版でも対応する語句を強調します。</p>
+  <div class="pe-pair">
+    <div><span class="pe-language">日本語版</span><div class="pe-excerpt">営業利益は<strong>過去最高</strong>を更新</div></div>
+    <div><span class="pe-language">英語版</span><div class="pe-excerpt" lang="en">Operating profit reached a <strong>record high</strong>.</div></div>
+  </div>
+</div>
 </figure><div class="guide-related"><a class="guide-action" href="/%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9/%E9%96%8B%E7%A4%BA%E7%BF%BB%E8%A8%B3/">サービス案内を見る<span aria-hidden="true">→</span></a><p class="faq-next-guide"><a href="/faq/powerpoint-translation/">決算説明資料の英訳とPowerPointの体裁調整</a></p><h2>関連する質問</h2><div class="faq-browser" data-faq-browser="topics"><div class="faq-browser-index"><div class="faq-browser-topic"><h3 class="faq-browser-label">IR翻訳</h3><div class="faq-browser-questions"><details name="related-faq" data-faq-choice="T01"><summary aria-controls="related-faq-T01-answer"><span class="faq-question-mark" aria-hidden="true">Q</span><span>原稿が完成する前でも見積もりを頼めますか？</span><span class="faq-choice-icon" aria-hidden="true"></span></summary><div class="faq-answer-content" id="related-faq-T01-answer"><p>はい。原稿の完成前でも、前回の開示資料や<mark class="faq-answer-key">作成途中の原稿をもとに、費用と納期の目安をお伝えします。</mark></p><p class="client-faq-links"><a class="faq-detail-link" data-faq-detail="T01" href="/faq/quote-before-draft/" aria-label="詳しい回答　原稿が完成する前でも見積もりを頼めますか？">詳しい回答を見る</a></p></div></details><details name="related-faq" data-faq-choice="T02"><summary aria-controls="related-faq-T02-answer"><span class="faq-question-mark" aria-hidden="true">Q</span><span>資料の一部だけでも英訳を頼めますか？</span><span class="faq-choice-icon" aria-hidden="true"></span></summary><div class="faq-answer-content" id="related-faq-T02-answer"><p>決算短信のサマリーや、決算説明資料の特定のページなど、<mark class="faq-answer-key">必要な箇所だけの英訳も承ります</mark>。資料を拝見し、図表や注記も含めて英訳する範囲を確認します。</p><p class="client-faq-links"><a class="faq-detail-link" data-faq-detail="T02" href="/faq/partial-translation/" aria-label="詳しい回答　資料の一部だけでも英訳を頼めますか？">詳しい回答を見る</a></p></div></details></div></div></div></div><p><a href="/faq/#translation">よくある質問へ戻る</a></p></div></article></div></main>
 <script src="/assets/motion.js" defer></script>
 <script src="/assets/nav.js?v=f4dc172c45" defer></script>
