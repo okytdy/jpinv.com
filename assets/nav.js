@@ -564,7 +564,7 @@
     footerLinksHtml += '<a href="' + esc(href(FOOTER_LINKS[c3])) + '">' + esc(label(FOOTER_LINKS[c3])) + '</a>';
   }
 
-  var foot = document.createElement("footer");
+  var foot = document.getElementById("jii-foot") || document.createElement("footer");
   foot.id = "jii-foot";
   foot.innerHTML =
     '<div class="jf-in">' +

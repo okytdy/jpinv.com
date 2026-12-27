@@ -250,6 +250,29 @@ for (const alternate of alternates) {
   if (!locationSet.has(alternate)) checkSitemapTarget(alternate, "sitemap alternate");
 }
 
+const sitemapFiles = new Map(locations.map(location =>
+  [fileForPathname(new URL(location).pathname), location]));
+const rootFile = "index.html";
+const discovered = new Set([rootFile]);
+const pending = [rootFile];
+for (const file of pending) {
+  const location = sitemapFiles.get(file);
+  const markup = bodies.get(path.join(root, ...file.split("/"))) ?? "";
+  const staticMarkup = markup.replace(/<(script|style|template)\b[^>]*>[\s\S]*?<\/\1\s*>|<!--[\s\S]*?-->/gi, "");
+  for (const [, href] of staticMarkup.matchAll(/<a\b[^>]*\shref=["']([^"']+)["']/gi)) {
+    const target = URL.parse(href.replaceAll("&amp;", "&"), location);
+    if (target?.origin !== "https://jpinv.com") continue;
+    const targetFile = fileForPathname(target.pathname);
+    if (sitemapFiles.has(targetFile) && !discovered.has(targetFile)) {
+      discovered.add(targetFile);
+      pending.push(targetFile);
+    }
+  }
+}
+for (const [file, location] of sitemapFiles) {
+  if (!discovered.has(file)) report("no static link path from homepage", file, location);
+}
+
 if (issues.length) {
   console.error(`Indexing check failed with ${issues.length} issue(s):`);
   for (const issue of issues) console.error(`- ${issue.kind}: ${issue.source} -> ${issue.target}`);
