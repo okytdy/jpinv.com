@@ -18,6 +18,25 @@ export function readCheckedTranslation(root, relativePath, source) {
   return translation;
 }
 
+export function sourceForEnglish(source, sourcePath) {
+  if (sourcePath === '特急翻訳/index.html') {
+    // Preserve the English service edition’s original FAQ structure and scope.
+    source = source
+      .replace(/<link rel="stylesheet" href="\/assets\/faq-browser\.css">\n/g, '')
+      .replace(/(<section\b[^>]*\bid="faq"[^>]*>[\s\S]*?)<div class="faq-browser" data-faq-browser="topics">([\s\S]*?)<\/section>/g, (_,start,body) => {
+        const rows = [...body.matchAll(/<details name="service-faq" data-faq-choice="X\d+"><summary aria-controls="[^"]+"><span class="faq-question-mark" aria-hidden="true">Q<\/span><span>([^<]+)<\/span><span class="faq-choice-icon" aria-hidden="true"><\/span><\/summary><div class="faq-answer-content" id="[^"]+"><div class="faq-service-answer">([\s\S]*?)<\/div><\/div><\/details>/g)];
+        if (!rows.length) throw new Error('Express translation: missing questions for the English edition');
+        return start + '<div class="sd-faq">\n' + rows.map(([,question,answer]) =>
+          '<details><summary><span aria-hidden="true" class="svc-qa-mark">Q</span><span>' + question +
+          '</span></summary><div class="sd-answer">' + answer + '</div></details>\n'
+        ).join('') + '</div>\n</div>\n</section>';
+      });
+  }
+  return source
+    .replace(/<details data-ja-faq="N\d{2}">[\s\S]*?<\/details>/g, '')
+    .replace(/<br><span class="faq-guide-links" data-faq-guide="[A-Z]\d{2}">[\s\S]*?<\/span>/g, '');
+}
+
 export function englishRoute(href, routes) {
   if (!href || !href.startsWith('/') || href.startsWith('//')) return href;
   const url = new URL(href, 'https://jpinv.com');
