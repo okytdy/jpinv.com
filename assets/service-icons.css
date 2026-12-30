@@ -1,0 +1,75 @@
+/* Small outline symbols follow the treatment used in the IR tools dashboard. */
+.svc-icon {
+  --svc-icon-bg: var(--bg-mid, #f5f7fa);
+  display: inline-grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 6px;
+  background: var(--svc-icon-bg);
+  color: var(--svc-ink);
+}
+.svc-icon > i { position: relative; display: block; width: 20px; height: 20px; }
+.svc-icon > i::before, .svc-icon > i::after { position: absolute; content: ""; box-sizing: border-box; }
+.svc-icon[data-icon="document"] i::before { inset: 1px 3px; border: 1.5px solid; border-radius: 2px; }
+.svc-icon[data-icon="document"] i::after {
+  top: 6px;
+  left: 6px;
+  width: 8px;
+  height: 1.25px;
+  background: currentColor;
+  box-shadow: 0 3px currentColor, 0 6px currentColor;
+}
+.svc-icon[data-icon="compare"] i::before {
+  inset: 3px 2px 4px;
+  border: 1.5px solid;
+  border-radius: 2px;
+  background: linear-gradient(currentColor, currentColor) center / 1.25px 100% no-repeat;
+}
+.svc-icon[data-icon="compare"] i::after,
+.svc-icon[data-icon="check"] i::after { width: 9px; height: 5px; border: solid; border-width: 0 0 1.5px 1.5px; transform: rotate(-45deg); }
+.svc-icon[data-icon="compare"] i::after { right: 0; bottom: 3px; box-shadow: -1px 1px 0 1.5px var(--svc-icon-bg); }
+.svc-icon[data-icon="check"] i::before { inset: 2px; border: 1.5px solid; border-radius: 50%; }
+.svc-icon[data-icon="check"] i::after { left: 5.5px; top: 7px; }
+.svc-icon[data-icon="chat"] i::before { inset: 8px 1px 2px 7px; border: 1.5px solid; border-radius: 3px 3px 1px 3px; }
+.svc-icon[data-icon="chat"] i::after { inset: 2px 6px 8px 1px; border: 1.5px solid; border-radius: 3px 3px 3px 1px; background: var(--svc-icon-bg); }
+.svc-icon[data-icon="calendar"] i::before {
+  inset: 4px 2px 2px;
+  border: 1.5px solid;
+  border-radius: 2px;
+  background: linear-gradient(currentColor, currentColor) center 3px / 100% 1.25px no-repeat;
+}
+.svc-icon[data-icon="calendar"] i::after { top: 2px; left: 6px; width: 1.5px; height: 5px; background: currentColor; box-shadow: 6px 0 currentColor; }
+.svc-icon[data-icon="book"] i::before, .svc-icon[data-icon="book"] i::after { top: 4px; width: 8px; height: 12px; border: 1.5px solid; }
+.svc-icon[data-icon="book"] i::before { right: 50%; border-radius: 2px 2px 0 1px; transform: skewY(8deg); }
+.svc-icon[data-icon="book"] i::after { left: 50%; border-radius: 2px 2px 1px 0; transform: skewY(-8deg); }
+.svc-icon[data-icon="archive"] i::before {
+  inset: 5px 2px 3px;
+  border: 1.5px solid;
+  border-radius: 2px;
+  background: linear-gradient(currentColor, currentColor) center 2px / 100% 1.25px no-repeat;
+}
+.svc-icon[data-icon="archive"] i::after { width: 6px; height: 1.25px; left: 7px; top: 12px; background: currentColor; }
+.svc-icon[data-icon="transfer"] i::before { width: 14px; height: 1.5px; left: 2px; top: 9px; background: currentColor; border-radius: 2px; }
+.svc-icon[data-icon="transfer"] i::after { width: 6px; height: 6px; left: 10px; top: 6.75px; border: solid; border-width: 1.5px 1.5px 0 0; transform: rotate(45deg); }
+.svc-icon[data-icon="lock"] i::before { inset: 8px 3px 2px; border: 1.5px solid; border-radius: 2px; }
+.svc-icon[data-icon="lock"] i::after { inset: 2px 6px 12px; border: solid; border-width: 1.5px 1.5px 0; border-radius: 6px 6px 0 0; }
+.svc-icon[data-icon="person"] i::before { top: 2px; left: 6.5px; width: 7px; height: 7px; border: 1.5px solid; border-radius: 50%; }
+.svc-icon[data-icon="person"] i::after { inset: 10px 3px 2px; border: 1.5px solid; border-radius: 7px 7px 2px 2px; }
+.svc-icon[data-icon="screen"] i::before {
+  inset: 2px 2px 6px;
+  border: 1.5px solid;
+  border-radius: 2px;
+  background: linear-gradient(currentColor, currentColor) 3px 3px / 7px 1.25px no-repeat,
+              linear-gradient(currentColor, currentColor) 3px 6px / 5px 1.25px no-repeat;
+}
+.svc-icon[data-icon="screen"] i::after {
+  width: 8px;
+  height: 4px;
+  bottom: 2px;
+  left: 6px;
+  border-bottom: 1.5px solid;
+  background: linear-gradient(currentColor, currentColor) center / 1.5px 100% no-repeat;
+}
+.svc-icon[data-icon="phone"] i::before { inset: 1px; content: "☎"; text-align: center; font: 400 16px/18px var(--sans, sans-serif); }
