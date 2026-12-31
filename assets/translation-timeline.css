@@ -1,0 +1,274 @@
+/* Japanese homepage translation timeline */
+.process-timeline {
+  --process-gold: #a27a36;
+  --process-gold-ink: #765221;
+  --process-rail: #d8cdbb;
+  --process-tint: #f7efdf;
+  --process-surface: #fbf8f2;
+  --process-icon: 64px;
+  --process-rail-y: 114px;
+  margin-block-start: clamp(24px, 4vw, 52px);
+  padding-block-start: clamp(28px, 4vw, 50px);
+}
+
+.process-timeline:target:focus { outline: none; }
+
+.process-timeline .front-section-heading { margin-block-end: clamp(18px, 3vw, 34px); }
+
+.process-timeline-steps {
+  position: relative;
+  display: grid;
+  margin: 0 0 clamp(22px, 3vw, 34px);
+  padding: 0;
+  list-style: none;
+}
+
+.process-timeline-step {
+  position: relative;
+  min-width: 0;
+  padding-block-end: 8px;
+}
+
+.process-timeline-step:not(:last-child)::before {
+  position: absolute;
+  inset-block: calc(var(--process-icon) / 2) calc(-1 * var(--process-icon) / 2);
+  inset-inline-start: calc(var(--process-icon) / 2);
+  width: 2px;
+  background: var(--process-rail);
+  content: "";
+}
+
+.process-timeline-step[data-passed]::before { background: var(--process-gold); }
+
+.process-timeline-step h4 {
+  margin: 0;
+  color: var(--front-ink);
+  font-size: clamp(.94rem, 1.36vw, 1.12rem);
+  font-weight: 650;
+  line-height: 1.4;
+}
+
+.process-timeline-button {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--process-icon) auto minmax(0, 1fr);
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 0;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  opacity: 1;
+  text-align: start;
+}
+
+.process-timeline-button:enabled { cursor: pointer; }
+.process-timeline-button:focus-visible {
+  outline: 2px solid var(--process-gold-ink);
+  outline-offset: 3px;
+  border-radius: 10px;
+}
+
+.process-timeline-button .svc-icon {
+  --svc-icon-bg: #fff;
+  width: var(--process-icon);
+  height: var(--process-icon);
+  border: 1px solid var(--process-rail);
+  border-radius: 14px;
+  color: #2b405e;
+  transition: background-color 180ms ease, border-color 180ms ease, color 180ms ease, box-shadow 180ms ease;
+}
+
+.process-timeline-button .svc-icon > i { transform: scale(1.8); }
+.process-timeline-button .svc-icon[data-icon="quote"] i::before {
+  inset: 1px 3px;
+  border: 1.5px solid;
+  border-radius: 2px;
+}
+.process-timeline-button .svc-icon[data-icon="quote"] i::after {
+  inset: 6px 6px 4px;
+  background:
+    linear-gradient(currentColor, currentColor) left top / 100% 1.25px no-repeat,
+    linear-gradient(currentColor, currentColor) left center / 75% 1.25px no-repeat,
+    linear-gradient(currentColor, currentColor) right bottom / 50% 1.5px no-repeat;
+}
+.process-timeline-button .svc-icon[data-icon="order"] i::before {
+  inset: 3px 3px 1px;
+  border: 1.5px solid;
+  border-radius: 2px;
+}
+.process-timeline-button .svc-icon[data-icon="order"] i::after {
+  top: 1px;
+  left: 6px;
+  width: 8px;
+  height: 4px;
+  background: var(--svc-icon-bg);
+  border: 1.5px solid;
+  border-radius: 1.5px;
+}
+.process-timeline-button .svc-icon[data-icon="order"] i b {
+  position: absolute;
+  top: 8px;
+  left: 6px;
+  width: 8px;
+  height: 5px;
+  border: solid;
+  border-width: 0 0 1.5px 1.5px;
+  transform: rotate(-45deg);
+}
+.process-timeline-button .svc-icon[data-icon="delivery"] i::before {
+  inset: 3px 8px 3px 1px;
+  border: 1.5px solid;
+  border-radius: 2px;
+}
+.process-timeline-button .svc-icon[data-icon="delivery"] i::after {
+  top: 7px;
+  right: 2px;
+  width: 6px;
+  height: 6px;
+  border: solid;
+  border-width: 1.5px 1.5px 0 0;
+  transform: rotate(45deg);
+}
+.process-timeline-button .svc-icon[data-icon="delivery"] i b {
+  position: absolute;
+  top: 9px;
+  right: 2px;
+  width: 11px;
+  height: 2px;
+  background: currentColor;
+  box-shadow: 0 0 0 2px var(--svc-icon-bg);
+}
+
+.process-timeline-number {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  color: #765e39;
+  font-size: .76rem;
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+
+.process-timeline-button[aria-expanded="true"] .svc-icon {
+  --svc-icon-bg: var(--process-tint);
+  border-color: var(--process-gold);
+  color: var(--process-gold-ink);
+  box-shadow: 0 3px 10px #8061291a;
+}
+.process-timeline-button[aria-expanded="true"] .process-timeline-title { color: var(--process-gold-ink); }
+
+.process-timeline-detail {
+  margin: 8px 0 5px calc(var(--process-icon) + 10px);
+  padding: 12px 14px;
+  border-inline-start: 3px solid var(--process-gold);
+  background: var(--process-surface);
+  color: var(--front-ink);
+  font-size: clamp(.9rem, 1.25vw, 1rem);
+  line-height: 1.75;
+}
+
+.process-timeline-detail ul {
+  margin: 0;
+  padding-inline-start: 1.25em;
+}
+.process-timeline-detail li + li { margin-block-start: 4px; }
+.process-timeline-detail li::marker { color: var(--process-gold-ink); }
+.process-timeline-detail ul:has(li:only-child) { padding-inline-start: 0; list-style: none; }
+.process-timeline[data-enhanced] .process-timeline-detail[inert] { display: none; }
+
+@media (max-width: 899px) {
+  .process-timeline[data-enhanced] .process-timeline-button { padding-inline-end: 22px; }
+  .process-timeline[data-enhanced] .process-timeline-button::after {
+    position: absolute;
+    inset-inline-end: 6px;
+    top: calc(50% - 6px);
+    width: 8px;
+    height: 8px;
+    border: solid var(--process-gold-ink);
+    border-width: 0 1.5px 1.5px 0;
+    transform: rotate(45deg);
+    content: "";
+  }
+  .process-timeline[data-enhanced] .process-timeline-button[aria-expanded="true"]::after {
+    top: calc(50% - 2px);
+    transform: rotate(225deg);
+  }
+}
+
+@media (min-width: 900px) {
+  .process-timeline[data-enhanced] { --process-icon: 76px; }
+  .process-timeline[data-enhanced] .process-timeline-steps {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    row-gap: 12px;
+  }
+  .process-timeline[data-enhanced] .process-timeline-steps::before {
+    position: absolute;
+    inset-inline: 10%;
+    top: var(--process-rail-y);
+    height: 2px;
+    background: var(--process-rail);
+    content: "";
+  }
+  .process-timeline[data-enhanced] .process-timeline-steps::after {
+    position: absolute;
+    inset-inline-start: 10%;
+    top: var(--process-rail-y);
+    width: var(--process-progress, 0%);
+    height: 2px;
+    background: var(--process-gold);
+    transition: width 200ms ease;
+    content: "";
+  }
+  .process-timeline[data-enhanced] .process-timeline-step { display: contents; }
+  .process-timeline[data-enhanced] .process-timeline-step::before { content: none; }
+  .process-timeline[data-enhanced] .process-timeline-step h4 {
+    position: relative;
+    z-index: 1;
+    grid-row: 1;
+  }
+  .process-timeline[data-enhanced] .process-timeline-button {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: var(--process-icon) 28px minmax(2.8em, auto);
+    justify-items: center;
+    align-items: start;
+    padding: 14px 6px 2px;
+    text-align: center;
+  }
+  .process-timeline[data-enhanced] .process-timeline-button .svc-icon > i { transform: scale(2); }
+  .process-timeline[data-enhanced] .process-timeline-number {
+    border: 1px solid var(--process-rail);
+    border-radius: 50%;
+    background: #fff;
+  }
+  .process-timeline[data-enhanced] [data-passed] .process-timeline-number {
+    border-color: var(--process-gold);
+    color: var(--process-gold-ink);
+  }
+  .process-timeline[data-enhanced] [aria-expanded="true"] .process-timeline-number {
+    border-color: var(--process-gold-ink);
+    background: var(--process-gold-ink);
+    color: #fff;
+  }
+  .process-timeline[data-enhanced] .process-timeline-title { text-wrap: balance; }
+  .process-timeline[data-enhanced] .process-timeline-detail {
+    grid-area: 2 / 1 / 3 / -1;
+    align-content: center;
+    min-height: 90px;
+    margin: 0;
+    padding: 14px clamp(20px, 3vw, 38px);
+  }
+  /* Keep every panel in the same grid area so the tallest one sizes the row. */
+  .process-timeline[data-enhanced] .process-timeline-detail[inert] {
+    display: block;
+    visibility: hidden;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .process-timeline-button .svc-icon,
+  .process-timeline[data-enhanced] .process-timeline-steps::after { transition: none; }
+}
