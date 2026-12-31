@@ -55,7 +55,7 @@ def shell(lang, route, title, description, body):
     url = f"https://jpinv.com{route}"
     nav = re.search(r'/assets/nav\.js\?v=[\w-]+', (ROOT / "index.html").read_text(encoding="utf-8")).group()
     fallback = "/en/" if lang == "ja" else "/"
-    research_css_version = "20261231a" if lang == "en" else "20261203b"
+    research_css_version = "20261231b" if lang == "en" else "20261203b"
     return f"""<!DOCTYPE html>
 <html lang="{lang}" class="jii-cohesion">
 <head>
@@ -95,14 +95,16 @@ def english_research():
     <ul class="research-publications-list" role="list">
       <li>
         <a href="https://japaninterface.substack.com/archive" aria-labelledby="newsletter-title" aria-describedby="newsletter-description">
-          <h2 id="newsletter-title">Japan Investor Interface</h2><span aria-hidden="true">↗</span>
+          <h2 id="newsletter-title">Substack Newsletter</h2><span aria-hidden="true">↗</span>
           <p id="newsletter-description">Articles on changes in governance and capital allocation at undervalued Japanese companies.</p>
+          <img src="/assets/photos/research-substack-preview.webp" width="640" height="288" alt="The Substack archive showing an article on Itokuro’s capital policy" decoding="async">
         </a>
       </li>
       <li>
         <a href="https://listedblocks.jp/" aria-labelledby="listed-blocks-title" aria-describedby="listed-blocks-description">
           <h2 id="listed-blocks-title">Listed Blocks Research</h2><span aria-hidden="true">↗</span>
           <p id="listed-blocks-description">Research on who might sell large stakes in undervalued Japanese listed companies.</p>
+          <img src="/assets/photos/research-listed-blocks-preview.webp" width="570" height="256" alt="The Moriroku entry in Listed Blocks Research’s Blocks to Watch" decoding="async">
         </a>
       </li>
     </ul>
