@@ -15,7 +15,7 @@
    unchanged.
 
    To change the navigation anywhere on jpinv.com, edit the SECTIONS array
-   below. Run tools/build-home-navigation.cjs to update the two homepages.
+   below. Run tools/build-home-navigation.cjs to update pages with pre-rendered navigation.
 
    Safety: if a page still carries the old pasted <nav id="main-nav">,
    this script hides it, so a page can never show two bars during rollout.
@@ -24,25 +24,25 @@
    =================================================================== */
 (function (buildNavigation) {
   if (typeof module === "object" && module.exports) {
-    module.exports = function renderHomeNavigation(path) {
-      return buildNavigation(null, { pathname: path }, null, true);
+    module.exports = function renderStaticNavigation(path, other, sectionNavigation) {
+      return buildNavigation(null, { pathname: path }, null, { other, sectionNavigation });
     };
   } else {
-    buildNavigation(document, location, window, false);
+    buildNavigation(document, location, window, null);
   }
-})(function (document, location, window, renderHome) {
+})(function (document, location, window, staticOptions) {
   "use strict";
-  var initialHeader = !renderHome && document.querySelector("#jii-nav[data-static-nav]");
-  if (!renderHome && document.getElementById("jii-nav") && !initialHeader) return;
-  if (!renderHome && document.getElementById("jii-top")) return;
+  var initialHeader = !staticOptions && document.querySelector("#jii-nav[data-static-nav]");
+  if (!staticOptions && document.getElementById("jii-nav") && !initialHeader) return;
+  if (!staticOptions && document.getElementById("jii-top")) return;
 
-  if (!renderHome && !document.querySelector('link[href^="/assets/site-cohesion.css"]')) {
+  if (!staticOptions && !document.querySelector('link[href^="/assets/site-cohesion.css"]')) {
     var theme = document.createElement("link");
     theme.rel = "stylesheet";
     theme.href = "/assets/site-cohesion.css?v=20261222c";
     document.head.appendChild(theme);
   }
-  if (!renderHome) document.documentElement.classList.add("jii-cohesion");
+  if (!staticOptions) document.documentElement.classList.add("jii-cohesion");
 
   /* ---------- 1. THE NAVIGATION. Edit here and nowhere else. ---------- */
 
@@ -337,7 +337,7 @@
     "#jii-nav .jn-pcols a:hover::after{opacity:1;}",
   ].join("");
 
-  var homeMenuCss = [
+  var nativeMenuCss = [
     "#jii-nav .jn-native-menu{display:none;order:3;}",
     "#jii-nav .jn-native-menu summary{margin:0;list-style:none;min-width:44px;min-height:44px;}",
     "#jii-nav .jn-native-menu summary::-webkit-details-marker{display:none;}",
@@ -399,7 +399,7 @@
     navCss += ".hero-brand,.crumb,.masthead-inner .brand-home-link{display:none!important;}";
   }
 
-  if (!renderHome) {
+  if (!staticOptions) {
     var style = document.createElement("style");
     style.textContent = (initialHeader ? "" : navCss) + footerCss;
     document.head.appendChild(style);
@@ -413,8 +413,8 @@
     });
   }
 
-  var other = renderHome ? (isEn ? "/" : "/en/") : counterpart();
-  var sectionNavigation = renderHome || document.body.classList.contains("front-single");
+  var other = staticOptions ? staticOptions.other : counterpart();
+  var sectionNavigation = staticOptions ? staticOptions.sectionNavigation : document.body.classList.contains("front-single");
   var topSections = sectionNavigation ? [
     { ja: "サービス", en: "Services", jaHref: "#services", enHref: "#services" },
     { ja: "料金表", en: "Pricing", jaHref: "#rates", enHref: "#rates" },
@@ -496,7 +496,7 @@
   var menuContent = '<div class="jn-menu" id="jii-nav-menu" role="navigation" aria-label="' +
     (isEn ? "Mobile navigation" : "モバイルナビゲーション") + '">' + menuHtml + '</div>';
   var menuIcon = '<span></span><span></span><span></span>';
-  var menuControl = renderHome
+  var menuControl = staticOptions
     ? '<details class="jn-native-menu"><summary class="jn-burger" aria-label="' + menuLabel + '">' +
       menuIcon + '</summary>' + menuContent + '</details>'
     : '<button class="jn-burger" aria-label="' + menuLabel + '" aria-expanded="false" aria-controls="jii-nav-menu">' +
@@ -521,12 +521,12 @@
         '<a class="jn-cta" href="' + esc(topContact) + '">' + '<span class="jn-cta-long">' + esc(label(QUOTE)) + '</span><span class="jn-cta-short">' + esc(label(CONTACT)) + '</span></a>' +
       '</div>' +
       menuControl +
-    '</div>' + subHtml + (renderHome ? "" : menuContent);
+    '</div>' + subHtml + (staticOptions ? "" : menuContent);
 
   var navLabel = isEn ? "Main navigation" : "メインナビゲーション";
-  if (renderHome) {
+  if (staticOptions) {
     return {
-      css: navCss + homeMenuCss,
+      css: navCss + nativeMenuCss,
       html: '<header id="jii-nav" data-static-nav role="navigation" aria-label="' + navLabel + '">' + html + '</header>'
     };
   }

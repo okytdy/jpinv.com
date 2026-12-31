@@ -1,8 +1,8 @@
-// Render the two homepage headers from the shared site navigation.
+// Render critical headers from the shared site navigation.
 const fs = require('node:fs');
 const path = require('node:path');
 const {createHash} = require('node:crypto');
-const renderHomeNavigation = require('../assets/nav.js');
+const renderStaticNavigation = require('../assets/nav.js');
 
 const check = process.argv.includes('--check');
 const root = path.resolve(__dirname, '..');
@@ -20,10 +20,16 @@ if (check) {
   fs.writeFileSync(bundle, cssBundle);
 }
 
-for (const [route, filename] of [['/', 'index.html'], ['/en/', 'en/index.html']]) {
+const routePairs = [
+  ['/', '/en/'],
+  ['/faq/', '/en/faq/'],
+  ['/お問い合わせ/', '/en/contact/'],
+];
+for (const pair of routePairs) for (const [index, route] of pair.entries()) {
+  const filename = route.slice(1) + 'index.html';
   const file = path.join(root, filename);
   const current = fs.readFileSync(file, 'utf8');
-  const {css, html} = renderHomeNavigation(route);
+  const {css, html} = renderStaticNavigation(encodeURI(route), encodeURI(pair[1-index]), pair[0] === "/");
   const head = '<!-- jii-nav-css:start -->\n<style>' + css + '</style>\n<!-- jii-nav-css:end -->';
   const header = '<!-- jii-nav-html:start -->\n' + html + '\n<!-- jii-nav-html:end -->';
   let next = current
@@ -33,7 +39,7 @@ for (const [route, filename] of [['/', 'index.html'], ['/en/', 'en/index.html']]
     .replace(/<link rel="stylesheet" href="\/assets\/(?:homepage-one-page|homepage)\.css[^>]*>/, () => bundleLink)
     .replace('</head>', () => head + '\n</head>')
     .replace(/(<body\b[^>]*>)/, (_, body) => body + '\n' + header);
-  if (!next.includes(header)) throw Error('Missing homepage body: ' + filename);
+  if (!next.includes(header)) throw Error('Missing body: ' + filename);
   if (check && next !== current) {
     console.error(filename + ' needs node tools/build-home-navigation.cjs');
     process.exitCode = 1;
