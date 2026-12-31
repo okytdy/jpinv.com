@@ -12,8 +12,8 @@
     "check:jp-posture": "node tools/check-compounder-jp-posture.mjs",
     "check:visual-first": "node tools/check-compounder-visual-first.mjs",
     "lhci": "lhci autorun --config=./lighthouserc.cjs",
-    "build:english-parity": "node tools/build-english-parity-pages.mjs && node tools/build-english-profile-bodies.mjs && node tools/sync-english-research-disclaimers.mjs && npm run build:compounder-profiles && node tools/sync-english-research-disclaimers.mjs",
-    "check:english-parity": "node tools/check-english-parity.mjs && node tools/sync-english-research-disclaimers.mjs --check"
+    "build:english-parity": "node tools/build-english-parity-pages.mjs && node tools/build-english-service-copy.mjs && node tools/build-english-faq.mjs && node tools/build-english-profile-bodies.mjs && node tools/sync-english-research-disclaimers.mjs && npm run build:compounder-profiles && node tools/sync-english-research-disclaimers.mjs",
+    "check:english-parity": "node tools/check-english-parity.mjs && node tools/sync-english-research-disclaimers.mjs --check && node tools/build-english-service-copy.mjs --check && node tools/build-english-faq.mjs --check && node tools/build-home-navigation.cjs --check"
   },
   "devDependencies": {
     "@lhci/cli": "^0.14.0",

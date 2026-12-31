@@ -66,6 +66,7 @@ if (processTabList) {
         default: return;
       }
       event.preventDefault();
+      selectWorkflow(nextIndex);
       tabs[nextIndex].focus();
     });
   });

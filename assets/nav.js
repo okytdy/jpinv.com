@@ -15,24 +15,34 @@
    unchanged.
 
    To change the navigation anywhere on jpinv.com, edit the SECTIONS array
-   below. Nothing else needs to be touched.
+   below. Run tools/build-home-navigation.cjs to update the two homepages.
 
    Safety: if a page still carries the old pasted <nav id="main-nav">,
    this script hides it, so a page can never show two bars during rollout.
 
    Created August 3, 2026.
    =================================================================== */
-(function () {
+(function (buildNavigation) {
+  if (typeof module === "object" && module.exports) {
+    module.exports = function renderHomeNavigation(path) {
+      return buildNavigation(null, { pathname: path }, null, true);
+    };
+  } else {
+    buildNavigation(document, location, window, false);
+  }
+})(function (document, location, window, renderHome) {
   "use strict";
-  if (document.getElementById("jii-nav")) return;
+  var initialHeader = !renderHome && document.querySelector("#jii-nav[data-static-nav]");
+  if (!renderHome && document.getElementById("jii-nav") && !initialHeader) return;
+  if (!renderHome && document.getElementById("jii-top")) return;
 
-  if (!document.querySelector('link[href^="/assets/site-cohesion.css"]')) {
+  if (!renderHome && !document.querySelector('link[href^="/assets/site-cohesion.css"]')) {
     var theme = document.createElement("link");
     theme.rel = "stylesheet";
     theme.href = "/assets/site-cohesion.css?v=20261222c";
     document.head.appendChild(theme);
   }
-  document.documentElement.classList.add("jii-cohesion");
+  if (!renderHome) document.documentElement.classList.add("jii-cohesion");
 
   /* ---------- 1. THE NAVIGATION. Edit here and nowhere else. ---------- */
 
@@ -53,13 +63,12 @@
       items: [
         { ja: "料金表",       en: "Pricing",            jaHref: "/%E6%96%99%E9%87%91/",                   enHref: "/en/pricing/" },
         { ja: "特急翻訳",     en: "Express translation", jaHref: "/%E7%89%B9%E6%80%A5%E7%BF%BB%E8%A8%B3/", enHref: "/en/services/express-translation/" },
-        { en: "FAQ", enHref: "/en/faq/", englishOnly: true },
         { ja: "お問い合わせ", en: "Contact",            jaHref: "/%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B/", enHref: "/en/contact/" }
       ] },
     { ja: "会社情報",     en: "Company",  jaHref: "/%E4%BC%9A%E7%A4%BE%E6%A6%82%E8%A6%81/", enHref: "/en/company/",
       panel: true,
       items: [
-        { ja: "代表メッセージ", en: "Our Story", jaHref: "/%E4%BB%A3%E8%A1%A8%E3%83%A1%E3%83%83%E3%82%BB%E3%83%BC%E3%82%B8/", enHref: "/en/founder-message/" },
+        { ja: "代表メッセージ", en: "Message from the Founder", jaHref: "/%E4%BB%A3%E8%A1%A8%E3%83%A1%E3%83%83%E3%82%BB%E3%83%BC%E3%82%B8/", enHref: "/en/founder-message/" },
         { ja: "会社概要",       en: "Company Profile",          jaHref: "/%E4%BC%9A%E7%A4%BE%E6%A6%82%E8%A6%81/", enHref: "/en/company/" },
         { ja: "沿革",           en: "History",                  jaHref: "/%E6%B2%BF%E9%9D%A9/", enHref: "/en/history/" }
       ] },
@@ -79,11 +88,6 @@
     for (var i = 0; i < SECTIONS.length; i++) { if (SECTIONS[i].ja === ja) return SECTIONS[i]; }
     throw new Error("nav.js: no section named " + ja);
   }
-
-  /* Additional links in the mobile menu. */
-  var SECONDARY = [
-    { en: "FAQ", enHref: "/en/faq/", englishOnly: true }
-  ];
 
   var CONTACT = { ja: "お問い合わせ", en: "Contact",
                   jaHref: "/%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B/", enHref: "/en/contact/" };
@@ -108,7 +112,7 @@
         { ja: "特急翻訳", en: "Express Translation", jaHref: "/%E7%89%B9%E6%80%A5%E7%BF%BB%E8%A8%B3/", enHref: "/en/services/express-translation/" },
         { ja: "英文レビュー", en: "English Disclosure Review", jaHref: "/%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9/disclosure-review/", enHref: "/en/services/disclosure-review/", mobileMenu: true }
       ] },
-    { head: { ja: "料金・ご相談", en: "Pricing and Support" }, items: [
+    { head: { ja: "料金・ご相談", en: "Pricing and Inquiries" }, items: [
         { ja: "料金表", en: "Pricing", jaHref: "/%E6%96%99%E9%87%91/", enHref: "/en/pricing/" },
         { ja: "お問い合わせ", en: "Contact", jaHref: "/%E3%81%8A%E5%95%8F%E3%81%84%E5%90%88%E3%82%8F%E3%81%9B/", enHref: "/en/contact/" },
         { ja: "継続翻訳・IR相談", en: "Ongoing Translation and IR Consultation", jaHref: "/%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9/%E7%B6%99%E7%B6%9AIR%E6%94%AF%E6%8F%B4/", enHref: "/en/services/ongoing-ir-support/" },
@@ -134,7 +138,7 @@
 
   var FOOTER_LINKS = [
     { ja: "プライバシーポリシー", en: "Privacy policy", jaHref: "/privacy/", enHref: "/en/privacy/" },
-    { ja: "よくある質問", jaHref: "/faq/", japaneseOnly: true },
+    { ja: "よくある質問", en: "FAQ", jaHref: "/faq/", enHref: "/en/faq/" },
     { ja: "サイトマップ",         en: "Sitemap",        jaHref: "/sitemap/", enHref: "/en/sitemap/" }
   ];
 
@@ -154,7 +158,6 @@
     column.items = column.items.filter(function (item) { return (!item.englishOnly || isEn) && (!item.japaneseOnly || !isEn); });
   });
   var inCompounders = /^\/(en\/)?compounders(\/|$)/.test(path);
-  var L = isEn ? "en" : "ja";
   var homeHref = isEn ? "/en/" : "/";
 
   function label(o) { return isEn ? o.en : o.ja; }
@@ -193,7 +196,7 @@
 
   var NAV_H = 64, SUB_H = 46;
 
-  var css = [
+  var navCss = [
     /* Japanese normally permits a line break between almost any two
        characters. That is appropriate for body copy, but it can split a
        heading in the middle of a word (リクエス / ト, for example).
@@ -332,6 +335,19 @@
     "opacity:0;transition:opacity .15s;}",
     "#jii-nav .jn-pcols a:hover{color:var(--ink,#1a2a4a);}",
     "#jii-nav .jn-pcols a:hover::after{opacity:1;}",
+  ].join("");
+
+  var homeMenuCss = [
+    "#jii-nav .jn-native-menu{display:none;order:3;}",
+    "#jii-nav .jn-native-menu summary{margin:0;list-style:none;min-width:44px;min-height:44px;}",
+    "#jii-nav .jn-native-menu summary::-webkit-details-marker{display:none;}",
+    "#jii-nav .jn-native-menu[open] .jn-menu{display:flex;position:absolute;top:" + NAV_H + "px;inset-inline:0;}",
+    "@media(max-width:1000px){#jii-nav .jn-native-menu{display:block;}}",
+    "@media(max-width:1205px){html[lang='ja'] #jii-nav .jn-native-menu{display:block;}}",
+    "@media(prefers-reduced-motion:reduce){#jii-nav *{transition:none!important;}}"
+  ].join("");
+
+  var footerCss = [
     /* footer sitemap */
     /* flex rules because Compounder profile pages set body{display:flex} to
        center their column — without these the footer rendered as a
@@ -380,12 +396,14 @@
      masthead. The bar above now provides the route home, so those stay
      hidden to avoid two logos stacked on top of each other. */
   if (inCompounders) {
-    css += ".hero-brand,.crumb,.masthead-inner .brand-home-link{display:none!important;}";
+    navCss += ".hero-brand,.crumb,.masthead-inner .brand-home-link{display:none!important;}";
   }
 
-  var style = document.createElement("style");
-  style.textContent = css;
-  document.head.appendChild(style);
+  if (!renderHome) {
+    var style = document.createElement("style");
+    style.textContent = (initialHeader ? "" : navCss) + footerCss;
+    document.head.appendChild(style);
+  }
 
   /* ---------- 4. Build it ---------- */
 
@@ -395,8 +413,8 @@
     });
   }
 
-  var other = counterpart();
-  var sectionNavigation = document.body.classList.contains("front-single");
+  var other = renderHome ? (isEn ? "/" : "/en/") : counterpart();
+  var sectionNavigation = renderHome || document.body.classList.contains("front-single");
   var topSections = sectionNavigation ? [
     { ja: "サービス", en: "Services", jaHref: "#services", enHref: "#services" },
     { ja: "料金表", en: "Pricing", jaHref: "#rates", enHref: "#rates" },
@@ -455,10 +473,6 @@
   }
 
   menuHtml += '<div class="jn-menu-rule"></div>';
-  for (var m = 0; !sectionNavigation && m < SECONDARY.length; m++) {
-    if (SECONDARY[m].englishOnly && !isEn) continue;
-    menuHtml += '<a href="' + esc(href(SECONDARY[m])) + '">' + esc(label(SECONDARY[m])) + '</a>';
-  }
 
   menuHtml += '<a href="' + esc(other) + '" lang="' + (isEn ? "ja" : "en") + '">' + (isEn ? "日本語" : "English") + '</a>';
   menuHtml += '<a class="jn-cta" href="' + esc(topContact) + '">' + esc(label(CONTACT)) + '</a>';
@@ -478,6 +492,16 @@
     subHtml += '</div></div>';
   }
 
+  var menuLabel = isEn ? "Menu" : "メニュー";
+  var menuContent = '<div class="jn-menu" id="jii-nav-menu" role="navigation" aria-label="' +
+    (isEn ? "Mobile navigation" : "モバイルナビゲーション") + '">' + menuHtml + '</div>';
+  var menuIcon = '<span></span><span></span><span></span>';
+  var menuControl = renderHome
+    ? '<details class="jn-native-menu"><summary class="jn-burger" aria-label="' + menuLabel + '">' +
+      menuIcon + '</summary>' + menuContent + '</details>'
+    : '<button class="jn-burger" aria-label="' + menuLabel + '" aria-expanded="false" aria-controls="jii-nav-menu">' +
+      menuIcon + '</button>';
+
   var html =
     '<div class="jn-bar">' +
       '<a class="jn-logo" href="' + (sectionNavigation ? '#home' : homeHref) + '" aria-label="' + (isEn ? "JII home" : "JII トップページへ") + '">' +
@@ -496,24 +520,25 @@
         '</span>' +
         '<a class="jn-cta" href="' + esc(topContact) + '">' + '<span class="jn-cta-long">' + esc(label(QUOTE)) + '</span><span class="jn-cta-short">' + esc(label(CONTACT)) + '</span></a>' +
       '</div>' +
-      '<button class="jn-burger" aria-label="Menu" aria-expanded="false" aria-controls="jii-nav-menu"><span></span><span></span><span></span></button>' +
-    '</div>' +
-    subHtml +
-    /* A <div>, not a <nav>, on purpose. site.css carries
-         nav:not(#main-nav):not(.mobile-menu){ … display:block … }
-       which matched this element, outranked "#jii-nav .jn-menu" on
-       specificity, and left the mobile menu permanently open with its items
-       flowing in rows instead of a column. role="navigation" keeps the
-       semantics without the collision. */
-    '<div class="jn-menu" id="jii-nav-menu" role="navigation" aria-label="' +
-      (isEn ? "Mobile navigation" : "モバイルナビゲーション") + '">' + menuHtml + '</div>';
+      menuControl +
+    '</div>' + subHtml + (renderHome ? "" : menuContent);
 
-  var nav = document.createElement("header");
-  nav.id = "jii-nav";
-  nav.setAttribute("role", "navigation");
-  nav.setAttribute("aria-label", isEn ? "Main navigation" : "メインナビゲーション");
-  nav.innerHTML = html;
-  document.body.insertBefore(nav, document.body.firstChild);
+  var navLabel = isEn ? "Main navigation" : "メインナビゲーション";
+  if (renderHome) {
+    return {
+      css: navCss + homeMenuCss,
+      html: '<header id="jii-nav" data-static-nav role="navigation" aria-label="' + navLabel + '">' + html + '</header>'
+    };
+  }
+
+  var nav = initialHeader || document.createElement("header");
+  if (!initialHeader) {
+    nav.id = "jii-nav";
+    nav.setAttribute("role", "navigation");
+    nav.setAttribute("aria-label", navLabel);
+    nav.innerHTML = html;
+    document.body.insertBefore(nav, document.body.firstChild);
+  }
 
   if (sectionNavigation) {
     var topLinks = Array.from(nav.querySelectorAll(".jn-links a, .jn-menu a, .jn-right .jn-cta")).filter(function (link) { return link.hash && link.getAttribute("href")[0] === "#"; });
@@ -647,18 +672,28 @@
   var burger = nav.querySelector(".jn-burger");
   var menu = nav.querySelector("#jii-nav-menu");
 
+  var nativeMenu = nav.querySelector(".jn-native-menu");
+
   function setOpen(open) {
-    menu.classList.toggle("jn-open", open);
-    burger.setAttribute("aria-expanded", String(open));
+    if (nativeMenu) {
+      nativeMenu.open = open;
+    } else {
+      menu.classList.toggle("jn-open", open);
+      burger.setAttribute("aria-expanded", String(open));
+    }
   }
-  burger.addEventListener("click", function () {
-    setOpen(!menu.classList.contains("jn-open"));
-  });
+  function toggleMenu() {
+    setOpen(nativeMenu ? !nativeMenu.open : !menu.classList.contains("jn-open"));
+  }
+  if (!nativeMenu) burger.addEventListener("click", toggleMenu);
   document.addEventListener("click", function (e) {
     if (!nav.contains(e.target)) setOpen(false);
   });
   document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape") setOpen(false);
+    if (e.key !== "Escape") return;
+    var restoreFocus = menu.contains(document.activeElement);
+    setOpen(false);
+    if (restoreFocus) burger.focus();
   });
   /* Close on a link tap. Navigation closes it anyway, but a same-page
      anchor would otherwise leave the panel covering what it jumped to. */
@@ -849,10 +884,10 @@
   /* Older pages call toggleMenu() from inline onclick handlers. Keep the
      name alive so those never throw after the old markup is removed. */
   if (typeof window.toggleMenu !== "function") {
-    window.toggleMenu = function () { setOpen(!menu.classList.contains("jn-open")); };
+    window.toggleMenu = toggleMenu;
   }
 
   window.addEventListener("scroll", function () {
     nav.style.boxShadow = window.scrollY > 40 ? "0 1px 14px rgba(15,31,58,.07)" : "none";
   }, { passive: true });
-})();
+});
