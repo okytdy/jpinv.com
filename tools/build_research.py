@@ -128,7 +128,7 @@ def build():
 </div></div>
 <section class="research-resources" aria-label="海外投資家向けニュースレター"><div class="wrap">
   <h2 class="mincho-lg">海外投資家向けニュースレター</h2>
-  <p>日本の中小型株を、英語で。</p>
+  <p>資本効率の改善で、割安な中小型株が見直される余地を探る。</p>
   <ul class="research-resource-list" role="list">
     <li><a href="https://japaninterface.substack.com/" rel="noopener" target="_blank">Substack<span aria-hidden="true">↗</span></a></li>
   </ul>
