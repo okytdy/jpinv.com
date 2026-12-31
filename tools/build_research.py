@@ -118,7 +118,6 @@ def build():
     <h1 class="mincho-xl">企業調査レポート</h1>
     <div class="rule-accent" aria-hidden="true"></div>
     <div class="research-editorial">
-      <h2>日本企業を、投資家の視点から。</h2>
       <p>事業の変化と、1株当たりの価値の拡大に着目した企業分析を行います。</p>
       <p class="research-editorial-note">当社は、情報提供を目的として企業調査レポートを公開しており、投資助言は行っていません。</p>
     </div>
