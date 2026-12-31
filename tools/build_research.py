@@ -55,7 +55,7 @@ def shell(lang, route, title, description, body):
     url = f"https://jpinv.com{route}"
     nav = re.search(r'/assets/nav\.js\?v=[\w-]+', (ROOT / "index.html").read_text(encoding="utf-8")).group()
     fallback = "/en/" if lang == "ja" else "/"
-    banner_css = '<link rel="stylesheet" href="/assets/page-banners.css?v=20261223a">\n' if lang == "en" else ""
+    research_css_version = "20261231a" if lang == "en" else "20261203b"
     return f"""<!DOCTYPE html>
 <html lang="{lang}" class="jii-cohesion">
 <head>
@@ -73,10 +73,10 @@ def shell(lang, route, title, description, body):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300..500&amp;family=Noto+Sans+JP:wght@300..600&amp;family=DM+Mono&amp;display=swap" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="/assets/site.css?v=20260831c">
-<link rel="stylesheet" href="/assets/research-library.css?v=20261203b">
+<link rel="stylesheet" href="/assets/research-library.css?v={research_css_version}">
 <script src="{nav}" defer></script>
 <link rel="stylesheet" href="/assets/site-cohesion.css?v=20261222c">
-{banner_css}</head>
+</head>
 <body data-jii-language-fallback="{fallback}">
 <main id="main-content" tabindex="-1">
 {body}
@@ -88,21 +88,26 @@ def shell(lang, route, title, description, body):
 
 def english_research():
     description = 'JII publishes research on deeply undervalued Japanese companies, focusing on changes in governance and capital allocation that can improve capital efficiency.'
-    body = """<header class="research-mast"><div class="wrap page-banner-grid">
-  <div><h1 class="mincho-xl">Research</h1>
-<div class="research-editorial">
-  <h2>Deeply undervalued Japanese companies at a turning point</h2>
-  <p>We examine how changes in governance and capital allocation can help companies use capital more efficiently. Interpreting meetings between Japanese companies and overseas investors gives us insight into management's plans and the questions investors ask.</p>
-  <p class="research-editorial-note">JII publishes company research for informational purposes. JII does not provide investment advice.</p>
-</div></div>
-  <img class="page-banner-photo" src="/assets/photos/research-banner-480.webp" srcset="/assets/photos/research-banner-480-360w.webp 360w, /assets/photos/research-banner-480.webp 480w" sizes="(max-width: 380px) calc(100vw - 32px), 340px" fetchpriority="high" width="480" height="320" alt="" decoding="async">
-</div></header>
-<section class="research-resources" aria-label="Substack"><div class="wrap">
-  <h2 class="mincho-lg">Substack</h2>
-  <ul class="research-resource-list" role="list">
-    <li><a href="https://japaninterface.substack.com/" rel="noopener" target="_blank">Substack<span aria-hidden="true">↗</span></a></li>
-  </ul>
-</div></section>"""
+    body = """<section class="research-publications" aria-labelledby="research-title">
+  <div class="wrap">
+    <h1 class="mincho-xl" id="research-title">Research</h1>
+    <p class="research-publications-tagline">Deeply undervalued Japanese companies at a turning point</p>
+    <ul class="research-publications-list" role="list">
+      <li>
+        <a href="https://japaninterface.substack.com/archive" aria-labelledby="newsletter-title" aria-describedby="newsletter-description">
+          <h2 id="newsletter-title">Japan Investor Interface</h2><span aria-hidden="true">↗</span>
+          <p id="newsletter-description">Articles on changes in governance and capital allocation at undervalued Japanese companies.</p>
+        </a>
+      </li>
+      <li>
+        <a href="https://listedblocks.jp/" aria-labelledby="listed-blocks-title" aria-describedby="listed-blocks-description">
+          <h2 id="listed-blocks-title">Listed Blocks Research</h2><span aria-hidden="true">↗</span>
+          <p id="listed-blocks-description">Research on who might sell large stakes in undervalued Japanese listed companies.</p>
+        </a>
+      </li>
+    </ul>
+  </div>
+</section>"""
     return shell("en", "/en/research/", "Research", description, body)
 
 
