@@ -213,7 +213,7 @@ ${isArchived(article) ? '  <meta name="robots" content="noindex,follow">\n' : ''
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <script src="/assets/locale-switcher.js" defer></script>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300;400;500&amp;family=Noto+Sans+JP:wght@300;400;500;600&amp;family=DM+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+JP:wght@300..500&amp;family=Noto+Sans+JP:wght@300..600&amp;family=DM+Mono:wght@400;500&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
   <link rel="stylesheet" href="/assets/site.css?v=20260831c">
   <link rel="stylesheet" href="/assets/compounder-profile.css?v=${escapeHtml(profileCssVersion)}">
   <script type="application/ld+json">${JSON.stringify(jsonLd)}</script>
