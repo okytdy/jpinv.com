@@ -1,10 +1,9 @@
-const timeline = document.querySelector('.process-timeline');
+const canHoverProcessStep = matchMedia('(any-hover: hover) and (any-pointer: fine)');
 
-if (timeline) {
+document.querySelectorAll('.process-timeline').forEach(timeline => {
   const steps = Array.from(timeline.querySelectorAll('.process-timeline-step'));
   const buttons = steps.map(step => step.querySelector('.process-timeline-button'));
-  const panels = buttons.map(button => document.getElementById(button.getAttribute('aria-controls')));
-  const canHover = matchMedia('(any-hover: hover) and (any-pointer: fine)');
+  const details = buttons.map(button => document.getElementById(button.getAttribute('aria-controls')));
   let activeIndex = -1;
 
   function selectStep(index) {
@@ -14,7 +13,7 @@ if (timeline) {
     buttons.forEach((button, stepIndex) => {
       const selected = stepIndex === index;
       button.setAttribute('aria-expanded', String(selected));
-      panels[stepIndex].inert = !selected;
+      details[stepIndex].inert = !selected;
       steps[stepIndex].toggleAttribute('data-passed', stepIndex < index);
     });
 
@@ -24,7 +23,7 @@ if (timeline) {
 
   buttons.forEach((button, index) => {
     button.addEventListener('pointerenter', event => {
-      if (canHover.matches && event.pointerType !== 'touch') selectStep(index);
+      if (canHoverProcessStep.matches && event.pointerType !== 'touch') selectStep(index);
     });
     button.addEventListener('focus', () => {
       if (button.matches(':focus-visible')) selectStep(index);
@@ -35,4 +34,42 @@ if (timeline) {
 
   selectStep(0);
   timeline.setAttribute('data-enhanced', '');
+});
+
+const processTabList = document.querySelector('.process-tabs');
+
+if (processTabList) {
+  const tabs = Array.from(processTabList.querySelectorAll('[role="tab"]'));
+  const workflows = tabs.map(tab => document.getElementById(tab.getAttribute('aria-controls')));
+
+  function selectWorkflow(selectedIndex) {
+    tabs.forEach((tab, index) => {
+      const selected = index === selectedIndex;
+      tab.setAttribute('aria-selected', String(selected));
+      tab.tabIndex = selected ? 0 : -1;
+      workflows[index].hidden = !selected;
+    });
+  }
+
+  tabs.forEach((tab, index) => {
+    workflows[index].setAttribute('role', 'tabpanel');
+    workflows[index].setAttribute('aria-labelledby', tab.id);
+    tab.addEventListener('focus', () => selectWorkflow(index));
+    tab.addEventListener('click', () => selectWorkflow(index));
+    tab.addEventListener('keydown', event => {
+      let nextIndex;
+      switch (event.key) {
+        case 'ArrowLeft': nextIndex = (index + tabs.length - 1) % tabs.length; break;
+        case 'ArrowRight': nextIndex = (index + 1) % tabs.length; break;
+        case 'Home': nextIndex = 0; break;
+        case 'End': nextIndex = tabs.length - 1; break;
+        default: return;
+      }
+      event.preventDefault();
+      tabs[nextIndex].focus();
+    });
+  });
+
+  selectWorkflow(0);
+  processTabList.hidden = false;
 }

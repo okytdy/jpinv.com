@@ -1,19 +1,83 @@
-/* Japanese homepage translation timeline */
-.process-timeline {
+/* Japanese homepage service workflows */
+.service-process {
   --process-gold: #a27a36;
   --process-gold-ink: #765221;
   --process-rail: #d8cdbb;
   --process-tint: #f7efdf;
   --process-surface: #fbf8f2;
-  --process-icon: 64px;
-  --process-rail-y: 114px;
   margin-block-start: clamp(24px, 4vw, 52px);
   padding-block-start: clamp(28px, 4vw, 50px);
 }
 
-.process-timeline:target:focus { outline: none; }
+.service-process:target:focus { outline: none; }
 
-.process-timeline .front-section-heading { margin-block-end: clamp(18px, 3vw, 34px); }
+.service-process .process-heading {
+  align-items: center;
+  gap: 14px 22px;
+  margin-block-end: clamp(18px, 3vw, 34px);
+}
+
+.process-tabs:not([hidden]) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--process-rail);
+  border-radius: 9px;
+  background: var(--process-surface);
+}
+
+.process-tabs button {
+  min-width: 7em;
+  min-height: 44px;
+  padding: 6px 12px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: transparent;
+  color: var(--front-ink);
+  font: inherit;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.process-tabs button[aria-selected="true"] {
+  border-color: var(--process-gold-ink);
+  background: var(--process-gold-ink);
+  color: #fff;
+}
+
+.process-tabs button[aria-selected="false"]:hover { background: var(--process-tint); }
+
+.process-tabs button:focus-visible {
+  outline: 2px solid var(--process-gold-ink);
+  outline-offset: 2px;
+}
+
+.process-timeline {
+  --process-icon: 64px;
+  --process-rail-y: 114px;
+}
+
+.process-timeline[role="tabpanel"] .process-panel-heading { display: none; }
+
+.process-panel-heading {
+  margin-block: 0 16px;
+  color: var(--front-ink);
+  font-size: var(--jii-body);
+  font-weight: 650;
+}
+
+.service-process .process-timeline + .process-timeline:not([role="tabpanel"]) {
+  margin-block-start: 28px;
+}
+
+@media (max-width: 600px) {
+  .service-process .process-heading {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
 
 .process-timeline-steps {
   position: relative;

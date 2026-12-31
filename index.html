@@ -58,7 +58,7 @@
 <link rel="stylesheet" href="/assets/pricing.css?v=022efefe1562">
 <link rel="stylesheet" href="/assets/service-icons.css?v=dbb6a0d7bbf7">
 <link rel="stylesheet" href="/assets/homepage-one-page.css?v=bcf5cc9d11">
-<link rel="stylesheet" href="/assets/translation-timeline.css?v=20261231a">
+<link rel="stylesheet" href="/assets/translation-timeline.css?v=20261231b">
 </head>
 <body class="front-page front-single front-brass offer-page pricing-page">
 <main id="main-content" tabindex="-1">
@@ -104,51 +104,106 @@
       <a id="free-sample" href="/%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9/%E9%96%8B%E7%A4%BA%E7%BF%BB%E8%A8%B3/#free-trial">無料試訳</a>
 <!-- jii-home-trial-link:end -->
     </div>
-<section class="service-flow process-timeline" id="process" tabindex="-1" aria-labelledby="front-process-title">
-<div class="front-section-heading"><h3 id="front-process-title">翻訳のご依頼から納品まで</h3></div>
-<ol class="process-timeline-steps" role="list">
-  <li class="process-timeline-step" role="listitem">
-    <h4><button class="process-timeline-button" type="button" id="process-step-01" aria-controls="process-detail-01" disabled>
-      <span class="svc-icon" data-icon="chat" aria-hidden="true"><i></i></span>
-      <span class="process-timeline-number">01</span>
-      <span class="process-timeline-title">お問い合わせ</span>
-    </button></h4>
-    <div class="process-timeline-detail" id="process-detail-01"><ul><li>原稿の完成前でも、資料の種類・分量・希望納期など、分かる範囲でお知らせください。</li><li>通常1営業日以内に、対応可否と概算料金をご案内します。</li></ul></div>
-  </li>
-  <li class="process-timeline-step" role="listitem">
-    <h4><button class="process-timeline-button" type="button" id="process-step-02" aria-controls="process-detail-02" disabled>
-      <span class="svc-icon" data-icon="quote" aria-hidden="true"><i></i></span>
-      <span class="process-timeline-number">02</span>
-      <span class="process-timeline-title">原稿の確認・お見積もり</span>
-    </button></h4>
-    <div class="process-timeline-detail" id="process-detail-02"><ul><li>未公表の原稿は、送付方法を事前に取り決め、ご希望に応じて秘密保持契約（NDA）を締結したうえでお預かりします。</li><li>原稿を拝見し、翻訳範囲や納期、納品形式を確認して正式にお見積もりします。</li></ul></div>
-  </li>
-  <li class="process-timeline-step" role="listitem">
-    <h4><button class="process-timeline-button" type="button" id="process-step-03" aria-controls="process-detail-03" disabled>
-      <span class="svc-icon" data-icon="order" aria-hidden="true"><i><b></b></i></span>
-      <span class="process-timeline-number">03</span>
-      <span class="process-timeline-title">ご発注</span>
-    </button></h4>
-    <div class="process-timeline-detail" id="process-detail-03"><ul><li>お見積もりの内容で翻訳を依頼される場合は、JIIまでご連絡ください。</li><li>ご依頼を受け、取り決めた条件で翻訳を進めます。</li></ul></div>
-  </li>
-  <li class="process-timeline-step" role="listitem">
-    <h4><button class="process-timeline-button" type="button" id="process-step-04" aria-controls="process-detail-04" disabled>
-      <span class="svc-icon" data-icon="compare" aria-hidden="true"><i></i></span>
-      <span class="process-timeline-number">04</span>
-      <span class="process-timeline-title">翻訳・確認</span>
-    </button></h4>
-    <div class="process-timeline-detail" id="process-detail-04"><ul><li>過去の英文開示資料や用語集を参照し、業績やその背景が海外投資家に伝わるよう英訳します。</li><li>訳文全体を原文と照合し、数値や用語の正確さ、訳抜けの有無を確認します。</li></ul></div>
-  </li>
-  <li class="process-timeline-step" role="listitem">
-    <h4><button class="process-timeline-button" type="button" id="process-step-05" aria-controls="process-detail-05" disabled>
-      <span class="svc-icon" data-icon="delivery" aria-hidden="true"><i><b></b></i></span>
-      <span class="process-timeline-number">05</span>
-      <span class="process-timeline-title">納品</span>
-    </button></h4>
-    <div class="process-timeline-detail" id="process-detail-05"><ul><li>お約束の納期までに、事前に取り決めたファイル形式で訳文をお届けします。</li><li>決算説明資料の体裁調整もご依頼いただいた場合は、改行や配置を整えたPowerPointファイルで納品します。</li></ul></div>
-  </li>
-</ol>
-<a class="btn btn-primary service-flow-contact" href="#contact" data-rfq-service="translation" data-rfq-source="homepage_process">翻訳の見積もりを依頼する</a>
+<section class="service-flow service-process" id="process" tabindex="-1" aria-labelledby="front-process-title">
+  <div class="front-section-heading process-heading">
+    <h3 id="front-process-title">ご依頼の流れ</h3>
+    <div class="process-tabs" role="tablist" aria-labelledby="front-process-title" hidden>
+      <button type="button" role="tab" id="process-tab-translation" aria-controls="process-translation">IR翻訳</button>
+      <button type="button" role="tab" id="process-tab-interpretation" aria-controls="process-interpretation">IR通訳</button>
+    </div>
+  </div>
+  <section class="process-timeline" id="process-translation" aria-labelledby="process-translation-title">
+    <p class="process-panel-heading" id="process-translation-title">翻訳のご依頼から納品まで</p>
+    <ol class="process-timeline-steps" role="list">
+      <li class="process-timeline-step" role="listitem">
+        <h4><button class="process-timeline-button" type="button" id="process-step-01" aria-controls="process-detail-01" disabled>
+          <span class="svc-icon" data-icon="chat" aria-hidden="true"><i></i></span>
+          <span class="process-timeline-number">01</span>
+          <span class="process-timeline-title">お問い合わせ</span>
+        </button></h4>
+        <div class="process-timeline-detail" id="process-detail-01"><ul><li>原稿の完成前でも、資料の種類・分量・希望納期など、分かる範囲でお知らせください。</li><li>通常1営業日以内に、対応可否と概算料金をご案内します。</li></ul></div>
+      </li>
+      <li class="process-timeline-step" role="listitem">
+        <h4><button class="process-timeline-button" type="button" id="process-step-02" aria-controls="process-detail-02" disabled>
+          <span class="svc-icon" data-icon="quote" aria-hidden="true"><i></i></span>
+          <span class="process-timeline-number">02</span>
+          <span class="process-timeline-title">原稿の確認・お見積もり</span>
+        </button></h4>
+        <div class="process-timeline-detail" id="process-detail-02"><ul><li>未公表の原稿は、送付方法を事前に取り決め、ご希望に応じて秘密保持契約（NDA）を締結したうえでお預かりします。</li><li>原稿を拝見し、翻訳範囲や納期、納品形式を確認して正式にお見積もりします。</li></ul></div>
+      </li>
+      <li class="process-timeline-step" role="listitem">
+        <h4><button class="process-timeline-button" type="button" id="process-step-03" aria-controls="process-detail-03" disabled>
+          <span class="svc-icon" data-icon="order" aria-hidden="true"><i><b></b></i></span>
+          <span class="process-timeline-number">03</span>
+          <span class="process-timeline-title">ご発注</span>
+        </button></h4>
+        <div class="process-timeline-detail" id="process-detail-03"><ul><li>お見積もりの内容で翻訳を依頼される場合は、JIIまでご連絡ください。</li><li>ご依頼を受け、取り決めた条件で翻訳を進めます。</li></ul></div>
+      </li>
+      <li class="process-timeline-step" role="listitem">
+        <h4><button class="process-timeline-button" type="button" id="process-step-04" aria-controls="process-detail-04" disabled>
+          <span class="svc-icon" data-icon="compare" aria-hidden="true"><i></i></span>
+          <span class="process-timeline-number">04</span>
+          <span class="process-timeline-title">翻訳・確認</span>
+        </button></h4>
+        <div class="process-timeline-detail" id="process-detail-04"><ul><li>過去の英文開示資料や用語集を参照し、業績やその背景が海外投資家に伝わるよう英訳します。</li><li>訳文全体を原文と照合し、数値や用語の正確さ、訳抜けの有無を確認します。</li></ul></div>
+      </li>
+      <li class="process-timeline-step" role="listitem">
+        <h4><button class="process-timeline-button" type="button" id="process-step-05" aria-controls="process-detail-05" disabled>
+          <span class="svc-icon" data-icon="delivery" aria-hidden="true"><i><b></b></i></span>
+          <span class="process-timeline-number">05</span>
+          <span class="process-timeline-title">納品</span>
+        </button></h4>
+        <div class="process-timeline-detail" id="process-detail-05"><ul><li>お約束の納期までに、事前に取り決めたファイル形式で訳文をお届けします。</li><li>決算説明資料の体裁調整もご依頼いただいた場合は、改行や配置を整えたPowerPointファイルで納品します。</li></ul></div>
+      </li>
+    </ol>
+    <a class="btn btn-primary service-flow-contact" href="#contact" data-rfq-service="translation" data-rfq-source="homepage_process">翻訳の見積もりを依頼する</a>
+  </section>
+  <section class="process-timeline" id="process-interpretation" aria-labelledby="process-interpretation-title">
+    <p class="process-panel-heading" id="process-interpretation-title">IR通訳</p>
+    <ol class="process-timeline-steps" role="list">
+      <li class="process-timeline-step" role="listitem">
+        <h4><button class="process-timeline-button" type="button" id="process-interpreting-step-01" aria-controls="process-interpreting-detail-01" disabled>
+          <span class="svc-icon" data-icon="calendar" aria-hidden="true"><i></i></span>
+          <span class="process-timeline-number">01</span>
+          <span class="process-timeline-title">お問い合わせ</span>
+        </button></h4>
+        <div class="process-timeline-detail" id="process-interpreting-detail-01"><ul><li>資料がそろう前でも、面談がオンラインか国内での対面か、候補日時や参加者、面談の目的など、決まっている範囲でご相談ください。</li><li>通常1営業日以内に、対応可否と概算料金をご案内します。</li></ul></div>
+      </li>
+      <li class="process-timeline-step" role="listitem">
+        <h4><button class="process-timeline-button" type="button" id="process-interpreting-step-02" aria-controls="process-interpreting-detail-02" disabled>
+          <span class="svc-icon" data-icon="quote" aria-hidden="true"><i></i></span>
+          <span class="process-timeline-number">02</span>
+          <span class="process-timeline-title">お見積もり・ご発注</span>
+        </button></h4>
+        <div class="process-timeline-detail" id="process-interpreting-detail-02"><ul><li>面談の日時、形式、通訳時間を確認してお見積もりし、通訳を含めた当日の時間配分についてもご相談に応じます。</li><li>お見積もりの内容をご確認のうえ、ご発注ください。</li></ul></div>
+      </li>
+      <li class="process-timeline-step" role="listitem">
+        <h4><button class="process-timeline-button" type="button" id="process-interpreting-step-03" aria-controls="process-interpreting-detail-03" disabled>
+          <span class="svc-icon" data-icon="book" aria-hidden="true"><i></i></span>
+          <span class="process-timeline-number">03</span>
+          <span class="process-timeline-title">面談前の準備</span>
+        </button></h4>
+        <div class="process-timeline-detail" id="process-interpreting-detail-03"><ul><li>当日使う資料や直近の決算資料のほか、お手元にあれば想定問答や用語集もお送りください。</li><li>通訳者は過去の開示資料も参照し、事業内容や主要な指標、想定される質問を確認します。</li></ul></div>
+      </li>
+      <li class="process-timeline-step" role="listitem">
+        <h4><button class="process-timeline-button" type="button" id="process-interpreting-step-04" aria-controls="process-interpreting-detail-04" disabled>
+          <span class="svc-icon" data-icon="chat" aria-hidden="true"><i></i></span>
+          <span class="process-timeline-number">04</span>
+          <span class="process-timeline-title">面談当日の逐次通訳</span>
+        </button></h4>
+        <div class="process-timeline-detail" id="process-interpreting-detail-04"><ul><li>発言の区切りごとに通訳を挟みながら、会社説明と投資家との質疑応答を進めます。</li><li>事業内容や数字の意味を踏まえ、投資家の質問の意図や会社側の回答のニュアンスを伝えます。</li></ul></div>
+      </li>
+      <li class="process-timeline-step" role="listitem">
+        <h4><button class="process-timeline-button" type="button" id="process-interpreting-step-05" aria-controls="process-interpreting-detail-05" disabled>
+          <span class="svc-icon" data-icon="document" aria-hidden="true"><i></i></span>
+          <span class="process-timeline-number">05</span>
+          <span class="process-timeline-title">面談後の振り返り</span>
+        </button></h4>
+        <div class="process-timeline-detail" id="process-interpreting-detail-05"><ul><li>ご希望に応じて、面談で投資家から出た主な質問や、補足説明が必要な点を整理します。</li></ul></div>
+      </li>
+    </ol>
+    <a class="btn btn-primary service-flow-contact" href="#contact" data-rfq-service="interpretation" data-rfq-source="homepage_process_interpretation">IR通訳の見積もりを依頼する</a>
+  </section>
 </section>
 </div>
 </section>
@@ -363,6 +418,6 @@ document.addEventListener('keydown', (e) => { if (e.key === 'Escape') setMenuOpe
 </script>
 <script src="/assets/hero.js?v=a90b64f349" defer></script>
 <script src="/assets/pricing.js?v=20261221-native-submit" defer></script>
-<script src="/assets/translation-timeline.js?v=20261231a" defer></script>
+<script src="/assets/translation-timeline.js?v=20261231b" defer></script>
 </body>
 </html>
