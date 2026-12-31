@@ -20,6 +20,8 @@
   const contact = document.getElementById('contact');
   const attachedEstimate = document.getElementById('attached-estimate');
   const service = form.elements.service_type;
+  const message = form.elements.message;
+  const defaultPlaceholder = message.placeholder;
   const ctaSource = form.elements.cta_source;
   const ctaContext = form.elements.cta_context;
 
@@ -48,6 +50,7 @@
     if (value && [...service.options].some((option) => option.value === value)) {
       service.value = value;
     }
+    message.placeholder = service.selectedOptions[0]?.dataset.inquiryHint || defaultPlaceholder;
     ctaSource.value = source;
     setEstimate('');
   }

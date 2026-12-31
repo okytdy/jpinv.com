@@ -70,7 +70,7 @@ const serviceRoutes = [
   ['translation', 'サービス/開示翻訳/index.html', 'en/services/disclosure-translation/index.html'],
   ['interpretation', 'サービス/IR通訳/index.html', 'en/services/ir-interpretation/index.html']
 ];
-const stepList = /<ol class="policy-steps svc-detail-steps"[^>]*>[\s\S]*?<\/ol>/;
+const stepList = /<ol class="process-timeline-steps"[^>]*>[\s\S]*?<\/ol>/;
 for (const [type, sourceFile, destination] of serviceRoutes) {
   const sourceFlow = section(read(sourceFile), 'process').match(stepList)[0];
   const sourcePanel = section(source, 'process-' + type);
@@ -78,7 +78,7 @@ for (const [type, sourceFile, destination] of serviceRoutes) {
   const sourceTitles = [...sourcePanel.matchAll(/<span class="process-timeline-title">([^<]+)<\/span>/g)];
   const steps = workflow[type].steps;
   let stepIndex = 0;
-  const flow = sourceFlow.replace(/(<h3>)([^<]+)(<\/h3><ul class="policy-points">)([\s\S]*?)(<\/ul>)/g,
+  const flow = sourceFlow.replace(/(<span class="process-timeline-title">)([^<]+)(<\/span>[\s\S]*?<div class="process-timeline-detail"[^>]*><ul>)([\s\S]*?)(<\/ul>)/g,
     (_, open, title, close, items, end) => {
       assert.equal(title, sourceTitles[stepIndex][1], 'Service heading differs from the homepage: ' + type);
       assert.equal(items, sourceItems[stepIndex][1], 'Service steps differ from the homepage: ' + type);

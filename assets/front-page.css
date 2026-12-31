@@ -47,8 +47,16 @@
 .front-label { display: block; margin-bottom: 4px; color: var(--front-muted); font-size: var(--jii-meta); font-weight: 500; }
 .front-caption h2 { color: inherit; font: 600 var(--jii-feature-title)/1.4 var(--sans); }
 .front-caption-detail { margin: 7px 0 0; color: var(--front-muted); font-size: var(--jii-body); line-height: 1.7; }
+html[lang="ja"] .front-grid .front-caption-detail { text-wrap: balance; }
 .front-caption > .front-arrow { margin-top: 1.35em; }
 .front-arrow { color: var(--front-ink); font: 400 19px/1.4 var(--sans); }
+@media (min-width: 701px) {
+  html[lang="en"] .front-single .front-opening .front-caption { flex-grow: 1; }
+  html[lang="en"] .front-single .front-opening .front-caption h2 {
+    max-inline-size: 30ch;
+    text-wrap: balance;
+  }
+}
 .front-service:is(:hover,:focus-visible) h2,
 .front-directory-link:is(:hover,:focus-visible) strong {
   text-decoration: underline;

@@ -1,10 +1,14 @@
-/* Homepage service workflows */
-.service-process {
+/* Homepage and service page workflows */
+.service-process,
+.process-timeline {
   --process-gold: #a27a36;
   --process-gold-ink: #765221;
   --process-rail: #d8cdbb;
   --process-tint: #f7efdf;
   --process-surface: #fbf8f2;
+}
+
+.service-process {
   margin-block-start: clamp(24px, 4vw, 52px);
   padding-block-start: clamp(28px, 4vw, 50px);
 }
@@ -105,9 +109,9 @@
 
 .process-timeline-step[data-passed]::before { background: var(--process-gold); }
 
-.process-timeline-step h4 {
+.process-timeline-step :is(h3, h4) {
   margin: 0;
-  color: var(--front-ink);
+  color: var(--front-ink, #172842);
   font-size: clamp(.94rem, 1.36vw, 1.12rem);
   font-weight: 650;
   line-height: 1.4;
@@ -231,7 +235,7 @@
   padding: 12px 14px;
   border-inline-start: 3px solid var(--process-gold);
   background: var(--process-surface);
-  color: var(--front-ink);
+  color: var(--front-ink, #172842);
   font-size: clamp(.9rem, 1.25vw, 1rem);
   line-height: 1.75;
 }
@@ -240,14 +244,16 @@
   margin: 0;
   padding-inline-start: 1.25em;
 }
+.process-timeline-detail p { margin: 0; }
+.process-timeline-detail p + ul { margin-block-start: 4px; }
 .process-timeline-detail li + li { margin-block-start: 4px; }
 .process-timeline-detail li::marker { color: var(--process-gold-ink); }
 .process-timeline-detail ul:has(li:only-child) { padding-inline-start: 0; list-style: none; }
 .process-timeline[data-enhanced] .process-timeline-detail[inert] { display: none; }
 
 @media (max-width: 899px) {
-  .process-timeline[data-enhanced] .process-timeline-button { padding-inline-end: 22px; }
-  .process-timeline[data-enhanced] .process-timeline-button::after {
+  .process-timeline[data-enhanced] button.process-timeline-button { padding-inline-end: 22px; }
+  .process-timeline[data-enhanced] button.process-timeline-button::after {
     position: absolute;
     inset-inline-end: 6px;
     top: calc(50% - 6px);
@@ -290,7 +296,7 @@
   }
   .process-timeline[data-enhanced] .process-timeline-step { display: contents; }
   .process-timeline[data-enhanced] .process-timeline-step::before { content: none; }
-  .process-timeline[data-enhanced] .process-timeline-step h4 {
+  .process-timeline[data-enhanced] .process-timeline-step :is(h3, h4) {
     position: relative;
     z-index: 1;
     grid-row: 1;

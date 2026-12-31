@@ -2,19 +2,21 @@ const canHoverProcessStep = matchMedia('(any-hover: hover) and (any-pointer: fin
 
 document.querySelectorAll('.process-timeline').forEach(timeline => {
   const steps = Array.from(timeline.querySelectorAll('.process-timeline-step'));
-  const buttons = steps.map(step => step.querySelector('.process-timeline-button'));
-  const details = buttons.map(button => document.getElementById(button.getAttribute('aria-controls')));
+  const buttons = steps.map(step => step.querySelector('button.process-timeline-button'));
+  const details = buttons.map(button => button && document.getElementById(button.getAttribute('aria-controls')));
   let activeIndex = -1;
 
   function selectStep(index) {
     if (index === activeIndex) return;
     activeIndex = index;
 
-    buttons.forEach((button, stepIndex) => {
+    steps.forEach((step, stepIndex) => {
       const selected = stepIndex === index;
-      button.setAttribute('aria-expanded', String(selected));
-      details[stepIndex].inert = !selected;
-      steps[stepIndex].toggleAttribute('data-passed', stepIndex < index);
+      if (details[stepIndex]) {
+        buttons[stepIndex].setAttribute('aria-expanded', String(selected));
+        details[stepIndex].inert = !selected;
+      }
+      step.toggleAttribute('data-passed', stepIndex < index);
     });
 
     // The rail spans the distance between the first and last column centers.
@@ -22,6 +24,7 @@ document.querySelectorAll('.process-timeline').forEach(timeline => {
   }
 
   buttons.forEach((button, index) => {
+    if (!details[index]) return;
     button.addEventListener('pointerenter', event => {
       if (canHoverProcessStep.matches && event.pointerType !== 'touch') selectStep(index);
     });
@@ -32,7 +35,9 @@ document.querySelectorAll('.process-timeline').forEach(timeline => {
     button.disabled = false;
   });
 
-  selectStep(0);
+  const initialIndex = details.findIndex(Boolean);
+  if (initialIndex === -1) return;
+  selectStep(initialIndex);
   timeline.setAttribute('data-enhanced', '');
 });
 

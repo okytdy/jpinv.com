@@ -30,6 +30,7 @@
 <link rel="stylesheet" href="/assets/page-banners.css?v=20261223a">
 <link rel="stylesheet" href="/assets/faq-browser.css">
 <link rel="stylesheet" href="/assets/faq-client.css">
+<link rel="stylesheet" href="/assets/translation-timeline.css?v=20261231-shared">
 </head>
 <body>
 <a class="skip-link" href="#main-content">本文へ移動</a>
@@ -45,13 +46,48 @@
 </section>
 <section aria-labelledby="process-title" class="sd-section svc-section svc-order-section svc-order-flow" data-svc-section="flow" id="process">
 <div class="wrap"><span aria-hidden="true" class="site-anchor" id="svc-close-title"></span><span aria-hidden="true" class="site-anchor" id="request-title"></span><h2 id="process-title">ご依頼の流れ</h2>
-<ol class="policy-steps svc-detail-steps" role="list">
-<li><span aria-hidden="true" class="svc-icon" data-icon="chat"><i></i></span><h3>お問い合わせ</h3><ul class="policy-points"><li>資料の種類・英文原稿のワード数（目安）・希望納期</li><li>通常1営業日以内にご連絡</li></ul></li>
-<li><span aria-hidden="true" class="svc-icon" data-icon="document"><i></i></span><h3>原稿の確認・お見積もり</h3><ul class="policy-points"><li>公表済みの日本語原文と英文原稿をご送付ください</li></ul></li>
-<li><span aria-hidden="true" class="svc-icon" data-icon="check"><i></i></span><h3>ご発注</h3></li>
-<li><span aria-hidden="true" class="svc-icon" data-icon="compare"><i></i></span><h3>原文との照合・英文修正</h3><ul class="policy-points"><li>訳抜け・数値・会計期間・比較対象・用語・業績説明を確認</li></ul></li>
-<li><span aria-hidden="true" class="svc-icon" data-icon="transfer"><i></i></span><h3>納品</h3></li>
+<div class="process-timeline">
+<ol class="process-timeline-steps" role="list">
+<li class="process-timeline-step" role="listitem">
+<h3><button class="process-timeline-button" type="button" id="service-process-step-01" aria-controls="service-process-detail-01" disabled>
+<span aria-hidden="true" class="svc-icon" data-icon="chat"><i></i></span>
+<span class="process-timeline-number" aria-hidden="true">01</span>
+<span class="process-timeline-title">お問い合わせ</span>
+</button></h3>
+<div class="process-timeline-detail" id="service-process-detail-01"><ul><li>資料の種類・英文原稿のワード数（目安）・希望納期</li><li>通常1営業日以内にご連絡</li></ul></div>
+</li>
+<li class="process-timeline-step" role="listitem">
+<h3><button class="process-timeline-button" type="button" id="service-process-step-02" aria-controls="service-process-detail-02" disabled>
+<span aria-hidden="true" class="svc-icon" data-icon="document"><i></i></span>
+<span class="process-timeline-number" aria-hidden="true">02</span>
+<span class="process-timeline-title">原稿の確認・お見積もり</span>
+</button></h3>
+<div class="process-timeline-detail" id="service-process-detail-02"><ul><li>公表済みの日本語原文と英文原稿をご送付ください</li></ul></div>
+</li>
+<li class="process-timeline-step" role="listitem">
+<h3><span class="process-timeline-button">
+<span aria-hidden="true" class="svc-icon" data-icon="check"><i></i></span>
+<span class="process-timeline-number" aria-hidden="true">03</span>
+<span class="process-timeline-title">ご発注</span>
+</span></h3>
+</li>
+<li class="process-timeline-step" role="listitem">
+<h3><button class="process-timeline-button" type="button" id="service-process-step-04" aria-controls="service-process-detail-04" disabled>
+<span aria-hidden="true" class="svc-icon" data-icon="compare"><i></i></span>
+<span class="process-timeline-number" aria-hidden="true">04</span>
+<span class="process-timeline-title">原文との照合・英文修正</span>
+</button></h3>
+<div class="process-timeline-detail" id="service-process-detail-04"><ul><li>訳抜け・数値・会計期間・比較対象・用語・業績説明を確認</li></ul></div>
+</li>
+<li class="process-timeline-step" role="listitem">
+<h3><span class="process-timeline-button">
+<span aria-hidden="true" class="svc-icon" data-icon="transfer"><i></i></span>
+<span class="process-timeline-number" aria-hidden="true">05</span>
+<span class="process-timeline-title">納品</span>
+</span></h3>
+</li>
 </ol>
+</div>
 <p class="svc-flow-action cta-box"><a class="btn btn-primary" href="/%E6%96%99%E9%87%91/?service_type=editing_review#contact">英文レビューの見積もりを依頼する</a></p>
 </div>
 </section>
@@ -87,5 +123,6 @@
 </section>
 </main>
 <script src="/assets/nav.js?v=d639a9b435" defer></script>
+<script src="/assets/translation-timeline.js?v=20261231-shared" defer></script>
 </body>
 </html>

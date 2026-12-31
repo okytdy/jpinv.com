@@ -103,8 +103,8 @@
           <div class="price-booking"><dt><a href="#contact" data-rfq-service="interpretation" data-rfq-source="pricing_interpretation" data-rfq-context="Half day (up to 3 hours) · From ¥50,000" aria-describedby="interpreting-rate-0">Half day (up to 3 hours)</a></dt><dd id="interpreting-rate-0">From ¥50,000</dd></div>
           <div class="price-booking"><dt><a href="#contact" data-rfq-service="interpretation" data-rfq-source="pricing_interpretation" data-rfq-context="Full day (up to 8 hours) · From ¥80,000" aria-describedby="interpreting-rate-1">Full day (up to 8 hours)</a></dt><dd id="interpreting-rate-1">From ¥80,000</dd></div>
           </dl>
-          <p class="price-fineprint">The online rate covers a meeting with one investment firm for up to 90 minutes, including a review of the latest earnings materials and any questions sent in advance.</p>
-          <p class="price-fineprint">The rates include consecutive interpreting by one interpreter and advance review of materials and anticipated Q&amp;A. Travel expenses within Japan and overtime are quoted separately.</p>
+          <p class="price-fineprint">The online rate covers one-on-one meetings with Japanese listed companies and includes the interpreter’s preparation. All rates are for one consecutive interpreter.</p>
+          <p class="price-fineprint">For online meetings longer than 90 minutes, we charge for the additional time. Travel within Japan is quoted separately when applicable.</p>
         </article>
       </div>
       <div class="price-plans" id="plans">
@@ -137,10 +137,10 @@
             <label for="service_type">Service</label>
             <select id="service_type" name="service_type" required>
               <option value="">Select a service</option>
-              <option value="translation">IR translation</option>
+              <option data-inquiry-hint="Document type, approximate length, and desired delivery date, if known." value="translation">IR translation</option>
               <option value="editing_review">English review and editing</option>
-              <option value="interpretation">IR interpretation for investor meetings</option>
-              <option value="ongoing">Ongoing translation</option>
+              <option data-inquiry-hint="Date and time with time zone, duration, and online or in person, if known." value="interpretation">IR interpretation for investor meetings</option>
+              <option data-inquiry-hint="Document type, approximate length, and desired delivery date, if known." value="ongoing">Ongoing translation</option>
               <option value="consultation">IR advice</option>
               <option value="other">Other / undecided</option>
             </select>
@@ -162,7 +162,7 @@
     </div></div>
   </section>
 </main>
-<script src="/assets/pricing.js?v=20261221-native-submit" defer></script>
+<script src="/assets/pricing.js?v=20261231-inquiry-hints" defer></script>
 <script src="/assets/nav.js?v=d639a9b435" defer></script>
 </body>
 </html>

@@ -1,16 +1,26 @@
-(()=>{
- 'use strict';
- const topic=document.getElementById('inq_type');
- const note=document.getElementById('trial-inquiry-note');
- const message=document.getElementById('inq_msg');
- const trial=topic?.querySelector('option[data-inquiry="translation-trial"]');
- if(!topic||!note||!message||!trial)return;
- const previousDescription=message.getAttribute('aria-describedby');
- if(!topic.value&&new URLSearchParams(window.location.search).get('inquiry')==='translation-trial')topic.value=trial.value;
- function update(){
-  const selected=topic.selectedOptions[0]===trial;note.hidden=!selected;
-  const description=[previousDescription,selected?note.id:null].filter(Boolean).join(' ');
-  if(description)message.setAttribute('aria-describedby',description);else message.removeAttribute('aria-describedby');
- }
- topic.addEventListener('change',update);update();
+(() => {
+  'use strict';
+  const topic = document.getElementById('inq_type');
+  const note = document.getElementById('trial-inquiry-note');
+  const message = document.getElementById('inq_msg');
+  if (!topic || !message) return;
+
+  const defaultDescription = message.getAttribute('aria-describedby');
+  const defaultPlaceholder = message.placeholder;
+  const requestedTopic = new URLSearchParams(window.location.search).get('inquiry');
+  const matchingOption = Array.from(topic.options).find(option => option.dataset.inquiry === requestedTopic);
+  if (!topic.value && matchingOption) topic.value = matchingOption.value;
+
+  function update() {
+    const selected = topic.selectedOptions[0];
+    const showTrial = note && selected?.dataset.inquiry === 'translation-trial';
+    if (note) note.hidden = !showTrial;
+    const description = [defaultDescription, showTrial ? note.id : null].filter(Boolean).join(' ');
+    if (description) message.setAttribute('aria-describedby', description);
+    else message.removeAttribute('aria-describedby');
+    message.placeholder = selected?.dataset.inquiryHint || defaultPlaceholder;
+  }
+
+  topic.addEventListener('change', update);
+  update();
 })();
