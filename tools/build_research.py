@@ -55,17 +55,18 @@ def shell(lang, route, title, description, body):
     url = f"https://jpinv.com{route}"
     nav = re.search(r'/assets/nav\.js\?v=[\w-]+', (ROOT / "index.html").read_text(encoding="utf-8")).group()
     fallback = "/en/" if lang == "ja" else "/"
+    banner_css = '<link rel="stylesheet" href="/assets/page-banners.css?v=20261223a">\n' if lang == "en" else ""
     return f"""<!DOCTYPE html>
 <html lang="{lang}" class="jii-cohesion">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title} | JII</title>
-<meta name="description" content="{description}">
+<meta name="description" content="{escape(description)}">
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="website">
 <meta property="og:title" content="{title} | JII">
-<meta property="og:description" content="{description}">
+<meta property="og:description" content="{escape(description)}">
 <meta property="og:url" content="{url}">
 <link rel="icon" href="/favicon.svg?v=20261210" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -75,7 +76,7 @@ def shell(lang, route, title, description, body):
 <link rel="stylesheet" href="/assets/research-library.css?v=20261203b">
 <script src="{nav}" defer></script>
 <link rel="stylesheet" href="/assets/site-cohesion.css?v=20261222c">
-</head>
+{banner_css}</head>
 <body data-jii-language-fallback="{fallback}">
 <main id="main-content" tabindex="-1">
 {body}
@@ -83,6 +84,26 @@ def shell(lang, route, title, description, body):
 </body>
 </html>
 """
+
+
+def english_research():
+    description = 'JII publishes research on deeply undervalued Japanese companies, focusing on changes in governance and capital allocation that can improve capital efficiency.'
+    body = """<header class="research-mast"><div class="wrap page-banner-grid">
+  <div><h1 class="mincho-xl">Research</h1>
+<div class="research-editorial">
+  <h2>Deeply undervalued Japanese companies at a turning point</h2>
+  <p>We examine how changes in governance and capital allocation can help companies use capital more efficiently. Interpreting meetings between Japanese companies and overseas investors gives us insight into management's plans and the questions investors ask.</p>
+  <p class="research-editorial-note">JII publishes company research for informational purposes. JII does not provide investment advice.</p>
+</div></div>
+  <img class="page-banner-photo" src="/assets/photos/research-banner-480.webp" srcset="/assets/photos/research-banner-480-360w.webp 360w, /assets/photos/research-banner-480.webp 480w" sizes="(max-width: 380px) calc(100vw - 32px), 340px" fetchpriority="high" width="480" height="320" alt="" decoding="async">
+</div></header>
+<section class="research-resources" aria-label="Substack"><div class="wrap">
+  <h2 class="mincho-lg">Substack</h2>
+  <ul class="research-resource-list" role="list">
+    <li><a href="https://japaninterface.substack.com/" rel="noopener" target="_blank">Substack<span aria-hidden="true">↗</span></a></li>
+  </ul>
+</div></section>"""
+    return shell("en", "/en/research/", "Research", description, body)
 
 
 def build():
@@ -106,29 +127,16 @@ def build():
     <li><a href="https://japaninterface.substack.com/" rel="noopener" target="_blank">Substack<span aria-hidden="true">↗</span></a></li>
   </ul>
 </div></section>"""
-    english = """<header class="research-mast"><div class="wrap">
-  <h1 class="mincho-xl">Research</h1>
-  <div class="rule-accent" aria-hidden="true"></div>
-  <div class="research-editorial">
-    <h2>Japanese small and mid-caps, seen through an investor's eyes.</h2>
-    <p>Company research on Substack.</p>
-    <p class="research-editorial-note">JII publishes company research for informational purposes. JII does not provide investment advice.</p>
-  </div>
-</div></header>
-<section class="research-resources" aria-label="Substack"><div class="wrap">
-  <h2 class="mincho-lg">Substack</h2>
-  <p>Japanese small and mid-caps, in English.</p>
-  <ul class="research-resource-list" role="list">
-    <li><a href="https://japaninterface.substack.com/" rel="noopener" target="_blank">Substack<span aria-hidden="true">↗</span></a></li>
-  </ul>
-</div></section>"""
-    for lang, route, title, description, body in [
-        ("ja", "/research/", "企業調査レポート", "JIIが発行する日本語の企業調査レポートをPDFでご覧いただけます。", japanese),
-        ("en", "/en/research/", "Research", "JII’s English newsletter.", english),
-    ]:
-        target = ROOT / route.strip("/") / "index.html"
+
+    pages = [
+        ("research/index.html", shell("ja", "/research/", "企業調査レポート",
+                                     "JIIが発行する日本語の企業調査レポートをPDFでご覧いただけます。", japanese)),
+        ("en/research/index.html", english_research()),
+    ]
+    for filename, markup in pages:
+        target = ROOT / filename
         target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_text(shell(lang, route, title, description, body), encoding="utf-8", newline="\n")
+        target.write_text(markup, encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":
