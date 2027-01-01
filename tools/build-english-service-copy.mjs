@@ -53,8 +53,6 @@ for (const type of ['translation', 'interpretation']) {
       return open + step.items.map(item => '<li>' + escape(item) + '</li>').join('') + close;
     });
   assert.equal(stepIndex, copy.steps.length);
-  panel = panel.replace(/(<a class="btn btn-primary service-flow-contact"[^>]*>)[^<]+(<\/a>)/,
-    (_, open, close) => open + escape(copy.cta) + close);
   workflowMarkup = workflowMarkup.replace(original, () => panel);
 }
 const home = 'en/index.html';
